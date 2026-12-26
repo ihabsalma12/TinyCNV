@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.21)  26 DEC 2026 19:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.21)  26 DEC 2026 20:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -104,9 +104,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 \IEEEPARstartletwidth=\dimen171
 \c@IEEEbiography=\count289
 \@IEEEtranrubishbin=\box54
-)
-** ATTENTION: Overriding command lockouts (line 2).
-(D:\MyApps\MiKTeX\tex/latex/cite\cite.sty
+) (D:\MyApps\MiKTeX\tex/latex/cite\cite.sty
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
@@ -280,26 +278,8 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 57.
- [1{C:/Users/Salma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{D:/MyApps/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
-
-]
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 127.
- (D:\MyApps\MiKTeX\tex/latex/psnfss\ot1pcr.fd
-File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
-<assets/fig1.png, id=12, 82.1469pt x 71.5473pt>
-File: assets/fig1.png Graphic file (type png)
-<use assets/fig1.png>
-Package pdftex.def Info: assets/fig1.png  used on input line 232.
-(pdftex.def)             Requested size: 82.14668pt x 71.5471pt.
-LaTeX Font Info:    Trying to load font information for OMS+ptm on input line 243.
- (D:\MyApps\MiKTeX\tex/latex/psnfss\omsptm.fd
-File: omsptm.fd 
-)
-LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <10> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 243.
- [2]
+** WARNING: \thanks is locked out when in conference mode (line 57).
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -311,24 +291,27 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[3 <./assets/fig1.png (PNG copy)>] (conference_101719.aux)
+[1{C:/Users/Salma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{D:/MyApps/MiKTeX/fonts/enc/dvips/base/8r.enc}
+
+
+] (conference_101719.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4305 strings out of 467871
- 66312 string characters out of 5431843
- 491548 words of memory out of 5000000
- 33130 multiletter control sequences out of 15000+600000
- 678826 words of font info for 141 fonts, out of 8000000 for 9000
+ 4215 strings out of 467871
+ 64865 string characters out of 5431843
+ 487925 words of memory out of 5000000
+ 33053 multiletter control sequences out of 15000+600000
+ 672141 words of font info for 133 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,681b,318s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on conference_101719.pdf (3 pages, 142963 bytes).
+ 57i,11n,65p,439b,318s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on conference_101719.pdf (1 page, 68189 bytes).
 PDF statistics:
- 69 PDF objects out of 1000 (max. 8388607)
+ 32 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 6 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
