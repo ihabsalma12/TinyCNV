@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Sat Dec 26 06:47:22 2026
+| Host         : Abdo running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -congestion -file C:/Users/abdel/chip_check/phase2_pipelined/hw_reconfig/vivado/out_rc_T5.0_cong/congestion_placed.rpt
+| Design       : rc_synth_top
+| Device       : xczu9eg
+| Design State : Fully Placed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Placer Final Level Congestion Reporting
+2. SLR Net Crossing Reporting
+
+1. Placer Final Level Congestion Reporting
+------------------------------------------
+
++-----------+------+-------+-------------------------------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------------------------+
+| Direction | Type | Level |             Window            | Combined LUTs | Avg LUT Input | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL |          Cell Names          |
++-----------+------+-------+-------------------------------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------------------------+
+| South     | Long |     5 | (CLEL_R_X24Y196,BRAM_X40Y225) |            1% |         2.373 | 48% | 21%    |   9% |   0% | 0%   | NA   | 0%  |   20% |  0% | u_core/u_arr(91%),u_core(8%) |
++-----------+------+-------+-------------------------------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------------------------+
+
+
+2. SLR Net Crossing Reporting
+-----------------------------
+
++------------+-----------------------------+
+| Cell Names | Number of Nets crossing SLR |
++------------+-----------------------------+
+* The current part is not an SSI device
+
+

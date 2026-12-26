@@ -1,0 +1,1 @@
+RC_SUMMARY part=xczu9eg-ffvb1156-2-e strategy=cong period_ns=5.0 routed=1 wns_ns=0.038 whs_ns=0.010 fmax_mhz=201.5 clb_luts=124380 lut_as_logic=105754 lut_as_mem=18626 clb_regs=52856 bram_tiles=17 dsps=0 power_vectorless_w=5.495 synth_s=2810 impl_s=1864
