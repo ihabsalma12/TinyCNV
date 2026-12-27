@@ -1,0 +1,38 @@
+progress 100 images, 100 match
+progress 200 images, 200 match
+progress 300 images, 300 match
+progress 400 images, 400 match
+progress 500 images, 500 match
+progress 600 images, 600 match
+progress 700 images, 700 match
+progress 800 images, 800 match
+progress 900 images, 900 match
+progress 1000 images, 1000 match
+progress 1100 images, 1100 match
+progress 1200 images, 1200 match
+progress 1300 images, 1300 match
+progress 1400 images, 1400 match
+progress 1500 images, 1500 match
+progress 1600 images, 1600 match
+progress 1700 images, 1700 match
+progress 1800 images, 1800 match
+progress 1900 images, 1900 match
+progress 2000 images, 2000 match
+progress 2100 images, 2100 match
+progress 2200 images, 2200 match
+progress 2300 images, 2300 match
+progress 2400 images, 2400 match
+progress 2500 images, 2500 match
+progress 2600 images, 2600 match
+progress 2700 images, 2700 match
+progress 2800 images, 2800 match
+progress 2900 images, 2900 match
+progress 3000 images, 3000 match
+progress 3100 images, 3100 match
+progress 3200 images, 3200 match
+progress 3300 images, 3300 match
+STAGE4 start=6667 images=3333 match=3333 logit_mismatch=0 labeled=3333 rtl_correct=2799 ref_correct=2799 cycles_min=3313 cycles_max=3313
+- /work/accuracy_10k/tb/tb_rc_stage4.sv:79: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 114ms; walltime 684.684 s; speed 166.094 us/s
+- Verilator: cpu 682.291 s on 1 threads; allocated 6 MB

@@ -1,0 +1,240 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 23-feb-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Dec 26 04:59:58 2026
+# Process ID         : 29444
+# Current directory  : E:/fk/vivado
+# Command line       : vivado.exe -mode batch -nojournal -log power_T5.0.log -source power.tcl -tclargs out_match_hls_xczu9eg-ffvb1156-2-e_T5.0 5.0
+# Log file           : E:/fk/vivado/power_T5.0.log
+# Journal file       : 
+# Running On         : Moataz-Megahed
+# Platform           : Windows 11
+# Operating System   : 22631
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1255U
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 33974 MB
+# Swap memory        : 8211 MB
+# Total Virtual      : 42185 MB
+# Available Virtual  : 7006 MB
+#-----------------------------------------------------------
+source power.tcl
+# source [file join [file dirname [file normalize [info script]]] common.tcl]
+## set here [file normalize [file dirname [info script]]]
+## proc fail {msg} { puts "ERROR: $msg"; exit 1 }
+## proc slurp {f} { set fh [open $f r]; fconfigure $fh -encoding utf-8; set s [read $fh]; close $fh; return $s }
+## proc spit {f s} { set fh [open $f w]; fconfigure $fh -encoding utf-8 -translation lf; puts -nonewline $fh $s; close $fh }
+## proc src_dir {opt} {
+##   set d [file join $::here .. build $opt src]
+##   if {![file exists [file join $d rtl finn_design_wrapper.sv]]} { fail "no generated sources for option '$opt' in $d" }
+##   return [file normalize $d]
+## }
+## proc hls_verilog {opt l} {
+##   set p [file join $::here hls_$opt $l project_$l]
+##   foreach d {sol1/impl/ip/hdl/verilog sol1/syn/verilog hls/impl/ip/hdl/verilog hls/syn/verilog} {
+##     if {[llength [glob -nocomplain [file join $p $d *.v]]]} { return [file join $p $d] }
+##   }
+##   return ""
+## }
+## proc prepare_rtl {opt mode dst} {
+##   set src [src_dir $opt]
+##   file delete -force $dst
+##   file mkdir $dst
+##   file copy [file join $src mem] [file join $dst mem]
+##   set mem [file join $dst mem]
+##   set pk {}; set rest {}
+##   foreach f [lsort [glob [file join $src rtl *]]] {
+##     set o [file join $dst [file tail $f]]
+##     spit $o [string map [list "@MEMDIR@" $mem] [slurp $f]]
+##     if {[string match *_pkg.sv $f]} { lappend pk $o } else { lappend rest $o }
+##   }
+##   if {$mode eq "hls"} {
+##     foreach l {Pool_hls_0 Pool_hls_1 Pool_hls_2 ElementwiseAdd_hls_0} {
+##       set v [hls_verilog $opt $l]
+##       if {$v eq ""} { fail "no Verilog for $l: run hls.bat first, or use mode standin" }
+##       set vs [glob [file join $v *.v]]
+##       foreach f [glob -nocomplain [file join $v *.dat]] { file copy $f $mem }
+##       foreach f [lsort $vs] {
+##         set o [file join $dst [file tail $f]]
+##         if {[file exists $o]} { fail "two files are named [file tail $f]" }
+##         spit $o [regsub -all {"\./([^"/]+\.dat)"} [slurp $f] "\"$mem/\\1\""]
+##         lappend rest $o
+##       }
+##     }
+##   } elseif {$mode eq "standin"} {
+##     foreach f [list [file join $src standin hls_standins.sv] [file join $src standin hls_wrappers.sv]] {
+##       set o [file join $dst [file tail $f]]
+##       spit $o [string map [list "@MEMDIR@" $mem] [slurp $f]]
+##       lappend rest $o
+##     }
+##     file copy [file join $src standin bias.mem] $mem
+##   } else { fail "mode must be hls or standin" }
+##   return [concat $pk $rest]
+## }
+## proc exe_of {name} {
+##   set exe $name
+##   if {$::tcl_platform(platform) eq "windows"} { append exe .bat }
+##   if {[info exists ::env(XILINX_VIVADO)]} {
+##     set full [file join $::env(XILINX_VIVADO) bin $exe]
+##     if {[file exists $full]} { set exe $full }
+##   }
+##   return $exe
+## }
+## proc tool {name args} {
+##   set failed [catch {exec [exe_of $name] {*}$args 2>@1} log]
+##   spit $name.out $log
+##   if {$failed} { puts $log; fail "$name stopped (full text above, in [pwd])" }
+##   return $log
+## }
+## proc run_sim {args} {
+##   file delete xsim.out
+##   set exe [exe_of xsim]
+##   set failed [catch {exec $exe {*}$args -log xsim.out >@stdout 2>@stdout} msg]
+##   if {![file exists xsim.out]} { return [tool xsim {*}$args] }      ;# no live output possible: run it silently
+##   set log [slurp xsim.out]
+##   if {$failed} { fail "xsim stopped: $msg (full text in [file join [pwd] xsim.out])" }
+##   return $log
+## }
+## proc simulate {dir files nimg period {netlist 0} {saif 0}} {
+##   file mkdir $dir
+##   set old [pwd]; cd $dir
+##   # paths and numbers are written into a copy: passing quotes through .bat files is fragile
+##   spit tb_local.sv [string map [list "@GOLDEN@" [file join $::here golden] "NIMG = 16" "NIMG = $nimg" \
+##     "PERIOD = 5.0" "PERIOD = $period" "SAIF = 0" "SAIF = $saif"] [slurp [file join $::here tb_finn.sv]]]
+##   tool xvlog [file join $::env(XILINX_VIVADO) data verilog src glbl.v]
+##   set v {}; set sv {}
+##   foreach f $files { if {[string match *.sv $f]} { lappend sv $f } else { lappend v $f } }
+##   # long file lists go through a file (Windows limits the length of a command)
+##   if {[llength $sv]} { spit sv.f [join $sv \n]\n; tool xvlog -sv -f sv.f }
+##   if {[llength $v]}  { spit v.f  [join $v \n]\n;  tool xvlog --relax -f v.f }
+##   tool xvlog -sv tb_local.sv
+##   # AMD's simulator guide (UG900): activity can only be recorded with -debug typical. It is slower, so only then.
+##   set dbg [expr {$saif ? {-debug typical} : {}}]
+##   puts "== compiling the simulation (several minutes for a netlist, no output)"
+##   tool xelab {*}$dbg -L unisims_ver -L secureip --timescale 1ns/1ps -s snap work.tb_finn work.glbl
+##   if {$saif} {
+##     # the testbench stops once when the pipeline is full and once at the end
+##     spit saif.tcl "run all\nputs {RECORDING two images}\nopen_saif activity.saif\nsource [file join $::here log_all.tcl]\nlog_blocks /tb_finn/dut\nrun all\nclose_saif\nquit\n"
+##     file delete activity.saif
+##     set log [run_sim snap -tclbatch saif.tcl]
+##   } else { set log [run_sim snap -R] }
+##   cd $old
+##   set line "no result"
+##   foreach l [split $log \n] { if {[regexp {^SIM_RESULT} $l]} { set line $l } }
+##   puts "\n$line"
+##   if {![regexp {^SIM_RESULT\s+OK\M} $line]} { puts "full output: [file join $dir xsim.out]"; return "" }
+##   return $line
+## }
+# lassign $argv build period
+# if {$period eq ""} { fail "usage: power.tcl <out dir> <period_ns>" }
+# set build [file normalize $build]
+# if {![file exists [file join $build routed.dcp]]} { fail "no routed.dcp in $build: run impl.tcl first" }
+# set phase [expr {[info exists ::env(FK_PHASE)] ? $::env(FK_PHASE) : ""}]
+# if {$phase ne "sim"} {
+# open_checkpoint [file join $build routed.dcp]
+# set wns [get_property SLACK [get_timing_paths -max_paths 1 -setup]]
+# if {$wns < 0} { fail "this build missed its timing (WNS $wns): use a build that passed" }
+# }
+Command: open_checkpoint E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.076 . Memory (MB): peak = 295.254 ; gain = 0.000
+INFO: [Vivado 12-29893] Reading design checkpoint from DCP file 'E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/routed.dcp'
+INFO: [Device 21-403] Loading part xczu9eg-ffvb1156-2-e
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.681 . Memory (MB): peak = 1719.121 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4894 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.367 . Memory (MB): peak = 1754.609 ; gain = 13.277
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.136 . Memory (MB): peak = 2299.664 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.071 . Memory (MB): peak = 2299.664 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2299.664 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:04 . Memory (MB): peak = 2320.566 ; gain = 20.902
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2320.566 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:01 . Memory (MB): peak = 2324.582 ; gain = 4.016
+Read Physdb Files: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 2324.582 ; gain = 24.918
+Restored from archive | CPU: 0.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 2324.582 ; gain = 24.918
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.099 . Memory (MB): peak = 2789.980 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 3076 instances were transformed.
+  DSP48E2 => DSP48E2 (inverted pins: INMODE[3], INMODE[2], INMODE[0], OPMODE[5], OPMODE[2], OPMODE[0], RSTB, RSTM, RSTP) (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 255 instances
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 685 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 2 instances
+  RAM16X1S => RAM32X1S (RAMS32): 2030 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 27 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 73 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 2 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2026.2 (64-bit) build 6713330
+open_checkpoint: Time (s): cpu = 00:00:11 ; elapsed = 00:01:35 . Memory (MB): peak = 2789.980 ; gain = 2504.527
+INFO: [Device 21-10194] Starting initialization of Dedicated connectivity table.
+Dedicated connectivity table was initialized: Time (s): cpu = 00:00:01 ; elapsed = 00:00:04 . Memory (MB): peak = 2824.449 ; gain = 0.000
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "ap_clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:25 ; elapsed = 00:01:10 . Memory (MB): peak = 3051.102 ; gain = 261.121
+# if {$phase eq "sim" && ![file exists [file join $build funcsim.v]]} { fail "no funcsim.v in $build" }
+# if {$phase eq ""} { write_verilog -mode funcsim -force [file join $build funcsim.v] }
+# puts "== simulating the routed netlist with recording, 5 images (can take long, a line appears after each image)"
+== simulating the routed netlist with recording, 5 images (can take long, a line appears after each image)
+# set dir [file join $build sim_power]
+# if {$phase eq "report"} {
+#   if {![regexp -line {^SIM_RESULT\s+OK\M} [slurp [file join $dir xsim.out]]]} { fail "no correct simulation in $dir" }
+# } elseif {[simulate $dir [list [file join $build funcsim.v]] 5 $period 1 1] eq ""} { fail "wrong logits in the netlist: do not use this power number" }
+# set saif [file join $dir activity.saif]
+# if {![file exists $saif]} { fail "no recording in $saif" }
+# if {![regexp {\(TC\s+[1-9]} [slurp $saif]]} { puts "WARNING: no switching found in $saif: check nets_matched before you use the number" }
+# if {$phase eq "sim"} { puts "POWER_SIM_OK"; exit 0 }
+# read_saif -strip_path tb_finn/dut $saif
+INFO: [Power 33-167] Parsing SAIF file E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power/activity.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power/activity.saif
+INFO: [Power 33-26] Design nets matched = 90355 of 90542
+read_saif: Time (s): cpu = 00:00:04 ; elapsed = 00:00:32 . Memory (MB): peak = 3291.992 ; gain = 172.441
+Command: report_power -return_string
+99.793% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+INFO: [Device 93-45] Generated LCBE regions successfully
+4 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:04 ; elapsed = 00:00:27 . Memory (MB): peak = 3314.426 ; gain = 22.434
+# set rpt [report_power -return_string]
+# spit [file join $build power_saif.rpt] $rpt
+# report_power -hierarchical_depth 3 -file [file join $build power_saif_hier.rpt]
+Command: report_power -hierarchical_depth 3 -file E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/power_saif_hier.rpt
+99.793% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:01 ; elapsed = 00:00:14 . Memory (MB): peak = 3314.426 ; gain = 0.000
+# proc grab {rpt pattern} {
+#   if {[regexp -line $pattern $rpt -> v]} { return [string trim $v] }
+#   return "n/a"
+# }
+# puts "POWER_SUMMARY total_w=[grab $rpt {Total On-Chip Power \(W\)\s*\|\s*([0-9.]+)}]\
+#  dynamic_w=[grab $rpt {^\|\s*Dynamic \(W\)\s*\|\s*([0-9.]+)}] static_w=[grab $rpt {Device Static \(W\)\s*\|\s*([0-9.]+)}]\
+#  confidence=[grab $rpt {Confidence Level\s*\|\s*(\w+)}] nets_matched=\{[grab $rpt {Design Nets Matched\s*\|\s*([^|]+)}]\}"
+POWER_SUMMARY total_w=1.623 dynamic_w=0.997 static_w=0.626 confidence=High nets_matched={100%   (90355/90542)}
+# puts "If nets_matched is low, the power number cannot be used."
+If nets_matched is low, the power number cannot be used.
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 26 05:04:01 2026...

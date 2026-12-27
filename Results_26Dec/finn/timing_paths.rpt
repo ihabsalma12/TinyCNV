@@ -1,0 +1,1087 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Sat Dec 26 04:22:49 2026
+| Host              : Moataz-Megahed running 64-bit major release  (build 9200)
+| Command           : report_timing -max_paths 20 -file E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/timing_paths.rpt
+| Design            : finn_design_wrapper
+| Device            : xczu9eg-ffvb1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.712ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1458]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.182ns  (logic 0.229ns (5.475%)  route 3.953ns (94.525%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.828     4.212    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X62Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1458]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X62Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1458]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X62Y360        FDRE (Setup_GFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1458]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.212    
+  -------------------------------------------------------------------
+                         slack                                  0.712    
+
+Slack (MET) :             0.712ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1459]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.182ns  (logic 0.229ns (5.475%)  route 3.953ns (94.525%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.828     4.212    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X62Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1459]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X62Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1459]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X62Y360        FDRE (Setup_FFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1459]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.212    
+  -------------------------------------------------------------------
+                         slack                                  0.712    
+
+Slack (MET) :             0.716ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1453]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.178ns  (logic 0.229ns (5.481%)  route 3.949ns (94.519%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.824     4.208    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X60Y361        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1453]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X60Y361        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1453]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X60Y361        FDRE (Setup_BFF_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1453]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.208    
+  -------------------------------------------------------------------
+                         slack                                  0.716    
+
+Slack (MET) :             0.716ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1457]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.178ns  (logic 0.229ns (5.481%)  route 3.949ns (94.519%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.824     4.208    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X60Y361        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1457]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X60Y361        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1457]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X60Y361        FDRE (Setup_AFF_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1457]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.208    
+  -------------------------------------------------------------------
+                         slack                                  0.716    
+
+Slack (MET) :             0.822ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1366]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.072ns  (logic 0.229ns (5.623%)  route 3.843ns (94.377%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.718     4.102    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X49Y308        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1366]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X49Y308        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1366]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X49Y308        FDRE (Setup_AFF_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1366]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.102    
+  -------------------------------------------------------------------
+                         slack                                  0.822    
+
+Slack (MET) :             0.823ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1452]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.072ns  (logic 0.271ns (6.655%)  route 3.801ns (93.345%))
+  Logic Levels:           3  (BUFGCE=1 LUT2=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X68Y325        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y325        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/Q
+                         net (fo=8, routed)           0.099     0.207    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg__0
+    SLICE_X69Y325        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.112     0.319 r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.free2_inferred_i_1__1/O
+                         net (fo=2, routed)           0.760     1.079    MVAU_rtl_1/inst/genActReplay.activation_replay/out
+    SLICE_X96Y325        LUT3 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.053     1.132 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1/O
+                         net (fo=1, routed)           1.208     2.340    MVAU_rtl_1/inst/genActReplay.activation_replay/OVld_reg_1[0]_bufg_place
+    BUFGCE_X0Y92         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.368 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.734     4.102    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1535]_0[0]
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1452]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1452]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X60Y360        FDRE (Setup_BFF_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1452]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.102    
+  -------------------------------------------------------------------
+                         slack                                  0.823    
+
+Slack (MET) :             0.823ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1453]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.072ns  (logic 0.271ns (6.655%)  route 3.801ns (93.345%))
+  Logic Levels:           3  (BUFGCE=1 LUT2=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X68Y325        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y325        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/Q
+                         net (fo=8, routed)           0.099     0.207    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg__0
+    SLICE_X69Y325        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.112     0.319 r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.free2_inferred_i_1__1/O
+                         net (fo=2, routed)           0.760     1.079    MVAU_rtl_1/inst/genActReplay.activation_replay/out
+    SLICE_X96Y325        LUT3 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.053     1.132 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1/O
+                         net (fo=1, routed)           1.208     2.340    MVAU_rtl_1/inst/genActReplay.activation_replay/OVld_reg_1[0]_bufg_place
+    BUFGCE_X0Y92         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.368 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.734     4.102    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1535]_0[0]
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1453]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1453]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X60Y360        FDRE (Setup_AFF_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1453]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.102    
+  -------------------------------------------------------------------
+                         slack                                  0.823    
+
+Slack (MET) :             0.823ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1457]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.072ns  (logic 0.271ns (6.655%)  route 3.801ns (93.345%))
+  Logic Levels:           3  (BUFGCE=1 LUT2=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X68Y325        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y325        FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.078     0.108 f  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg/Q
+                         net (fo=8, routed)           0.099     0.207    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Rs2_reg__0
+    SLICE_X69Y325        LUT2 (Prop_A5LUT_SLICEL_I0_O)
+                                                      0.112     0.319 r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.free2_inferred_i_1__1/O
+                         net (fo=2, routed)           0.760     1.079    MVAU_rtl_1/inst/genActReplay.activation_replay/out
+    SLICE_X96Y325        LUT3 (Prop_A6LUT_SLICEM_I2_O)
+                                                      0.053     1.132 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1/O
+                         net (fo=1, routed)           1.208     2.340    MVAU_rtl_1/inst/genActReplay.activation_replay/OVld_reg_1[0]_bufg_place
+    BUFGCE_X0Y92         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.368 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkMem.Dat2[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.734     4.102    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1535]_0[0]
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1457]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X60Y360        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1457]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X60Y360        FDRE (Setup_CFF_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkMem.Dat2_reg[1457]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.102    
+  -------------------------------------------------------------------
+                         slack                                  0.823    
+
+Slack (MET) :             0.823ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1367]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.072ns  (logic 0.229ns (5.623%)  route 3.843ns (94.377%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.718     4.102    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X49Y308        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1367]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X49Y308        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1367]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X49Y308        FDRE (Setup_AFF2_SLICEM_C_CE)
+                                                     -0.060     4.926    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[1367]
+  -------------------------------------------------------------------
+                         required time                          4.926    
+                         arrival time                          -4.102    
+  -------------------------------------------------------------------
+                         slack                                  0.823    
+
+Slack (MET) :             0.827ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[792]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.068ns  (logic 0.229ns (5.630%)  route 3.839ns (94.370%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.713     4.098    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[792]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[792]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_EFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[792]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.098    
+  -------------------------------------------------------------------
+                         slack                                  0.827    
+
+Slack (MET) :             0.827ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[794]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.068ns  (logic 0.229ns (5.630%)  route 3.839ns (94.370%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.713     4.098    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[794]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[794]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_FFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[794]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.098    
+  -------------------------------------------------------------------
+                         slack                                  0.827    
+
+Slack (MET) :             0.827ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[984]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.068ns  (logic 0.229ns (5.630%)  route 3.839ns (94.370%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.713     4.098    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[984]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[984]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_GFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[984]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.098    
+  -------------------------------------------------------------------
+                         slack                                  0.827    
+
+Slack (MET) :             0.827ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[986]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.068ns  (logic 0.229ns (5.630%)  route 3.839ns (94.370%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.713     4.098    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[986]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[986]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_HFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[986]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.098    
+  -------------------------------------------------------------------
+                         slack                                  0.827    
+
+Slack (MET) :             0.829ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[787]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.066ns  (logic 0.229ns (5.632%)  route 3.837ns (94.368%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.711     4.096    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[787]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[787]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[787]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.096    
+  -------------------------------------------------------------------
+                         slack                                  0.829    
+
+Slack (MET) :             0.829ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[793]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.066ns  (logic 0.229ns (5.632%)  route 3.837ns (94.368%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.711     4.096    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[793]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[793]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_FFF_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[793]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.096    
+  -------------------------------------------------------------------
+                         slack                                  0.829    
+
+Slack (MET) :             0.829ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[795]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.066ns  (logic 0.229ns (5.632%)  route 3.837ns (94.368%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.711     4.096    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[795]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[795]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_GFF_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[795]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.096    
+  -------------------------------------------------------------------
+                         slack                                  0.829    
+
+Slack (MET) :             0.829ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[985]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.066ns  (logic 0.229ns (5.632%)  route 3.837ns (94.368%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.711     4.096    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[985]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X52Y305        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[985]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X52Y305        FDRE (Setup_HFF_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[985]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.096    
+  -------------------------------------------------------------------
+                         slack                                  0.829    
+
+Slack (MET) :             0.831ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[657]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.064ns  (logic 0.229ns (5.635%)  route 3.835ns (94.365%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.020 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.710     4.094    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X51Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[657]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.020     5.020    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X51Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[657]/C
+                         clock pessimism              0.000     5.020    
+                         clock uncertainty           -0.035     4.985    
+    SLICE_X51Y336        FDRE (Setup_HFF2_SLICEL_C_CE)
+                                                     -0.060     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[657]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.094    
+  -------------------------------------------------------------------
+                         slack                                  0.831    
+
+Slack (MET) :             0.831ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[659]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.064ns  (logic 0.229ns (5.635%)  route 3.835ns (94.365%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.710     4.094    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X50Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[659]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X50Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[659]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X50Y336        FDRE (Setup_EFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[659]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.094    
+  -------------------------------------------------------------------
+                         slack                                  0.831    
+
+Slack (MET) :             0.831ns  (required time - arrival time)
+  Source:                 MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[661]/CE
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.064ns  (logic 0.229ns (5.635%)  route 3.835ns (94.365%))
+  Logic Levels:           2  (BUFGCE=1 LUT3=1)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 5.021 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.030     0.030    MVAU_rtl_1/inst/ap_clk
+    SLICE_X68Y320        FDRE                                         r  MVAU_rtl_1/inst/blkOutput.OLock_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y320        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  MVAU_rtl_1/inst/blkOutput.OLock_reg/Q
+                         net (fo=18, routed)          0.168     0.274    MVAU_rtl_1/inst/genActReplay.activation_replay/ODat_reg[0]_0
+    SLICE_X68Y323        LUT3 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     0.399 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1/O
+                         net (fo=6, routed)           1.958     2.356    MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.ce3_bufg_place
+    BUFGCE_X0Y80         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     2.384 r  MVAU_rtl_1/inst/genActReplay.activation_replay/genReplayQueue.blkStreamOut.ODat[1535]_i_1_bufg_place/O
+                         net (fo=1534, routed)        1.710     4.094    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.ce3
+    SLICE_X50Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[661]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=47453, unset)        0.021     5.021    MVAU_rtl_1_wstrm/core/genUnpumped.mem/ap_clk
+    SLICE_X50Y336        FDRE                                         r  MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[661]/C
+                         clock pessimism              0.000     5.021    
+                         clock uncertainty           -0.035     4.986    
+    SLICE_X50Y336        FDRE (Setup_FFF2_SLICEM_C_CE)
+                                                     -0.061     4.925    MVAU_rtl_1_wstrm/core/genUnpumped.mem/genReplayQueue.blkStreamOut.ODat_reg[661]
+  -------------------------------------------------------------------
+                         required time                          4.925    
+                         arrival time                          -4.094    
+  -------------------------------------------------------------------
+                         slack                                  0.831    
+
+
+
+

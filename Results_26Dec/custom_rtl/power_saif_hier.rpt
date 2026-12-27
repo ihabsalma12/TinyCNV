@@ -1,0 +1,195 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date             : Sat Dec 26 05:05:31 2026
+| Host             : Moataz-Megahed running 64-bit major release  (build 9200)
+| Command          : report_power -hierarchical_depth 3 -file E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/power_saif_hier.rpt
+| Design           : rc_axis_top
+| Device           : xczu9eg-ffvb1156-2-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------------------------------------------------------------------------------------------+
+| Total On-Chip Power (W)  | 3.691                                                                                            |
+| Design Power Budget (W)  | Unspecified*                                                                                     |
+| Power Budget Margin (W)  | NA                                                                                               |
+| Dynamic (W)              | 3.053                                                                                            |
+| Device Static (W)        | 0.638                                                                                            |
+| Effective TJA (C/W)      | 1.0                                                                                              |
+| Max Ambient (C)          | 96.4                                                                                             |
+| Junction Temperature (C) | 28.6                                                                                             |
+| Confidence Level         | High                                                                                             |
+| Setting File             | ---                                                                                              |
+| Simulation Activity File | E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/activity.saif |
+| Design Nets Matched      | 100%   (222416/222692)                                                                           |
++--------------------------+--------------------------------------------------------------------------------------------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.418 |        3 |       --- |             --- |
+| CLB Logic                |     1.302 |   182584 |       --- |             --- |
+|   LUT as Distributed RAM |     0.881 |    19208 |    144000 |           13.34 |
+|   LUT as Logic           |     0.347 |    72468 |    274080 |           26.44 |
+|   CARRY8                 |     0.064 |     8059 |     34260 |           23.52 |
+|   Register               |     0.010 |    39541 |    548160 |            7.21 |
+|   LUT as Shift Register  |    <0.001 |        7 |    144000 |           <0.01 |
+|   BUFG                   |    <0.001 |        1 |        32 |            3.13 |
+|   Others                 |     0.000 |     2131 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |      801 |    274080 |            0.29 |
+| Signals                  |     0.793 |   156067 |       --- |             --- |
+| Block RAM                |     0.042 |       28 |       912 |            3.07 |
+| DSPs                     |     0.498 |      512 |      2520 |           20.32 |
+| Static Power             |     0.638 |          |           |                 |
+| Total                    |     3.691 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint           |       0.850 |     3.791 |       3.589 |      0.202 |       NA    | Unspecified | NA         |
+| Vccint_io        |       0.850 |     0.036 |       0.000 |      0.036 |       NA    | Unspecified | NA         |
+| Vccbram          |       0.850 |     0.006 |       0.003 |      0.003 |       NA    | Unspecified | NA         |
+| Vccaux           |       1.800 |     0.193 |       0.000 |      0.193 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.033 |       0.000 |      0.033 |       NA    | Unspecified | NA         |
+| Vcco33           |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15           |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135          |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12           |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10           |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc           |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP      |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTLP      |       0.850 |     0.005 |       0.000 |      0.005 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVCC     |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP_DDR  |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSPLL        |       1.200 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVTT     |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSDDR_504   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSAUX        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VCC_PSBATT       |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSDDR_PLL    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO0_500   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO1_501   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO2_502   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO3_503   |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSADC        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
+| VMGTAVCC (GTH)   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTAVTT (GTH)   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VMGTVCCAUX (GTH) |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+--------+
+| User Input Data             | Confidence | Details                                        | Action |
++-----------------------------+------------+------------------------------------------------+--------+
+| Design implementation state | High       | Design is routed                               |        |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |        |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |        |
+| Internal nodes activity     | High       | User specified more than 25% of internal nodes |        |
+| Device models               | High       | Device models are Production                   |        |
+|                             |            |                                                |        |
+| Overall confidence level    | High       |                                                |        |
++-----------------------------+------------+------------------------------------------------+--------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 1.0                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 1.5                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-------+--------+-----------------+
+| Clock | Domain | Constraint (ns) |
++-------+--------+-----------------+
+| clk   | clk    |             5.0 |
++-------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++-------------------+-----------+
+| Name              | Power (W) |
++-------------------+-----------+
+| rc_axis_top       |     3.053 |
+|   u_core          |     3.050 |
+|     g_fw[0].u_fw1 |     0.007 |
+|     g_fw[0].u_fw2 |     0.003 |
+|     g_fw[1].u_fw1 |     0.007 |
+|     g_fw[1].u_fw2 |     0.003 |
+|     g_fw[2].u_fw1 |     0.007 |
+|     g_fw[2].u_fw2 |     0.003 |
+|     g_fw[3].u_fw1 |     0.007 |
+|     g_fw[3].u_fw2 |     0.003 |
+|     g_wb[0].u_wb  |     0.002 |
+|     g_wb[10].u_wb |     0.001 |
+|     g_wb[11].u_wb |     0.001 |
+|     g_wb[12].u_wb |     0.001 |
+|     g_wb[13].u_wb |     0.001 |
+|     g_wb[14].u_wb |     0.001 |
+|     g_wb[15].u_wb |     0.002 |
+|     g_wb[1].u_wb  |     0.001 |
+|     g_wb[2].u_wb  |     0.001 |
+|     g_wb[3].u_wb  |     0.001 |
+|     g_wb[4].u_wb  |     0.001 |
+|     g_wb[5].u_wb  |     0.001 |
+|     g_wb[6].u_wb  |     0.001 |
+|     g_wb[7].u_wb  |     0.001 |
+|     g_wb[8].u_wb  |     0.001 |
+|     g_wb[9].u_wb  |     0.001 |
+|     u_arr         |     2.687 |
++-------------------+-----------+
+
+

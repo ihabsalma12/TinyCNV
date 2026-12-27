@@ -1,0 +1,118 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 23-feb-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Dec 26 03:46:11 2026
+# Process ID         : 812
+# Current directory  : E:/mod2/phase2/hw_reconfig
+# Command line       : vivado.exe -mode batch -nojournal -log vivado\validate_T5.0.log -source vivado\validate.tcl -tclargs vivado/mem vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0
+# Log file           : E:/mod2/phase2/hw_reconfig/vivado/validate_T5.0.log
+# Journal file       : 
+# Running On         : Moataz-Megahed
+# Platform           : Windows 11
+# Operating System   : 22631
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1255U
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 33974 MB
+# Swap memory        : 14167 MB
+# Total Virtual      : 48141 MB
+# Available Virtual  : 7453 MB
+#-----------------------------------------------------------
+source {vivado\validate.tcl}
+# set mem  [file normalize [lindex $argv 0]]
+# if {![file exists [file join $mem wb0.mem]]} { puts "ERROR: no weight files in $mem: vivado/mem is missing"; exit 2 }
+# set here   [file normalize [file dirname [info script]]/..]
+# set golden [file normalize $here/../export/golden]
+# if {![file exists [file join $golden img015 input.mem]]} { puts "ERROR: golden images not found in $golden"; exit 2 }
+# set rtl {}
+# foreach f {rc_pe.sv rc_pe_pair.sv rc_array.sv rc_top.sv rc_axis_top.sv} { lappend rtl [file join $here rtl $f] }
+# set build ""
+# if {[llength $argv] > 1} {
+#   set build [file normalize [lindex $argv 1]]
+#   if {![file exists [file join $build routed.dcp]]} { puts "ERROR: no routed.dcp in $build: run rc_impl.tcl first"; exit 2 }
+# }
+# source [file join $here vivado sim_common.tcl]
+## proc exe_of {name} {
+##   set exe $name
+##   if {$::tcl_platform(platform) eq "windows"} { append exe .bat }      ;# xvlog, xelab and xsim are .bat files on Windows
+##   if {[info exists ::env(XILINX_VIVADO)]} {
+##     set full [file join $::env(XILINX_VIVADO) bin $exe]
+##     if {[file exists $full]} { set exe $full }
+##   }
+##   return $exe
+## }
+## proc tool {name args} {
+##   set failed [catch {exec [exe_of $name] {*}$args 2>@1} log]
+##   set fh [open $name.out w]; puts $fh $log; close $fh
+##   if {$failed} { puts $log; puts "VALIDATE_FAILED: $name stopped with an error (full text above, in [pwd])"; exit 1 }
+##   return $log
+## }
+## proc run_sim {args} {
+##   file delete xsim.out
+##   set exe [exe_of xsim]
+##   set failed [catch {exec $exe {*}$args -log xsim.out >@stdout 2>@stdout} msg]
+##   if {![file exists xsim.out]} { return [tool xsim {*}$args] }         ;# no live output possible: run it silently
+##   set fh [open xsim.out r]; set log [read $fh]; close $fh
+##   if {$failed} { puts $log; puts "VALIDATE_FAILED: xsim stopped with an error: $msg (in [pwd])"; exit 1 }
+##   return $log
+## }
+## proc make_tb {tb out nimg {period 10.0} {saif 0}} {
+##   set fh [open [file join $::here tb $tb] r]; set s [read $fh]; close $fh
+##   set s [string map [list "`MDIR" "\"$::mem\"" "\"../export/golden\"" "\"$::golden\"" "int nimg = 32;" "int nimg = $nimg;" \
+##     "PERIOD_NS = 10.0" "PERIOD_NS = $period" "SAIF = 0)" "SAIF = $saif)"] $s]
+##   set fh [open $out w]; puts -nonewline $fh $s; close $fh
+## }
+## proc write_netlist {build} {
+##   set v [file join $build funcsim.v]; set dcp [file join $build routed.dcp]
+##   if {[file exists $v] && [file mtime $v] > [file mtime $dcp]} { return $v }
+##   puts "== writing the finished circuit as Verilog"
+##   if {[llength [current_design -quiet]] == 0} { open_checkpoint $dcp }
+##   write_verilog -mode funcsim -force $v
+##   return $v
+## }
+## proc compile_netlist {v top args} {
+##   puts "== compiling the finished circuit (several minutes, no output)"
+##   tool xvlog [file join $::env(XILINX_VIVADO) data verilog src glbl.v] $v
+##   tool xvlog -sv -d NETLIST tb_local.sv
+##   tool xelab {*}$args -L unisims_ver -L secureip --timescale 1ns/1ps -s snap work.$top work.glbl
+## }
+# set all_ok 1
+# proc run_test {label top sources nimg pass_re line_re {netlist 0}} {
+#   set dir [file join $::here vivado sim_$label]
+#   file mkdir $dir
+#   set old [pwd]; cd $dir
+#   make_tb $top.sv tb_local.sv $nimg
+#   puts "== $label: simulating"
+#   if {$netlist} {
+#     compile_netlist $sources $top
+#   } else {
+#     tool xvlog -sv {*}$sources tb_local.sv
+#     tool xelab --timescale 1ns/1ps -s snap work.$top
+#   }
+#   set log [run_sim snap -R]
+#   cd $old
+#   foreach l [split $log \n] { if {[regexp $line_re $l]} { puts $l } }
+#   set ok [regexp $pass_re $log]
+#   puts "VALIDATE $label [expr {$ok ? {PASS} : {FAIL}}]"
+#   if {!$ok} { set ::all_ok 0; puts "  full output: [file join $dir xsim.out]" }
+# }
+# if {$build eq ""} {
+#   # RC_TEST=core or stream runs only that test (so both can run at the same time). Not set: both, one after the other.
+#   set only [expr {[info exists ::env(RC_TEST)] ? $::env(RC_TEST) : ""}]
+#   if {$only ne "stream"} { run_test core   tb_rc_top  $rtl 32 {STAGE3 16 of 16 images passed \(PASS\)} {^(RESULT|STAGE3|  MISMATCH)} }
+#   if {$only ne "core"} { run_test stream tb_rc_axis $rtl 32 {AXIS .* 32 images, bad=0 frame_err=0 .*-> PASS} {^AXIS} }
+# } else {
+#   set v [write_netlist $build]
+#   run_test netlist tb_rc_axis $v 2 {AXIS .* 2 images, bad=0 frame_err=0 .*-> PASS} {^AXIS} 1
+# }
+== netlist: simulating
+== compiling the finished circuit (several minutes, no output)
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 2 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 2 -> PASS
+VALIDATE netlist PASS
+# if {$all_ok} { puts "VALIDATE_OK" } else { puts "VALIDATE_FAILED"; exit 1 }
+VALIDATE_OK
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 26 04:21:39 2026...

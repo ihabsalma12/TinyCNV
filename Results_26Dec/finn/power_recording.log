@@ -1,0 +1,66 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Dec 26 04:40:46 2026
+# Process ID         : 22420
+# Current directory  : E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power
+# Command line       : xsim.exe -log xsim.out -mode tcl -source {xsim.dir/snap/xsim_script.tcl}
+# Log file           : E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power/xsim.out
+# Journal file       : E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power\xsim.jou
+# Running On         : Moataz-Megahed
+# Platform           : Windows 11
+# Operating System   : 22631
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1255U
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 33974 MB
+# Swap memory        : 10522 MB
+# Total Virtual      : 44496 MB
+# Available Virtual  : 9154 MB
+#-----------------------------------------------------------
+source xsim.dir/snap/xsim_script.tcl
+# xsim {snap} -autoloadwcfg -tclbatch {saif.tcl}
+Time resolution is 1 ps
+source saif.tcl
+## run all
+image 1 of 5 done
+image 2 of 5 done
+image 3 of 5 done
+$stop called at time : 66072500 ps : File "E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power/tb_local.sv" Line 65
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:13:27 . Memory (MB): peak = 239.422 ; gain = 0.000
+## puts {RECORDING two images}
+RECORDING two images
+## open_saif activity.saif
+## source E:/fk/vivado/log_all.tcl
+### proc log_blocks {top} {
+###   set todo [list $top]; set blocks 0; set signals 0; set failed 0
+###   while {[llength $todo]} {
+###     set s [lindex $todo 0]; set todo [lrange $todo 1 end]
+###     current_scope $s
+###     incr blocks
+###     if {$blocks > 100000} { error "too many blocks" }
+###     set o [get_objects -quiet *]
+###     if {[llength $o]} {
+###       incr signals [llength $o]
+###       if {[catch {log_saif $o} msg]} { incr failed; if {$failed < 4} { puts "LOG_FAILED $s: $msg" } }
+###     }
+###     foreach c [get_scopes -quiet *] { lappend todo $c }
+###   }
+###   puts "LOGGED blocks=$blocks signals=$signals failed_blocks=$failed"
+### }
+## log_blocks /tb_finn/dut
+LOGGED blocks=292 signals=52212 failed_blocks=0
+## run all
+image 4 of 5 done
+image 5 of 5 done
+SIM_RESULT OK images=5 logits_wrong=0 classes_wrong=0 first_image_latency_cycles=6940 cycles_per_image=3087
+$stop called at time : 96942500 ps : File "E:/fk/vivado/out_match_hls_xczu9eg-ffvb1156-2-e_T5.0/sim_power/tb_local.sv" Line 75
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:05:31 . Memory (MB): peak = 239.992 ; gain = 0.000
+## close_saif
+## quit
+INFO: Simulation Memory Usage: 718236 KB (Peak: 718236 KB)
+INFO: Simulation CPU Usage: 61827 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 26 04:59:50 2026...

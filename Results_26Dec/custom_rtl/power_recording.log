@@ -1,0 +1,81 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Dec 26 04:31:37 2026
+# Process ID         : 12580
+# Current directory  : E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power
+# Command line       : xsim.exe -log xsim.out -mode tcl -source {xsim.dir/snap/xsim_script.tcl}
+# Log file           : E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/xsim.out
+# Journal file       : E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power\xsim.jou
+# Running On         : Moataz-Megahed
+# Platform           : Windows 11
+# Operating System   : 22631
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1255U
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 33974 MB
+# Swap memory        : 10522 MB
+# Total Virtual      : 44496 MB
+# Available Virtual  : 8598 MB
+#-----------------------------------------------------------
+source xsim.dir/snap/xsim_script.tcl
+# xsim {snap} -autoloadwcfg -tclbatch {saif.tcl}
+Time resolution is 1 ps
+source saif.tcl
+## run all
+PROGRESS cycle 500 of about 13545
+PROGRESS cycle 1000 of about 13545
+PROGRESS cycle 1500 of about 13545
+PROGRESS cycle 2000 of about 13545
+PROGRESS cycle 2500 of about 13545
+PROGRESS cycle 3000 of about 13545
+PROGRESS cycle 3500 of about 13545
+$stop called at time : 17767500 ps : File "E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/tb_local.sv" Line 35
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:10:22 . Memory (MB): peak = 301.148 ; gain = 0.000
+## open_saif activity.saif
+## source E:/mod2/phase2/hw_reconfig/vivado/log_all.tcl
+### proc log_blocks {top} {
+###   set todo [list $top]; set blocks 0; set signals 0; set failed 0
+###   while {[llength $todo]} {
+###     set s [lindex $todo 0]; set todo [lrange $todo 1 end]
+###     current_scope $s
+###     incr blocks
+###     if {$blocks > 100000} { error "too many blocks" }
+###     set o [get_objects -quiet *]
+###     if {[llength $o]} {
+###       incr signals [llength $o]
+###       if {[catch {log_saif $o} msg]} { incr failed; if {$failed < 4} { puts "LOG_FAILED $s: $msg" } }
+###     }
+###     foreach c [get_scopes -quiet *] { lappend todo $c }
+###   }
+###   puts "LOGGED blocks=$blocks signals=$signals failed_blocks=$failed"
+### }
+## log_blocks /tb_rc_axis/dut
+LOGGED blocks=1060 signals=197559 failed_blocks=0
+## puts {RECORDING two images}
+RECORDING two images
+## run all
+PROGRESS cycle 4000 of about 13545
+PROGRESS cycle 4500 of about 13545
+PROGRESS cycle 5000 of about 13545
+PROGRESS cycle 5500 of about 13545
+PROGRESS cycle 6000 of about 13545
+PROGRESS cycle 6500 of about 13545
+PROGRESS cycle 7000 of about 13545
+PROGRESS cycle 7500 of about 13545
+PROGRESS cycle 8000 of about 13545
+PROGRESS cycle 8500 of about 13545
+PROGRESS cycle 9000 of about 13545
+PROGRESS cycle 9500 of about 13545
+PROGRESS cycle 10000 of about 13545
+POWER_TB_SUMMARY images=2 bad=0 window_cycles=6630
+$stop called at time : 50917500 ps : File "E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/tb_local.sv" Line 38
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:15:33 . Memory (MB): peak = 304.516 ; gain = 0.000
+## close_saif
+## quit
+INFO: Simulation Memory Usage: 1385088 KB (Peak: 1385088 KB)
+INFO: Simulation CPU Usage: 289499 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 26 04:57:51 2026...

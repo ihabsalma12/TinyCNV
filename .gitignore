@@ -1,15 +1,27 @@
 # Ignore everything
 *
 
-# Except this folder
+# Except these folders
 !Milestone1_Modified32x32/
+!ToVivado_Windows_modified_2/
+!Results_26Dec/
+!finn/
 !paper
 
-# Include everything inside it
+# Include everything inside them
 !Milestone1_Modified32x32/**
+!ToVivado_Windows_modified_2/**
+!Results_26Dec/**
+!finn/**
 !paper/**
 
 # Other files to include
+!README.md
 !brevitascifar10.ipynb
 !CMP627_DNN_Hardware_Acceleration_Project.pdf
 !.gitignore
+
+# Never include
+__pycache__/
+*.lic
+*.dcp

@@ -1,0 +1,272 @@
+<?xml version="1.0"?>
+<POWERDATA author="Vivado Power Analysis" dataVersion="2026.2" design="rc_axis_top" designState="routed" date="Sun Dec 27 00:26:12 2026" pwrOpt="BRAMPwropt" activityLevel="simulation">
+	<ENVIRONMENT>
+		<DEVICE part="xczu9eg" grade="extended" package="ffvb1156" speed="-2" process="typical" vid="No">
+		</DEVICE>
+		<VOLTAGESOURCES>
+			<SOURCE name="Vccbram" voltage="0.850000" icc="0.002549" iccq="0.002998" power="0.004714">
+			</SOURCE>
+			<SOURCE name="Vccint" voltage="0.850000" icc="3.588660" iccq="0.201897" power="3.221974">
+			</SOURCE>
+			<SOURCE name="Vccaux" voltage="1.800000" icc="0.000000" iccq="0.193064" power="0.347516">
+			</SOURCE>
+			<SOURCE name="Vccint_io" voltage="0.850000" icc="0.000000" iccq="0.035784" power="0.030417">
+			</SOURCE>
+			<SOURCE name="Vccaux_io" voltage="1.800000" icc="0.000000" iccq="0.032623" power="0.058721">
+			</SOURCE>
+			<SOURCE name="Vccadc" voltage="1.800000" icc="0.000000" iccq="0.008000" power="0.014400">
+			</SOURCE>
+			<SOURCE name="VCC_PSINTLP" voltage="0.850000" icc="0.000000" iccq="0.005372" power="0.004567">
+			</SOURCE>
+			<SOURCE name="VCC_PSPLL" voltage="1.200000" icc="0.000000" iccq="0.001500" power="0.001800">
+			</SOURCE>
+			<SOURCE name="VCC_PSAUX" voltage="1.800000" icc="0.000000" iccq="0.002200" power="0.003960">
+			</SOURCE>
+			<SOURCE name="VCC_PSADC" voltage="1.800000" icc="0.000000" iccq="0.001500" power="0.002700">
+			</SOURCE>
+			<SOURCE name="VCC_PSBATT" voltage="1.200000" icc="0.000000" iccq="0.000000" power="0.000000">
+			</SOURCE>
+		</VOLTAGESOURCES>
+		<THERMAL>
+			<AMBIENT value="25.000000">
+			</AMBIENT>
+			<AIRFLOW value="250.000000">
+			</AIRFLOW>
+			<HEATSINK value="medium (Medium Profile)">
+			</HEATSINK>
+			<BOARDSELECTION value="medium (10&quot;x10&quot;)">
+			</BOARDSELECTION>
+			<BOARDLAYERS value="12to15 (12 to 15 Layers)">
+			</BOARDLAYERS>
+			<TSA value="1.500000">
+			</TSA>
+			<TJB value="2.400000">
+			</TJB>
+			<BOARDTEMP value="25.0 (C)">
+			</BOARDTEMP>
+			<JUNCTION value="28.6 (C)">
+			</JUNCTION>
+		</THERMAL>
+	</ENVIRONMENT>
+	<BLOCKDETAILS>
+		<BYTYPE>
+			<BLOCKTYPE name="Clocks">
+				<CLOCK name="clk" freq="200.000000" belFanout="76716" sliceFanout="26380" FoPerSite="2.908112" sliceEnableRate="0.223241" leafs="0.000000" hrows="0.000000" power="0.418187">
+				</CLOCK>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="LOGIC">
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="15.636364" toggleRate2="18.409370" totalRate="2018107.944977" name="clk" hierName="rc_axis_top/u_core" writeRate="0.000000" enableRate="0.000000" fanout="1.927995" ru="7.306445" fanout2="1.869878" totalFanout="103516.000000" fanoutRate="1636690.496921" numNets="119490" extNets="53691" SMUX="800" carry8s="6769" luts="72318" logicCap="43356869965" signalCap="18989601.161697" power="0.388630" sp="0.209094">
+				</LOGIC>
+				<LOGIC clock="clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="22.270899" toggleRate2="4.730015" totalRate="23.650076" name="clk" hierName="rc_axis_top/u_core" writeRate="0.000000" enableRate="1.000000" fanout="4.200000" ru="9.596673" fanout2="4.200000" totalFanout="21.000000" fanoutRate="143.831073" numNets="5" extNets="5" SRL="5" logicCap="4489528" signalCap="10250.883591" power="0.000073" sp="0.000052">
+				</LOGIC>
+				<LOGIC clock="clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="84.529144" toggleRate2="12.138168" totalRate="441222.517383" name="clk" hierName="rc_axis_top/u_core" writeRate="0.785241" enableRate="0.000000" fanout="1.140845" ru="4.309785" fanout2="1.140853" totalFanout="41472.000000" fanoutRate="482299.666579" numNets="36616" extNets="36352" RAM="19208" logicCap="27576827159" signalCap="7719956.175480" power="0.880756" sp="0.065587">
+				</LOGIC>
+				<LOGIC clock="clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="4.407429" toggleRate2="6.865454" totalRate="160655.188465" name="clk" hierName="rc_axis_top/u_core" writeRate="0.000000" enableRate="0.399270" fanout="3.501632" ru="12.120799" fanout2="4.219061" totalFanout="127638.000000" fanoutRate="523694.890159" numNets="36451" extNets="36451" ffs="36451" logicCap="2264897972" signalCap="20823846.585022" power="0.008097" sp="0.078237">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="37.959716" toggleRate="19.077106" toggleRate2="38.119253" totalRate="532347.586882" name="High_Fanout_Nets" hierName="rc_axis_top/u_core" writeRate="0.000000" enableRate="0.951890" fanout="30.049538" ru="26.091215" fanout2="29.251772" totalFanout="422797.000000" fanoutRate="3741030.464273" numNets="14070" extNets="14070" BUFG="1" SMUX="1" SRL="2" carry8s="1274" ffs="2649" luts="149" logicCap="1087915462" signalCap="35622801.089478" power="0.023960" sp="0.349486">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="5.322843" toggleRate2="14.937019" totalRate="555.972857" name="clk" hierName="rc_axis_top" writeRate="0.000000" enableRate="0.000000" fanout="3.666667" ru="4.619275" fanout2="2.000000" totalFanout="55.000000" fanoutRate="27.556561" numNets="159" extNets="15" carry8s="16" luts="19" logicCap="10153198" signalCap="302.676071" power="0.000033" sp="0.000000">
+				</LOGIC>
+				<LOGIC clock="clk" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="1.195992" toggleRate2="1.861096" totalRate="520.256416" name="clk" hierName="rc_axis_top" writeRate="0.000000" enableRate="0.116652" fanout="3.297767" ru="13.003111" fanout2="3.881720" totalFanout="1329.000000" fanoutRate="1495.098062" numNets="435" extNets="403" ffs="435" logicCap="21276801" signalCap="212082.944061" power="0.000026" sp="0.000177">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="3.854031" toggleRate="1.693680" toggleRate2="2.458522" totalRate="17.269985" name="High_Fanout_Nets" hierName="rc_axis_top" writeRate="0.000000" enableRate="0.028959" fanout="922.000000" ru="29.536580" fanout2="884.571429" totalFanout="7376.000000" fanoutRate="8292.006074" numNets="8" extNets="8" ffs="6" luts="2" logicCap="1283857" signalCap="193404.952148" power="0.000003" sp="0.000231">
+				</LOGIC>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="BRAM">
+				<MODULE name="rc_axis_top/u_core|clk" count="8">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="0.081215" power="0.011962" sp="0.000021" vccbram="0.000798" vccint="0.011165">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="0.922775" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="0.461388" writeMode="WRITE_FIRST" writeRate="0.500000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="4.385788" power="0.001051" sp="0.000489" vccbram="0.000072" vccint="0.000979">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[0].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.818334" power="0.001028" sp="0.000009" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[10].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.836769" power="0.001028" sp="0.000010" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[11].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.836769" power="0.001028" sp="0.000025" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[12].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.883694" power="0.001029" sp="0.000030" vccbram="0.000072" vccint="0.000957">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[13].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.856880" power="0.001028" sp="0.000009" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[14].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.855204" power="0.001028" sp="0.000012" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[15].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="3.648400" power="0.001044" sp="0.000145" vccbram="0.000072" vccint="0.000972">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[1].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="3.681917" power="0.001044" sp="0.000076" vccbram="0.000072" vccint="0.000972">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[2].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="3.772415" power="0.001045" sp="0.000101" vccbram="0.000072" vccint="0.000973">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[3].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.865259" power="0.001029" sp="0.000105" vccbram="0.000072" vccint="0.000957">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[4].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.858555" power="0.001029" sp="0.000008" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[5].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.933970" power="0.001029" sp="0.000054" vccbram="0.000072" vccint="0.000957">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[6].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.908832" power="0.001029" sp="0.000016" vccbram="0.000072" vccint="0.000957">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[7].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.789844" power="0.001028" sp="0.000009" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[8].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="1">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB18" cascade="1" toggleRate="1.823362" power="0.001028" sp="0.000011" vccbram="0.000072" vccint="0.000956">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="u_core/g_wb[9].u_wb/&lt;const0&gt;" clockFreq="0.000000" readWidth="0" writeWidth="0" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="1.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="rc_axis_top/u_core|clk" count="16">
+					<GROUPSUMMARY>
+						<BRAM name="rc_axis_top/u_core|clk" mode="RAMB36" cascade="1" toggleRate="1.657989" power="0.013517" sp="0.003561" vccbram="0.000216" vccint="0.013301">
+							<RAMPORT name="A" clock="clk" clockFreq="200.000000" readWidth="36" writeWidth="36" enableRate="0.077225" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk" clockFreq="200.000000" readWidth="36" writeWidth="36" enableRate="0.077225" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="DSP">
+				<MODULE name="rc_axis_top/u_core|clk" count="512">
+					<GROUPSUMMARY>
+						<DSP48E2 name="rc_axis_top/u_core|clk" clock="clk" toggleRate="15.700022" clockFreq="200.000000" multUsed="Yes" mregUsed="No" preAdderUsed="No" power="0.498197">
+						</DSP48E2>
+					</GROUPSUMMARY>
+				</MODULE>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="IOBANK">
+				<IOBANK numInternalVref="0" numDelayControl="0" numLVDSBanks="0">
+				</IOBANK>
+			</BLOCKTYPE>
+		</BYTYPE>
+	</BLOCKDETAILS>
+</POWERDATA>
+

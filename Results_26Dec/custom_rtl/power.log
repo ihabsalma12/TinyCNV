@@ -1,0 +1,193 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 23-feb-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Dec 26 04:58:35 2026
+# Process ID         : 23560
+# Current directory  : E:/mod2/phase2/hw_reconfig
+# Command line       : vivado.exe -mode batch -nojournal -log vivado\power_T5.0.log -source vivado\power.tcl -tclargs vivado/mem vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0 5.0
+# Log file           : E:/mod2/phase2/hw_reconfig/vivado/power_T5.0.log
+# Journal file       : 
+# Running On         : Moataz-Megahed
+# Platform           : Windows 11
+# Operating System   : 22631
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1255U
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 33974 MB
+# Swap memory        : 8211 MB
+# Total Virtual      : 42185 MB
+# Available Virtual  : 8419 MB
+#-----------------------------------------------------------
+source {vivado\power.tcl}
+# lassign $argv mem build period
+# if {$period eq ""} { puts "ERROR: usage: power.tcl <mem dir> <build dir> <period_ns>"; exit 2 }
+# set mem    [file normalize $mem]
+# set build  [file normalize $build]
+# set here   [file normalize [file dirname [info script]]/..]
+# set golden [file normalize $here/../export/golden]
+# if {![file exists [file join $build routed.dcp]]} { puts "ERROR: no routed.dcp in $build: run run_rc.bat first"; exit 2 }
+# if {![file exists [file join $golden img015 input.mem]]} { puts "ERROR: golden images not found in $golden"; exit 2 }
+# source [file join $here vivado sim_common.tcl]
+## proc exe_of {name} {
+##   set exe $name
+##   if {$::tcl_platform(platform) eq "windows"} { append exe .bat }      ;# xvlog, xelab and xsim are .bat files on Windows
+##   if {[info exists ::env(XILINX_VIVADO)]} {
+##     set full [file join $::env(XILINX_VIVADO) bin $exe]
+##     if {[file exists $full]} { set exe $full }
+##   }
+##   return $exe
+## }
+## proc tool {name args} {
+##   set failed [catch {exec [exe_of $name] {*}$args 2>@1} log]
+##   set fh [open $name.out w]; puts $fh $log; close $fh
+##   if {$failed} { puts $log; puts "VALIDATE_FAILED: $name stopped with an error (full text above, in [pwd])"; exit 1 }
+##   return $log
+## }
+## proc run_sim {args} {
+##   file delete xsim.out
+##   set exe [exe_of xsim]
+##   set failed [catch {exec $exe {*}$args -log xsim.out >@stdout 2>@stdout} msg]
+##   if {![file exists xsim.out]} { return [tool xsim {*}$args] }         ;# no live output possible: run it silently
+##   set fh [open xsim.out r]; set log [read $fh]; close $fh
+##   if {$failed} { puts $log; puts "VALIDATE_FAILED: xsim stopped with an error: $msg (in [pwd])"; exit 1 }
+##   return $log
+## }
+## proc make_tb {tb out nimg {period 10.0} {saif 0}} {
+##   set fh [open [file join $::here tb $tb] r]; set s [read $fh]; close $fh
+##   set s [string map [list "`MDIR" "\"$::mem\"" "\"../export/golden\"" "\"$::golden\"" "int nimg = 32;" "int nimg = $nimg;" \
+##     "PERIOD_NS = 10.0" "PERIOD_NS = $period" "SAIF = 0)" "SAIF = $saif)"] $s]
+##   set fh [open $out w]; puts -nonewline $fh $s; close $fh
+## }
+## proc write_netlist {build} {
+##   set v [file join $build funcsim.v]; set dcp [file join $build routed.dcp]
+##   if {[file exists $v] && [file mtime $v] > [file mtime $dcp]} { return $v }
+##   puts "== writing the finished circuit as Verilog"
+##   if {[llength [current_design -quiet]] == 0} { open_checkpoint $dcp }
+##   write_verilog -mode funcsim -force $v
+##   return $v
+## }
+## proc compile_netlist {v top args} {
+##   puts "== compiling the finished circuit (several minutes, no output)"
+##   tool xvlog [file join $::env(XILINX_VIVADO) data verilog src glbl.v] $v
+##   tool xvlog -sv -d NETLIST tb_local.sv
+##   tool xelab {*}$args -L unisims_ver -L secureip --timescale 1ns/1ps -s snap work.$top work.glbl
+## }
+# set phase [expr {[info exists ::env(RC_PHASE)] ? $::env(RC_PHASE) : ""}]
+# if {$phase ne "sim"} {
+# open_checkpoint [file join $build routed.dcp]
+# set wns [get_property SLACK [get_timing_paths -max_paths 1 -setup]]
+# if {$wns < 0} { puts "ERROR: this build missed its timing (WNS $wns): use a build that passed"; exit 2 }
+# }
+Command: open_checkpoint E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.073 . Memory (MB): peak = 295.633 ; gain = 0.000
+INFO: [Vivado 12-29893] Reading design checkpoint from DCP file 'E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/routed.dcp'
+INFO: [Device 21-403] Loading part xczu9eg-ffvb1156-2-e
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.983 . Memory (MB): peak = 1724.000 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 27006 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2026.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.723 . Memory (MB): peak = 2163.008 ; gain = 18.027
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.303 . Memory (MB): peak = 3119.746 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 3119.746 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3119.746 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 3155.176 ; gain = 35.430
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 3155.176 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:04 . Memory (MB): peak = 3174.770 ; gain = 19.594
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:15 . Memory (MB): peak = 3174.770 ; gain = 55.023
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:15 . Memory (MB): peak = 3174.770 ; gain = 55.023
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.217 . Memory (MB): peak = 3598.656 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 18146 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 512 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 17408 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 2 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 224 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2026.2 (64-bit) build 6713330
+open_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:02:27 . Memory (MB): peak = 3598.656 ; gain = 3312.387
+INFO: [Device 21-10194] Starting initialization of Dedicated connectivity table.
+Dedicated connectivity table was initialized: Time (s): cpu = 00:00:01 ; elapsed = 00:00:03 . Memory (MB): peak = 3604.656 ; gain = 0.000
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:44 ; elapsed = 00:02:22 . Memory (MB): peak = 4201.297 ; gain = 602.641
+# if {$phase eq "sim" && ![file exists [file join $build funcsim.v]]} { puts "ERROR: no funcsim.v in $build"; exit 2 }
+# set v [write_netlist $build]
+# set dir [file join $build sim_power]
+# file mkdir $dir
+# set old [pwd]
+# cd $dir
+# if {$phase ne "report"} {
+# make_tb tb_rc_axis.sv tb_local.sv 4 $period 1
+# compile_netlist $v tb_rc_axis -debug typical
+# set fh [open saif.tcl w]
+# puts $fh "run all\nopen_saif activity.saif\nsource [file join $here vivado log_all.tcl]\nlog_blocks /tb_rc_axis/dut\nputs {RECORDING two images}\nrun all\nclose_saif\nquit"
+# close $fh
+# file delete activity.saif
+# set log [run_sim snap -tclbatch saif.tcl]
+# } else { set fh [open xsim.out r]; set log [read $fh]; close $fh }
+# cd $old
+# if {![regexp {POWER_TB_SUMMARY images=(\d+) bad=(\d+) window_cycles=(\d+)} $log -> nimg bad win]} {
+#   puts "ERROR: the recording did not finish. Send [file join $dir xsim.out]"; exit 1
+# }
+# if {$bad != 0} { puts "ERROR: the finished circuit gave a wrong class: do not use a power number from it"; exit 1 }
+# if {![file exists [file join $dir activity.saif]]} { puts "ERROR: no activity.saif in $dir"; exit 1 }
+# if {$phase eq "sim"} { puts "POWER_SIM_OK images=$nimg bad=$bad window_cycles=$win"; exit 0 }
+# read_saif -strip_path tb_rc_axis/dut [file join $dir activity.saif]
+INFO: [Power 33-167] Parsing SAIF file E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/activity.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/sim_power/activity.saif
+INFO: [Power 33-26] Design nets matched = 222416 of 222692
+read_saif: Time (s): cpu = 00:00:05 ; elapsed = 00:00:53 . Memory (MB): peak = 4705.105 ; gain = 503.809
+Command: report_power -return_string
+99.876% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+INFO: [Device 93-45] Generated LCBE regions successfully
+4 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:09 ; elapsed = 00:00:37 . Memory (MB): peak = 4765.066 ; gain = 59.961
+# set rpt [report_power -return_string]
+# set fh [open [file join $build power_saif.rpt] w]
+# puts $fh $rpt
+# close $fh
+# report_power -hierarchical_depth 3 -file [file join $build power_saif_hier.rpt]
+Command: report_power -hierarchical_depth 3 -file E:/mod2/phase2/hw_reconfig/vivado/out_rc_xczu9eg-ffvb1156-2-e_K4_M2_T5.0/power_saif_hier.rpt
+99.876% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:05 ; elapsed = 00:00:30 . Memory (MB): peak = 4765.066 ; gain = 0.000
+# proc grab {rpt pattern} {
+#   if {[regexp -line $pattern $rpt -> x]} { return [string trim $x] }
+#   return "n/a"
+# }
+# set total [grab $rpt {Total On-Chip Power \(W\)\s*\|\s*([0-9.]+)}]
+# set uj "n/a"
+# if {[string is double -strict $total]} { set uj [format %.1f [expr {$total * $win * $period / $nimg / 1000.0}]] }
+# puts "POWER_SUMMARY total_w=$total dynamic_w=[grab $rpt {^\|\s*Dynamic \(W\)\s*\|\s*([0-9.]+)}]\
+#  static_w=[grab $rpt {Device Static \(W\)\s*\|\s*([0-9.]+)}] confidence=[grab $rpt {Confidence Level\s*\|\s*(\w+)}]\
+#  nets_matched=\{[grab $rpt {Design Nets Matched\s*\|\s*([^|]+)}]\} images=$nimg window_cycles=$win period_ns=$period\
+#  energy_uj_per_image=$uj"
+POWER_SUMMARY total_w=3.691 dynamic_w=3.053 static_w=0.638 confidence=High nets_matched={100%   (222416/222692)} images=2 window_cycles=6630 period_ns=5.0 energy_uj_per_image=61.2
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 26 05:05:31 2026...

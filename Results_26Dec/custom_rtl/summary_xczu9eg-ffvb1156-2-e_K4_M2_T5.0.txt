@@ -1,0 +1,1 @@
+RC_SUMMARY part=xczu9eg-ffvb1156-2-e fck=4 mult=2 period_ns=5.0 wns_ns=0.169 whs_ns=0.006 fmax_mhz=207.0 clb_luts=91683 lut_as_logic=72468 lut_as_mem=19215 clb_regs=39541 bram_tiles=28 dsps=512 power_vectorless_w=4.090 synth_s=1234 impl_s=1751

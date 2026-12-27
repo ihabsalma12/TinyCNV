@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<POWERDATA author="Vivado Power Analysis" dataVersion="2026.2" design="mb" designState="routed" date="Sun Dec 27 00:58:57 2026" pwrOpt="BRAMPwropt" activityLevel="simulation">
+	<ENVIRONMENT>
+		<DEVICE part="xczu9eg" grade="extended" package="ffvb1156" speed="-2" process="typical" vid="No">
+		</DEVICE>
+		<VOLTAGESOURCES>
+			<SOURCE name="Vcco18" voltage="1.800000" icc="0.006875" iccq="0.000008" power="0.012389">
+			</SOURCE>
+			<SOURCE name="Vccbram" voltage="0.850000" icc="0.064896" iccq="0.002796" power="0.057538">
+			</SOURCE>
+			<SOURCE name="Vccint" voltage="0.850000" icc="1.545902" iccq="0.188765" power="1.474467">
+			</SOURCE>
+			<SOURCE name="Vccaux" voltage="1.800000" icc="0.000000" iccq="0.193955" power="0.349119">
+			</SOURCE>
+			<SOURCE name="Vccint_io" voltage="0.850000" icc="0.000883" iccq="0.035522" power="0.030945">
+			</SOURCE>
+			<SOURCE name="Vccaux_io" voltage="1.800000" icc="0.002871" iccq="0.032618" power="0.063881">
+			</SOURCE>
+			<SOURCE name="Vccadc" voltage="1.800000" icc="0.000000" iccq="0.008000" power="0.014400">
+			</SOURCE>
+			<SOURCE name="VCC_PSINTLP" voltage="0.850000" icc="0.000000" iccq="0.005117" power="0.004349">
+			</SOURCE>
+			<SOURCE name="VCC_PSPLL" voltage="1.200000" icc="0.000000" iccq="0.001500" power="0.001800">
+			</SOURCE>
+			<SOURCE name="VCC_PSAUX" voltage="1.800000" icc="0.000000" iccq="0.002200" power="0.003960">
+			</SOURCE>
+			<SOURCE name="VCC_PSADC" voltage="1.800000" icc="0.000000" iccq="0.001500" power="0.002700">
+			</SOURCE>
+			<SOURCE name="VCC_PSBATT" voltage="1.200000" icc="0.000000" iccq="0.000000" power="0.000000">
+			</SOURCE>
+		</VOLTAGESOURCES>
+		<THERMAL>
+			<AMBIENT value="25.000000">
+			</AMBIENT>
+			<AIRFLOW value="250.000000">
+			</AIRFLOW>
+			<HEATSINK value="medium (Medium Profile)">
+			</HEATSINK>
+			<BOARDSELECTION value="medium (10&quot;x10&quot;)">
+			</BOARDSELECTION>
+			<BOARDLAYERS value="12to15 (12 to 15 Layers)">
+			</BOARDLAYERS>
+			<TSA value="1.500000">
+			</TSA>
+			<TJB value="2.400000">
+			</TJB>
+			<BOARDTEMP value="25.0 (C)">
+			</BOARDTEMP>
+			<JUNCTION value="27.0 (C)">
+			</JUNCTION>
+		</THERMAL>
+	</ENVIRONMENT>
+	<BLOCKDETAILS>
+		<BYTYPE>
+			<BLOCKTYPE name="Clocks">
+				<CLOCK name="clk" freq="200.000000" belFanout="1" sliceFanout="1" FoPerSite="1.000000" sliceEnableRate="0.000000" leafs="0.000000" hrows="0.000000" power="0.000000">
+				</CLOCK>
+				<CLOCK name="clk_IBUF_BUFG" freq="200.000000" belFanout="43408" sliceFanout="3866" FoPerSite="11.228143" sliceEnableRate="0.946922" leafs="201.000000" hrows="0.000000" power="0.208123" enableRate="1" bufType="BUFG">
+				</CLOCK>
+				<CLOCK name="clk_IBUF_inst/O" freq="200.000000" belFanout="1" sliceFanout="1" FoPerSite="1.000000" sliceEnableRate="0.000000" leafs="0.000000" hrows="0.000000" power="0.000007" enableRate="1" bufType="I/O">
+				</CLOCK>
+				<CLOCK name="clk_IBUF_inst/OUT" freq="200.000000" belFanout="1" sliceFanout="1" FoPerSite="1.000000" sliceEnableRate="0.000000" leafs="0.000000" hrows="0.000000" power="0.000000" enableRate="1" bufType="I/O">
+				</CLOCK>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="LOGIC">
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="49.844773" toggleRate2="50.521017" totalRate="81490.400282" name="clk" hierName="mb/lut17" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="1.623578" fanout2="1.000000" totalFanout="204.000000" fanoutRate="9706.199995" numNets="1613" extNets="204" luts="1613" logicCap="640046068" signalCap="24419.826580" power="0.023001" sp="0.000848">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="166.308888" toggleRate2="48.514890" totalRate="52784.200132" name="clk" hierName="mb/lut17" writeRate="1.000000" enableRate="0.000000" fanout="0.000000" ru="0.000000" fanout2="0.000000" totalFanout="0.000000" fanoutRate="0.000000" numNets="1536" extNets="0" RAM="768" logicCap="1139798003" signalCap="0.000000" power="0.068486" sp="0.000000">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="49.585276" toggleRate2="49.585275" totalRate="339609.551597" name="clk" hierName="mb/lut17" writeRate="0.000000" enableRate="1.000000" fanout="3.074463" ru="10.192009" fanout2="3.074463" totalFanout="21057.000000" fanoutRate="1051854.855850" numNets="6849" extNets="6849" ffs="6849" logicCap="477786253" signalCap="2099489.573498" power="0.017117" sp="0.075590">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="49.801723" toggleRate2="49.903905" totalRate="29393.400127" name="clk" hierName="mb/lut4" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="0.564410" fanout2="1.000000" totalFanout="12.000000" fanoutRate="626.300007" numNets="589" extNets="12" luts="589" logicCap="237241920" signalCap="3654.127281" power="0.008533" sp="0.000139">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="61.854515" toggleRate2="46.867969" totalRate="11998.200041" name="clk" hierName="mb/lut4" writeRate="0.000000" enableRate="0.000000" fanout="0.000000" ru="0.000000" fanout2="0.000000" totalFanout="0.000000" fanoutRate="0.000000" numNets="512" extNets="0" RAM="256" logicCap="386561608" signalCap="0.000000" power="0.008643" sp="0.000000">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="49.933626" toggleRate2="49.933626" totalRate="258905.851534" name="clk" hierName="mb/lut4" writeRate="0.000000" enableRate="1.000000" fanout="1.938091" ru="9.277652" fanout2="1.938091" totalFanout="10049.000000" fanoutRate="502739.403012" numNets="5185" extNets="5185" ffs="5185" logicCap="361705610" signalCap="1277823.572369" power="0.013049" sp="0.046164">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.314133" toggleRate2="51.054278" totalRate="82350.550380" name="clk" hierName="mb/rd17" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="1.512578" fanout2="1.000000" totalFanout="204.000000" fanoutRate="10234.100062" numNets="1613" extNets="204" luts="1613" logicCap="643232101" signalCap="23947.184433" power="0.023408" sp="0.000874">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.034692" toggleRate2="50.034692" totalRate="381114.251807" name="clk" hierName="mb/rd17" writeRate="0.000000" enableRate="1.000000" fanout="1.554549" ru="9.609813" fanout2="1.554549" totalFanout="11841.000000" fanoutRate="592522.752750" numNets="7617" extNets="7617" ffs="7617" logicCap="531361935" signalCap="1865283.784485" power="0.019209" sp="0.067433">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.093220" toggleRate2="50.121817" totalRate="29521.750137" name="clk" hierName="mb/rd4" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="0.555861" fanout2="1.000000" totalFanout="12.000000" fanoutRate="627.850002" numNets="589" extNets="12" luts="589" logicCap="235292866" signalCap="4082.053543" power="0.008520" sp="0.000152">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.043808" toggleRate2="50.043808" totalRate="310722.001418" name="clk" hierName="mb/rd4" writeRate="0.000000" enableRate="1.000000" fanout="1.453535" ru="9.519281" fanout2="1.453535" totalFanout="9025.000000" fanoutRate="451652.652046" numNets="6209" extNets="6209" ffs="6209" logicCap="433139852" signalCap="1499126.499897" power="0.015661" sp="0.054202">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.314838" toggleRate2="51.040391" totalRate="82328.150383" name="clk" hierName="mb/rw17" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="1.542766" fanout2="1.000000" totalFanout="204.000000" fanoutRate="10204.450053" numNets="1613" extNets="204" luts="1613" logicCap="635549722" signalCap="24507.065372" power="0.023128" sp="0.000893">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="50.040069" toggleRate2="50.040069" totalRate="381155.201849" name="clk" hierName="mb/rw17" writeRate="0.000000" enableRate="1.000000" fanout="1.554549" ru="9.632582" fanout2="1.554549" totalFanout="11841.000000" fanoutRate="592563.702792" numNets="7617" extNets="7617" ffs="7617" logicCap="531361935" signalCap="1882442.028378" power="0.019211" sp="0.068054">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="41.707022" toggleRate2="50.035938" totalRate="67248.300299" name="clk" hierName="mb/wr17" writeRate="0.000000" enableRate="0.000000" fanout="1.000000" ru="0.000418" fanout2="0.000000" totalFanout="204.000000" fanoutRate="0.000000" numNets="1613" extNets="204" luts="1613" logicCap="499094663" signalCap="0.000000" power="0.018049" sp="0.000000">
+				</LOGIC>
+				<LOGIC clock="clk_IBUF_BUFG" clockFreq="200.000000" clockFreq2="200.000000" toggleRate="42.470914" toggleRate2="50.046558" totalRate="323500.951523" name="clk" hierName="mb/wr17" writeRate="0.000000" enableRate="1.000000" fanout="1.554549" ru="9.574615" fanout2="1.653465" totalFanout="11841.000000" fanoutRate="534909.452465" numNets="7617" extNets="7617" ffs="7617" logicCap="450928653" signalCap="1694553.587776" power="0.016305" sp="0.061268">
+				</LOGIC>
+				<LOGIC clock="Unclocked_or_HFN_instance" clockFreq="200.000000" clockFreq2="0.000000" toggleRate="0.000000" toggleRate2="0.000000" totalRate="0.000000" name="High_Fanout_Nets" hierName="mb" writeRate="0.000000" enableRate="1.000000" fanout="256.000000" ru="28.022262" fanout2="0.000000" totalFanout="2560.000000" fanoutRate="0.000000" numNets="10" extNets="10" ffs="10" logicCap="0" signalCap="0.000000" power="0.000000" sp="0.000000">
+				</LOGIC>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="BRAM">
+				<MODULE name="mb/rd17|clk_IBUF_BUFG" count="64">
+					<GROUPSUMMARY>
+						<BRAM name="mb/rd17|clk_IBUF_BUFG" mode="RAMB18" cascade="1" toggleRate="33.335612" power="0.093063" sp="0.009475" vccbram="0.004610" vccint="0.088452">
+							<RAMPORT name="A" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="0.000000" writeMode="READ_FIRST" writeRate="1.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="mb/rd4|clk_IBUF_BUFG" count="64">
+					<GROUPSUMMARY>
+						<BRAM name="mb/rd4|clk_IBUF_BUFG" mode="RAMB18" cascade="1" toggleRate="11.116081" power="0.080654" sp="0.002057" vccbram="0.004610" vccint="0.076043">
+							<RAMPORT name="A" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="0.000000" writeMode="READ_FIRST" writeRate="1.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="4" writeWidth="4" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="mb/rw17|clk_IBUF_BUFG" count="64">
+					<GROUPSUMMARY>
+						<BRAM name="mb/rw17|clk_IBUF_BUFG" mode="RAMB18" cascade="1" toggleRate="33.347738" power="0.193534" sp="0.009324" vccbram="0.025276" vccint="0.168258">
+							<RAMPORT name="A" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="1.000000" writeMode="READ_FIRST" writeRate="1.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="1.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="mb/wr17|clk_IBUF_BUFG" count="64">
+					<GROUPSUMMARY>
+						<BRAM name="mb/wr17|clk_IBUF_BUFG" mode="RAMB18" cascade="1" toggleRate="16.679769" power="0.114987" sp="0.000000" vccbram="0.020665" vccint="0.094321">
+							<RAMPORT name="A" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="1.000000" writeMode="READ_FIRST" writeRate="1.000000">
+							</RAMPORT>
+							<RAMPORT name="B" clock="clk_IBUF_BUFG" clockFreq="200.000000" readWidth="18" writeWidth="18" enableRate="0.000000" writeMode="WRITE_FIRST" writeRate="0.000000">
+							</RAMPORT>
+						</BRAM>
+					</GROUPSUMMARY>
+				</MODULE>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="IO">
+				<MODULE name="clk" count="1">
+					<GROUPSUMMARY>
+						<IO name="clk" clock="clk" clockFreq="200.000000" ioStandard="LVCMOS18" bidis="0" inputs="1" outputs="0" signalRate="400.000000" toggleRate="200.000000" dataRate="Clock" serdes="No" preEmphasis="No" ioDelay="No" ibufLowPower="No" inTerm="RTT_NONE" outTerm="NONE" numHP="1" ibufDisable="0.000000" dcitermDisable="0.000000" ioBank="67" vccInt="0.000000" vccAux="0.000000" vcco="0.000072" vccoCurrent="0.000040" extTerm="NONE">
+						</IO>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="o&lt;0:5&gt;" count="6">
+					<GROUPSUMMARY>
+						<IO name="o&lt;0:5&gt;" clock="clk" clockFreq="200.000000" ioStandard="LVCMOS18_12" bidis="0" inputs="0" outputs="6" signalRate="83.416668" toggleRate="41.708334" outputEnableRate="1.000000" outputLoad="0.000000" dataRate="SDR" serdes="No" preEmphasis="No" ioDelay="No" ibufLowPower="No" inTerm="NONE" outTerm="RDRV_NONE_NONE" numHP="6" ibufDisable="0.000000" dcitermDisable="0.000000" ioBank="67" vccInt="0.000000" vccAux="0.000000" vcco="0.012302" vccoCurrent="0.006834" extTerm="NONE">
+						</IO>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="re&lt;0:3&gt;" count="4">
+					<GROUPSUMMARY>
+						<IO name="re&lt;0:3&gt;" clock="clk" clockFreq="200.000000" ioStandard="LVCMOS18" bidis="0" inputs="4" outputs="0" signalRate="0.000000" toggleRate="0.000000" dataRate="SDR" serdes="No" preEmphasis="No" ioDelay="No" ibufLowPower="No" inTerm="RTT_NONE" outTerm="NONE" numHP="4" ibufDisable="0.000000" dcitermDisable="0.000000" ioBank="67" vccInt="0.000000" vccAux="0.000000" vcco="0.000000" vccoCurrent="0.000000" extTerm="NONE">
+						</IO>
+					</GROUPSUMMARY>
+				</MODULE>
+				<MODULE name="we&lt;0:5&gt;" count="6">
+					<GROUPSUMMARY>
+						<IO name="we&lt;0:5&gt;" clock="clk" clockFreq="200.000000" ioStandard="LVCMOS18" bidis="0" inputs="6" outputs="0" signalRate="0.000000" toggleRate="0.000000" dataRate="SDR" serdes="No" preEmphasis="No" ioDelay="No" ibufLowPower="No" inTerm="RTT_NONE" outTerm="NONE" numHP="6" ibufDisable="0.000000" dcitermDisable="0.000000" ioBank="67" vccInt="0.000000" vccAux="0.000000" vcco="0.000000" vccoCurrent="0.000000" extTerm="NONE">
+						</IO>
+					</GROUPSUMMARY>
+				</MODULE>
+			</BLOCKTYPE>
+			<BLOCKTYPE name="IOBANK">
+				<IOBANK numInternalVref="0" numDelayControl="0" numLVDSBanks="0">
+				</IOBANK>
+			</BLOCKTYPE>
+		</BYTYPE>
+	</BLOCKDETAILS>
+</POWERDATA>
+

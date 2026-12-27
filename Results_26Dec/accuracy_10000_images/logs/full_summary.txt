@@ -1,0 +1,13 @@
+finished in 688 s
+== core
+STAGE4 start=0 images=3334 match=3334 logit_mismatch=0 labeled=3334 rtl_correct=2801 ref_correct=2801 cycles_min=3313 cycles_max=3313
+STAGE4 start=3334 images=3333 match=3333 logit_mismatch=0 labeled=3333 rtl_correct=2848 ref_correct=2848 cycles_min=3313 cycles_max=3313
+STAGE4 start=6667 images=3333 match=3333 logit_mismatch=0 labeled=3333 rtl_correct=2799 ref_correct=2799 cycles_min=3313 cycles_max=3313
+== axis
+RESULT start=0 images=3334 match=3334 frame_err=0 design_correct=2801 ref_correct=2801 interval=3315.0
+RESULT start=3334 images=3333 match=3333 frame_err=0 design_correct=2848 ref_correct=2848 interval=3315.0
+RESULT start=6667 images=3333 match=3333 frame_err=0 design_correct=2799 ref_correct=2799 interval=3315.0
+== finn
+RESULT start=0 images=3334 match=3334 wrong_logits=0 design_correct=2801 ref_correct=2801 interval=3087.0
+RESULT start=3334 images=3333 match=3333 wrong_logits=0 design_correct=2848 ref_correct=2848 interval=3087.0
+RESULT start=6667 images=3333 match=3333 wrong_logits=0 design_correct=2799 ref_correct=2799 interval=3087.0
