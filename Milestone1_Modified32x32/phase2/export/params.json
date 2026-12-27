@@ -1,0 +1,125 @@
+{
+ "source": "/content/ckpt/w4a4.pt",
+ "layer_order": [
+  "conv1",
+  "conv2",
+  "conv3",
+  "fc1",
+  "fc2"
+ ],
+ "scales": {
+  "input": 0.003913973458111286,
+  "conv1": 0.08243190497159958,
+  "conv2": 0.07725831121206284,
+  "conv3": 0.07777708023786545,
+  "fc1": 0.17929582297801971
+ },
+ "layers": {
+  "conv1": {
+   "weight_shape": [
+    16,
+    3,
+    3,
+    3
+   ],
+   "cout": 16,
+   "weight_min": -7,
+   "weight_max": 7,
+   "weight_zero_fraction": 0.05555555555555555,
+   "s_w": 0.0726967453956604,
+   "s_in": 0.003913973458111286,
+   "s_out": 0.08243190497159958,
+   "negative_slope_channels": 0,
+   "fan_in": 27,
+   "acc_worst_case": 48195,
+   "acc_bits_signed": 17
+  },
+  "conv2": {
+   "weight_shape": [
+    32,
+    16,
+    3,
+    3
+   ],
+   "cout": 32,
+   "weight_min": -7,
+   "weight_max": 7,
+   "weight_zero_fraction": 0.158203125,
+   "s_w": 0.0412113182246685,
+   "s_in": 0.08243190497159958,
+   "s_out": 0.07725831121206284,
+   "negative_slope_channels": 0,
+   "fan_in": 144,
+   "acc_worst_case": 15120,
+   "acc_bits_signed": 15
+  },
+  "conv3": {
+   "weight_shape": [
+    64,
+    32,
+    3,
+    3
+   ],
+   "cout": 64,
+   "weight_min": -7,
+   "weight_max": 7,
+   "weight_zero_fraction": 0.1395941840277778,
+   "s_w": 0.0271034874022007,
+   "s_in": 0.07725831121206284,
+   "s_out": 0.07777708023786545,
+   "negative_slope_channels": 0,
+   "fan_in": 288,
+   "acc_worst_case": 30240,
+   "acc_bits_signed": 16
+  },
+  "fc1": {
+   "weight_shape": [
+    64,
+    1024
+   ],
+   "cout": 64,
+   "weight_min": -7,
+   "weight_max": 7,
+   "weight_zero_fraction": 0.1689605712890625,
+   "s_w": 0.017974261194467545,
+   "s_in": 0.07777708023786545,
+   "s_out": 0.17929582297801971,
+   "negative_slope_channels": 0,
+   "fan_in": 1024,
+   "acc_worst_case": 107520,
+   "acc_bits_signed": 18
+  },
+  "fc2": {
+   "weight_shape": [
+    10,
+    64
+   ],
+   "cout": 10,
+   "weight_min": -7,
+   "weight_max": 7,
+   "weight_zero_fraction": 0.08125,
+   "s_w": 0.09982113540172577,
+   "s_in": 0.17929582297801971,
+   "bias_min": -20,
+   "bias_max": 32,
+   "fan_in": 64,
+   "acc_worst_case": 6752,
+   "acc_bits_signed": 14
+  }
+ },
+ "formats": {
+  "weight": "4-bit signed, two's complement, 1 hex digit per line",
+  "activation": "4-bit unsigned, 1 hex digit per line",
+  "input": "8-bit unsigned, 2 hex digits per line",
+  "acc_thr_bias_logits": "int32 two's complement, 8 hex digits per line",
+  "dir": "1 hex digit per channel: 0 means acc >= T counts, 1 means acc <= T counts",
+  "layout_conv_w": "[M][C][3][3]",
+  "layout_fc_w": "[OUT][IN], FC1 IN = c*16+h*4+w",
+  "layout_maps": "[C][H][W]",
+  "layout_thr": "[M][15], k = 1..15"
+ },
+ "input_codes": {
+  "min": 0,
+  "max": 255
+ }
+}

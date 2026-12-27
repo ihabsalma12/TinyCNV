@@ -1,0 +1,13 @@
+t2
+C 1 M 1 R 1 S 1 N 1 P 1 Q 4 
+Q
+t1
+C 8 M 64 R 1 S 1 N 1 P 1 Q 1 
+MC
+s1
+C 2 M 1 R 3 S 1 N 1 P 8 Q 1 
+PRC
+5
+t0
+C 2 M 1 R 1 S 3 N 1 P 1 Q 2 
+CSQ

@@ -1,0 +1,11 @@
+fp32 missing keys [] unexpected []
+fp32: top-1 84.35% (8435/10000)
+w4a4 missing keys [] unexpected []
+w4a4: top-1 84.47% (8447/10000)
+per-class accuracy % [86.9, 93.0, 81.0, 67.5, 83.7, 76.0, 88.9, 87.3, 90.6, 89.8]
+  conv1.0: weight bits 4, integer range [-7, 7], distinct levels 15
+  conv2.0: weight bits 4, integer range [-7, 7], distinct levels 15
+  conv3.0: weight bits 4, integer range [-7, 7], distinct levels 15
+  fc1.1: weight bits 4, integer range [-7, 7], distinct levels 15
+  fc2.0: weight bits 4, integer range [-7, 7], distinct levels 15
+agreement with integer model: 9999 of 10000

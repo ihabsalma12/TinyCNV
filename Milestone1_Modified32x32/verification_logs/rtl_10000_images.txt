@@ -1,0 +1,10 @@
+Modified 32x32 RTL (rc_top, FCK = 4, MULT = 2), all 10,000 CIFAR-10 test images, Verilator 5.054 model, 27 Dec 2026
+STAGE4 start=0 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1051 ref_correct=1051 cycles_min=3313 cycles_max=3313
+STAGE4 start=1250 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1047 ref_correct=1047 cycles_min=3313 cycles_max=3313
+STAGE4 start=2500 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1054 ref_correct=1054 cycles_min=3313 cycles_max=3313
+STAGE4 start=3750 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1076 ref_correct=1076 cycles_min=3313 cycles_max=3313
+STAGE4 start=5000 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1053 ref_correct=1053 cycles_min=3313 cycles_max=3313
+STAGE4 start=6250 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1074 ref_correct=1074 cycles_min=3313 cycles_max=3313
+STAGE4 start=7500 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1027 ref_correct=1027 cycles_min=3313 cycles_max=3313
+STAGE4 start=8750 images=1250 match=1250 logit_mismatch=0 labeled=1250 rtl_correct=1066 ref_correct=1066 cycles_min=3313 cycles_max=3313
+TOTAL images=10000 match=10000 logit_mismatch=0 rtl_correct=8448 (84.48%), 3,313 cycles for every image

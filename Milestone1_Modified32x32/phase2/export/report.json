@@ -1,0 +1,57 @@
+{
+ "images": 10000,
+ "source": "/content/ckpt/w4a4.pt",
+ "stage_mismatches": {
+  "input": {
+   "mismatching": 0,
+   "elements": 30720000
+  },
+  "conv1_act": {
+   "mismatching": 0,
+   "elements": 163840000
+  },
+  "conv1_pool": {
+   "mismatching": 0,
+   "elements": 40960000
+  },
+  "conv2_act": {
+   "mismatching": 0,
+   "elements": 81920000
+  },
+  "conv2_pool": {
+   "mismatching": 0,
+   "elements": 20480000
+  },
+  "conv3_act": {
+   "mismatching": 0,
+   "elements": 40960000
+  },
+  "conv3_pool": {
+   "mismatching": 0,
+   "elements": 10240000
+  },
+  "fc1_act": {
+   "mismatching": 1,
+   "elements": 640000
+  }
+ },
+ "prediction_agreement": 0.9999,
+ "top1_int_ref": 84.48,
+ "top1_brevitas": 84.47,
+ "max_abs_logit_difference_in_lsb": 7.0000152587890625,
+ "observed_max_abs_acc": {
+  "conv1": 13396,
+  "conv2": 2089,
+  "conv3": 2315,
+  "fc1": 1904,
+  "fc2": 937
+ },
+ "input_zero_fraction": {
+  "conv1": 0.0025279947916666667,
+  "conv2": 0.3725981689453125,
+  "conv3": 0.480785986328125,
+  "fc1": 0.69367275390625,
+  "fc2": 0.5766125
+ },
+ "qonnx": "ok"
+}

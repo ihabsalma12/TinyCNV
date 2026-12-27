@@ -1,0 +1,37 @@
+input file: ../../configs/32x32_fc1_OS.yaml
+  _______                __                
+ /_  __(_)___ ___  ___  / /___  ____  ____ 
+  / / / / __ `__ \/ _ \/ / __ \/ __ \/ __ \
+ / / / / / / / / /  __/ / /_/ / /_/ / /_/ /
+/_/ /_/_/ /_/ /_/\___/_/\____/\____/ .___/ 
+                                  /_/      
+
+Problem configuration complete.
+Found Accelergy ERT (energy reference table), replacing internal energy model.
+Architecture configuration complete.
+Sparse optimization configuration complete.
+Using threads = 2
+Mapper configuration complete.
+Initializing Index Factorization subspace.
+  Factorization options along problem dimension C = 66
+  Factorization options along problem dimension M = 3
+  Factorization options along problem dimension R = 1
+  Factorization options along problem dimension S = 1
+  Factorization options along problem dimension N = 1
+  Factorization options along problem dimension P = 1
+  Factorization options along problem dimension Q = 1
+Mapspace Dimension [IndexFactorization] Size: 198
+Mapspace Dimension [LoopPermutation] Size: 25401600
+Mapspace Dimension [Spatial] Size: 1
+Mapspace Dimension [DatatypeBypass] Size: 1
+Mapspace split! Per-split Mapping Dimension [IndexFactorization] Size: 99 Residue: 0
+Mapspace construction complete.
+Search configuration complete.
+[  1] Utilization = 0.03 | pJ/Compute =  248.276 | L2[WIO] C4 - L1[WIO] C256 M32Y - L0[O] M2 
+[  0] Utilization = 0.03 | pJ/Compute =  248.276 | L2[WIO] C4 - L1[WIO] C4 M32Y - L0[O] M2 C64 
+[  0] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+[  1] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+
+
+Summary stats for best mapping found by mapper:
+  Utilization = 0.03 | pJ/Compute =  248.276

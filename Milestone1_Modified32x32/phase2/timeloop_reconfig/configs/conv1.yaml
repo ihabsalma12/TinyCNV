@@ -1,0 +1,197 @@
+architecture:
+  version: 0.3
+  subtree:
+  - name: system
+    local:
+    - name: DRAM
+      class: DRAM
+      attributes:
+        type: LPDDR4
+        width: 32
+        block-size: 1
+        word-bits: 32
+    subtree:
+    - name: chip
+      local:
+      - name: GLB
+        class: SRAM
+        attributes:
+          depth: 32768
+          width: 32
+          block-size: 1
+          word-bits: 32
+      - name: SUB[0..0]
+        class: regfile
+        attributes:
+          depth: 1
+          width: 32
+          block-size: 1
+          word-bits: 32
+          meshX: 1
+      subtree:
+      - name: PE[0..1023]
+        local:
+        - name: RF
+          class: regfile
+          attributes:
+            depth: 32
+            width: 32
+            block-size: 1
+            word-bits: 32
+            meshX: 32
+        - name: mac
+          class: intmac
+          attributes:
+            datawidth: 32
+            meshX: 32
+ERT:
+  version: 0.3
+  tables:
+  - name: system.DRAM
+    actions:
+    - name: read
+      arguments: null
+      energy: 200.0
+    - name: write
+      arguments: null
+      energy: 200.0
+    - name: idle
+      arguments: null
+      energy: 0.0
+  - name: system.chip.GLB
+    actions:
+    - name: read
+      arguments: null
+      energy: 20.0
+    - name: write
+      arguments: null
+      energy: 20.0
+    - name: idle
+      arguments: null
+      energy: 0.0
+  - name: system.chip.PE[0..1023].RF
+    actions:
+    - name: read
+      arguments: null
+      energy: 1.5
+    - name: write
+      arguments: null
+      energy: 1.5
+    - name: idle
+      arguments: null
+      energy: 0.0
+  - name: system.chip.PE[0..1023].mac
+    actions:
+    - name: mac_random
+      arguments: null
+      energy: 1.0
+    - name: idle
+      arguments: null
+      energy: 0.0
+  - name: system.chip.SUB[0..0]
+    actions:
+    - name: read
+      arguments: null
+      energy: 0.0
+    - name: write
+      arguments: null
+      energy: 0.0
+    - name: idle
+      arguments: null
+      energy: 0.0
+problem:
+  shape:
+    name: CNN-Layer
+    dimensions:
+    - C
+    - M
+    - R
+    - S
+    - N
+    - P
+    - Q
+    coefficients:
+    - name: Wstride
+      default: 1
+    - name: Hstride
+      default: 1
+    - name: Wdilation
+      default: 1
+    - name: Hdilation
+      default: 1
+    data-spaces:
+    - name: Weights
+      projection:
+      - - - C
+      - - - M
+      - - - R
+      - - - S
+    - name: Inputs
+      projection:
+      - - - N
+      - - - C
+      - - - R
+          - Wdilation
+        - - P
+          - Wstride
+      - - - S
+          - Hdilation
+        - - Q
+          - Hstride
+    - name: Outputs
+      projection:
+      - - - N
+      - - - M
+      - - - P
+      - - - Q
+      read-write: true
+  instance:
+    C: 3
+    M: 16
+    R: 3
+    S: 3
+    N: 1
+    P: 32
+    Q: 32
+mapspace_constraints:
+  targets:
+  - target: SUB
+    type: spatial
+    factors: C=1 M=1 R=1 S=1 N=1 P=32 Q=32
+    permutation: QPCMRSN
+    split: 1
+  - target: SUB
+    type: datatype
+    keep: []
+    bypass:
+    - Weights
+    - Inputs
+    - Outputs
+  - target: SUB
+    type: temporal
+    factors: C=1 M=1 R=1 S=1 N=1 P=1 Q=1
+  - target: RF
+    type: datatype
+    keep:
+    - Outputs
+    - Inputs
+    bypass:
+    - Weights
+  - target: GLB
+    type: datatype
+    keep:
+    - Weights
+    - Inputs
+    - Outputs
+    bypass: []
+mapper:
+  optimization-metrics:
+  - edp
+  live-status: false
+  num-threads: 2
+  algorithm: random-pruned
+  search-size: 15000
+  timeout: 15000
+  victory-condition: 1500
+  max-permutations-per-if-visit: 16
+  log-stats: false

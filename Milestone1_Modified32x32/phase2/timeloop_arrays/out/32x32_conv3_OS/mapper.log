@@ -1,0 +1,37 @@
+input file: ../../configs/32x32_conv3_OS.yaml
+  _______                __                
+ /_  __(_)___ ___  ___  / /___  ____  ____ 
+  / / / / __ `__ \/ _ \/ / __ \/ __ \/ __ \
+ / / / / / / / / /  __/ / /_/ / /_/ / /_/ /
+/_/ /_/_/ /_/ /_/\___/_/\____/\____/ .___/ 
+                                  /_/      
+
+Problem configuration complete.
+Found Accelergy ERT (energy reference table), replacing internal energy model.
+Architecture configuration complete.
+Sparse optimization configuration complete.
+Using threads = 2
+Mapper configuration complete.
+Initializing Index Factorization subspace.
+  Factorization options along problem dimension C = 21
+  Factorization options along problem dimension M = 3
+  Factorization options along problem dimension R = 3
+  Factorization options along problem dimension S = 3
+  Factorization options along problem dimension N = 1
+  Factorization options along problem dimension P = 10
+  Factorization options along problem dimension Q = 1
+Mapspace Dimension [IndexFactorization] Size: 5670
+Mapspace Dimension [LoopPermutation] Size: 25401600
+Mapspace Dimension [Spatial] Size: 1
+Mapspace Dimension [DatatypeBypass] Size: 1
+Mapspace split! Per-split Mapping Dimension [IndexFactorization] Size: 2835 Residue: 0
+Mapspace construction complete.
+Search configuration complete.
+[  0] Utilization = 0.25 | pJ/Compute =   11.918 | L2[WIO] Q1 - L1[WIO] Q1 M32Y Q8X - L0[O] P8 S3 R3 M2 C32 
+[  1] Utilization = 0.25 | pJ/Compute =   11.918 | L2[WIO] Q1 - L1[WIO] C32 M32Y Q8X - L0[O] P8 S3 R3 M2 
+[  1] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+[  0] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+
+
+Summary stats for best mapping found by mapper:
+  Utilization = 0.25 | pJ/Compute =   11.918

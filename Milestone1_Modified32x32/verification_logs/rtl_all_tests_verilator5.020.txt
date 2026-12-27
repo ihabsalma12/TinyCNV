@@ -1,0 +1,31 @@
+RESULT img000 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img001 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img002 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img003 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img004 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img005 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img006 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img007 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img008 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img009 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img010 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img011 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img012 PASS checks=35978 mismatches=0 pred=5 golden_pred=5 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img013 PASS checks=35978 mismatches=0 pred=7 golden_pred=7 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img014 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img015 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+ok    16 golden CIFAR-10 images, 35,978 values each
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 32 images, bad=0 frame_err=0 | first-image latency 3507, interval 3315.0 cycles, busy/img 3314, starve/img 0 -> PASS
+ok    AXI4-Stream, 32 images, 0% random stalls
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=50% : 32 images, bad=0 frame_err=0 | first-image latency 3695, interval 3315.9 cycles, busy/img 3314, starve/img 0 -> PASS
+ok    AXI4-Stream, 32 images, 50% random stalls
+ok    random-weight export with dir = 1 channels (min pooling)
+ok    other multiplier option MULT=0
+ok    other multiplier option MULT=1
+ok    deliberate fault MUT_BANK is caught
+ok    deliberate fault MUT_LANE is caught
+ok    deliberate fault MUT_FMAP is caught
+ok    deliberate fault MUT_BORROW is caught
+ok    deliberate fault MUT_NOCUT is caught
+ok    deliberate fault MUT_NOPAD is caught
+ALL TESTS AS EXPECTED

@@ -1,0 +1,50 @@
+Verilator 5.054 results for the design files in this package, 25 Dec 2026.
+Built without --unroll-count 1, which gives wrong results in this Verilator version.
+
+== 16 golden images, packed DSP multipliers (MULT=2, the default)
+[core] RESULT img000 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img001 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img002 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img003 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img004 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img005 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img006 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img007 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img008 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img009 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img010 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img011 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img012 PASS checks=35978 mismatches=0 pred=5 golden_pred=5 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img013 PASS checks=35978 mismatches=0 pred=7 golden_pred=7 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img014 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] RESULT img015 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+[core] STAGE3 16 of 16 images passed (PASS)
+
+== Images through the AXI-Stream interface
+[stream] AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 32 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 0 -> PASS
+[stream] AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=50% : 32 images, bad=0 frame_err=0 | first-image latency 3713, interval 3316.2 cycles, busy/img 3314, starve/img 0 -> PASS
+
+== Other multiplier options
+[LUT-multipliers] STAGE3 16 of 16 images passed (PASS)
+[one-DSP-each] STAGE3 16 of 16 images passed (PASS)
+
+== The test modes for the finished circuit and for power, with the design code in place of the finished circuit
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 2 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 2 -> PASS
+POWER_TB_SUMMARY images=2 bad=0 window_cycles=6630
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 4 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 1 -> PASS
+
+== Deliberate errors: these must FAIL
+[wrong-weights] STAGE3 0 of 16 images passed (FAIL)
+[packing-without-correction] STAGE3 0 of 16 images passed (FAIL)
+[wrong-memory] STAGE3 0 of 16 images passed (FAIL)
+[wrong-thresholds] STAGE3 0 of 16 images passed (FAIL)
+[blocks-not-separated] STAGE3 0 of 16 images passed (FAIL)
+
+== Vivado 2026.2 simulator, 26 Dec 2026
+DSP_CHECK dsps_per_pair=1 expected=1
+STAGE3 16 of 16 images passed (PASS)
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 32 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 0 -> PASS
+
+== The finished circuit (after place and route, 5.0 ns), Vivado 2026.2 simulator, 26 Dec 2026
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 2 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 2 -> PASS
+POWER_TB_SUMMARY images=2 bad=0 window_cycles=6630

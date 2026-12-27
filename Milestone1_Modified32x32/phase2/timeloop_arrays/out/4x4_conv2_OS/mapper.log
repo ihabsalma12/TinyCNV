@@ -1,0 +1,56 @@
+input file: ../../configs/4x4_conv2_OS.yaml
+  _______                __                
+ /_  __(_)___ ___  ___  / /___  ____  ____ 
+  / / / / __ `__ \/ _ \/ / __ \/ __ \/ __ \
+ / / / / / / / / /  __/ / /_/ / /_/ / /_/ /
+/_/ /_/_/ /_/ /_/\___/_/\____/\____/ .___/ 
+                                  /_/      
+
+Problem configuration complete.
+Found Accelergy ERT (energy reference table), replacing internal energy model.
+Architecture configuration complete.
+Sparse optimization configuration complete.
+Using threads = 2
+Mapper configuration complete.
+Initializing Index Factorization subspace.
+  Factorization options along problem dimension C = 15
+  Factorization options along problem dimension M = 10
+  Factorization options along problem dimension R = 3
+  Factorization options along problem dimension S = 3
+  Factorization options along problem dimension N = 1
+  Factorization options along problem dimension P = 15
+  Factorization options along problem dimension Q = 6
+Mapspace Dimension [IndexFactorization] Size: 121500
+Mapspace Dimension [LoopPermutation] Size: 25401600
+Mapspace Dimension [Spatial] Size: 1
+Mapspace Dimension [DatatypeBypass] Size: 1
+Mapspace split! Per-split Mapping Dimension [IndexFactorization] Size: 60750 Residue: 0
+Mapspace construction complete.
+Search configuration complete.
+[  1] Utilization = 1.00 | pJ/Compute =   50.938 | L2[WIO] S3 M2 P8 C2 - L1[WIO] M2 C8 P2 R3 M4Y Q4X - L0[O] Q4 M2 
+[  0] Utilization = 1.00 | pJ/Compute =   40.562 | L2[WIO] S3 M2 P8 C2 - L1[WIO] M2 C2 P2 R3 M4Y Q4X - L0[O] Q4 M2 C4 
+[  1] Utilization = 1.00 | pJ/Compute =   38.833 | L2[WIO] P8 S3 M2 C2 - L1[WIO] M2 P2 R3 C8 M4Y Q4X - L0[O] Q4 M2 
+[  0] Utilization = 1.00 | pJ/Compute =   38.833 | L2[WIO] P8 S3 M2 C2 - L1[WIO] M2 P2 R3 C2 M4Y Q4X - L0[O] Q4 M2 C4 
+[  0] Utilization = 1.00 | pJ/Compute =   29.000 | L2[WIO] M2 P8 C2 S3 - L1[WIO] C2 P2 M2 R3 M4Y Q4X - L0[O] Q4 M2 C4 
+[  1] Utilization = 1.00 | pJ/Compute =   20.656 | L2[WIO] C2 P2 Q2 - L1[WIO] Q2 P8 C2 M4Y Q4X - L0[O] S3 R3 M8 C4 
+[  0] Utilization = 1.00 | pJ/Compute =   20.656 | L2[WIO] C2 Q2 P2 - L1[WIO] Q2 P8 M4Y Q4X - L0[O] S3 R3 M8 C8 
+[  0] Utilization = 1.00 | pJ/Compute =   20.437 | L2[WIO] Q2 P2 C2 - L1[WIO] P8 Q2 M4Y Q4X - L0[O] S3 R3 M8 C8 
+[  1] Utilization = 1.00 | pJ/Compute =   20.437 | L2[WIO] P2 Q2 C2 - L1[WIO] Q2 P8 C2 M4Y Q4X - L0[O] S3 R3 M8 C4 
+[  0] Utilization = 1.00 | pJ/Compute =   20.396 | L2[WIO] S3 C2 - L1[WIO] M8 Q2 P4 C2 M4Y Q4X - L0[O] Q2 P4 R3 C4 
+[  1] Utilization = 1.00 | pJ/Compute =   20.396 | L2[WIO] S3 C2 - L1[WIO] Q2 M8 P4 C8 M4Y Q4X - L0[O] Q2 P4 R3 
+[  0] Utilization = 1.00 | pJ/Compute =   18.208 | L2[WIO] Q2 - L1[WIO] Q2 C4 P16 M4 R3 M4Y Q4X - L0[O] S3 M2 C4 
+[  0] Utilization = 1.00 | pJ/Compute =   17.920 | L2[WIO] Q2 - L1[WIO] R3 Q2 P16 M4 C4 M4Y Q4X - L0[O] S3 M2 C4 
+[  0] Utilization = 1.00 | pJ/Compute =   17.666 | L2[WIO] Q4 P2 - L1[WIO] M2 P4 R3 C16 M4Y Q4X - L0[O] P2 S3 M4 
+[  0] Utilization = 1.00 | pJ/Compute =   17.451 | L2[WIO] P2 Q4 - L1[WIO] P4 M2 C16 R3 M4Y Q4X - L0[O] P2 S3 M4 
+[  1] Utilization = 1.00 | pJ/Compute =   19.107 | L2[WIO] Q4 P2 - L1[WIO] C2 M2 R3 P4 M4Y Q4X - L0[O] P2 S3 M4 C8 
+[  1] Utilization = 1.00 | pJ/Compute =   18.242 | L2[WIO] Q4 P2 - L1[WIO] M2 R3 P4 C2 M4Y Q4X - L0[O] P2 S3 M4 C8 
+[  1] Utilization = 1.00 | pJ/Compute =   17.739 | L2[WIO] P2 Q4 - L1[WIO] P4 C2 M2 R3 M4Y Q4X - L0[O] P2 S3 M4 C8 
+[  1] Utilization = 1.00 | pJ/Compute =   17.451 | L2[WIO] P2 Q4 - L1[WIO] P4 M2 C2 R3 M4Y Q4X - L0[O] P2 S3 M4 C8 
+[  0] Utilization = 1.00 | pJ/Compute =   17.344 | L2[WIO] Q2 - L1[WIO] P16 M4 S3 R3 M4Y Q4X - L0[O] Q2 M2 C16 
+[  1] Utilization = 1.00 | pJ/Compute =   17.344 | L2[WIO] Q2 - L1[WIO] M4 P16 C16 R3 S3 M4Y Q4X - L0[O] Q2 M2 
+[  1] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+[  0] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+
+
+Summary stats for best mapping found by mapper:
+  Utilization = 1.00 | pJ/Compute =   17.344

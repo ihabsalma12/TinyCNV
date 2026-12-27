@@ -1,0 +1,19 @@
+SIZE 8x8: 16 passed, 0 failed
+cycles: total 63390 | conv1 13313 conv2 21633 conv3 20033 fc1 8265 fc2 147
+SIZE 16x8: 16 passed, 0 failed
+cycles: total 35321 | conv1 8705 conv2 11841 conv3 10529 fc1 4165 fc2 82
+SIZE 16x16: 0 passed, 16 failed
+cycles: total 30169 | conv1 6913 conv2 7201 conv3 11809 fc1 4165 fc2 82
+  MISMATCH L2 acc m0 y0 x8 got -94 expected 109
+  MISMATCH L2 act m0 y0 x8 got 0 expected 1
+  MISMATCH L2 acc m1 y0 x8 got -146 expected -501
+SIZE 8x16: 0 passed, 16 failed
+cycles: total 52062 | conv1 9729 conv2 12353 conv3 21569 fc1 8265 fc2 147
+  MISMATCH L2 acc m0 y0 x8 got -94 expected 109
+  MISMATCH L2 act m0 y0 x8 got 0 expected 1
+  MISMATCH L2 acc m1 y0 x8 got -146 expected -501
+SIZE 4x4: 0 passed, 16 failed
+cycles: total 207907 | conv1 36865 conv2 78337 conv3 76033 fc1 16465 fc2 208
+  MISMATCH L0 acc m0 y0 x0 got -2428 expected -3187
+  MISMATCH L0 acc m1 y0 x0 got -1530 expected 744
+  MISMATCH L0 act m1 y0 x0 got 0 expected 6

@@ -1,0 +1,56 @@
+input file: ../../configs/conv2_RS.yaml
+  _______                __                
+ /_  __(_)___ ___  ___  / /___  ____  ____ 
+  / / / / __ `__ \/ _ \/ / __ \/ __ \/ __ \
+ / / / / / / / / /  __/ / /_/ / /_/ / /_/ /
+/_/ /_/_/ /_/ /_/\___/_/\____/\____/ .___/ 
+                                  /_/      
+
+Problem configuration complete.
+Found Accelergy ERT (energy reference table), replacing internal energy model.
+Architecture configuration complete.
+Sparse optimization configuration complete.
+Using threads = 2
+Mapper configuration complete.
+Initializing Index Factorization subspace.
+  Factorization options along problem dimension C = 10
+  Factorization options along problem dimension M = 21
+  Factorization options along problem dimension R = 1
+  Factorization options along problem dimension S = 3
+  Factorization options along problem dimension N = 1
+  Factorization options along problem dimension P = 3
+  Factorization options along problem dimension Q = 15
+Mapspace Dimension [IndexFactorization] Size: 28350
+Mapspace Dimension [LoopPermutation] Size: 25401600
+Mapspace Dimension [Spatial] Size: 1
+Mapspace Dimension [DatatypeBypass] Size: 1
+Mapspace split! Per-split Mapping Dimension [IndexFactorization] Size: 14175 Residue: 0
+Mapspace construction complete.
+Search configuration complete.
+[  0] Utilization = 0.75 | pJ/Compute =   54.091 | L2[WIO] P2 C4 S3 M4 - L1[WIO] Q16 M2 C2Y R3Y P8X - L0[WIO] M4 C2 
+[  1] Utilization = 0.75 | pJ/Compute =   62.255 | L2[WIO] S3 M4 C4 P2 - L1[WIO] M2 C2 Q16 C2Y R3Y P8X - L0[WIO] M4 
+[  0] Utilization = 0.75 | pJ/Compute =   29.682 | L2[WIO] C4 P2 M4 S3 - L1[WIO] M2 Q16 C2Y R3Y P8X - L0[WIO] M4 C2 
+[  1] Utilization = 0.75 | pJ/Compute =   33.766 | L2[WIO] C4 P2 M4 S3 - L1[WIO] M2 C2 Q16 C2Y R3Y P8X - L0[WIO] M4 
+[  0] Utilization = 0.75 | pJ/Compute =   28.094 | L2[WIO] M4 P2 S3 C4 - L1[WIO] M2 Q16 C2Y R3Y P8X - L0[WIO] M4 C2 
+[  0] Utilization = 0.75 | pJ/Compute =   27.043 | L2[WIO] M2 C2 S3 - L1[WIO] C4 M8 Q8 C2Y R3Y P8X - L0[WIO] Q2 P2 M2 
+[  0] Utilization = 0.75 | pJ/Compute =   21.064 | L2[WIO] M2 C2 S3 - L1[WIO] Q8 C4 M8 C2Y R3Y P8X - L0[WIO] Q2 P2 M2 
+[  1] Utilization = 0.75 | pJ/Compute =   33.432 | L2[WIO] C4 P2 M4 S3 - L1[WIO] Q16 M2 C2 C2Y R3Y P8X - L0[WIO] M4 
+[  1] Utilization = 0.75 | pJ/Compute =   24.286 | L2[WIO] M2 S3 C8 - L1[WIO] Q8 M8 C2Y R3Y P8X - L0[WIO] Q2 P2 M2 
+[  1] Utilization = 0.75 | pJ/Compute =   21.064 | L2[WIO] M2 C8 S3 - L1[WIO] Q8 M8 C2Y R3Y P8X - L0[WIO] Q2 P2 M2 
+[  1] Utilization = 0.75 | pJ/Compute =   18.063 | L2[WIO] Q4 C4 - L1[WIO] Q4 C2 M16 C2Y R3Y P8X - L0[WIO] P2 S3 M2 
+[  1] Utilization = 0.75 | pJ/Compute =   17.756 | L2[WIO] P2 Q2 C4 - L1[WIO] M8 Q4 C2 S3 C2Y R3Y P8X - L0[WIO] Q2 M4 
+[  1] Utilization = 0.75 | pJ/Compute =   16.648 | L2[WIO] P2 M2 S3 - L1[WIO] C2 Q8 M16 C2Y R3Y P8X - L0[WIO] Q2 C4 
+[  0] Utilization = 0.75 | pJ/Compute =   16.972 | L2[WIO] Q2 C2 - L1[WIO] C4 P2 M8 Q4 S3 C2Y R3Y P8X - L0[WIO] Q2 M4 
+[  1] Utilization = 0.75 | pJ/Compute =   16.309 | L2[WIO] P2 C2 - L1[WIO] Q4 C2 S3 M32 C2Y R3Y P8X - L0[WIO] Q4 C2 
+[  0] Utilization = 0.75 | pJ/Compute =   16.619 | L2[WIO] Q2 M2 - L1[WIO] C8 Q8 M8 C2Y R3Y P8X - L0[WIO] P2 S3 M2 
+[  0] Utilization = 0.75 | pJ/Compute =   14.326 | L2[WIO] M2 - L1[WIO] C8 Q8 M16 C2Y R3Y P8X - L0[WIO] Q2 P2 S3 
+[  0] Utilization = 0.75 | pJ/Compute =   13.827 | L2[WIO] Q1 - L1[WIO] P2 C8 Q4 M32 C2Y R3Y P8X - L0[WIO] Q4 S3 
+[  1] Utilization = 0.75 | pJ/Compute =   15.250 | L2[WIO] M2 - L1[WIO] P2 C4 M16 Q16 C2Y R3Y P8X - L0[WIO] S3 C2 
+[  1] Utilization = 0.75 | pJ/Compute =   15.125 | L2[WIO] M2 - L1[WIO] M16 C4 P2 Q16 C2Y R3Y P8X - L0[WIO] S3 C2 
+[  1] Utilization = 0.75 | pJ/Compute =   13.625 | L2[WIO] P2 Q8 - L1[WIO] C4 M32 C2Y R3Y P8X - L0[WIO] Q2 S3 C2 
+[  0] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+[  1] STATEMENT: 6000 suboptimal mappings found since the last upgrade, terminating search.
+
+
+Summary stats for best mapping found by mapper:
+  Utilization = 0.75 | pJ/Compute =   13.625

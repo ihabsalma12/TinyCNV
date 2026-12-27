@@ -1,0 +1,96 @@
+{
+ "runs": {
+  "repro_fc1_64": {
+   "cycles": 1024,
+   "macs": 65536,
+   "units": 64,
+   "pj": {
+    "mac": 1.0,
+    "RF": 5.24707,
+    "SUB": 0.0,
+    "GLB": 40.644529999999996,
+    "DRAM": 203.32031,
+    "Total": 250.21191000000002
+   },
+   "energy_uJ": 16.39788773376
+  },
+  "repro_fc2_10": {
+   "cycles": 64,
+   "macs": 640,
+   "units": 10,
+   "pj": {
+    "mac": 1.0,
+    "RF": 5.97656,
+    "SUB": 0.0,
+    "GLB": 44.3125,
+    "DRAM": 223.125,
+    "Total": 274.41406
+   },
+   "energy_uJ": 0.1756249984
+  },
+  "fc1_256": {
+   "cycles": 256,
+   "macs": 65536,
+   "units": 256,
+   "pj": {
+    "mac": 1.0,
+    "RF": 5.994140000000001,
+    "SUB": 0.0,
+    "GLB": 40.644529999999996,
+    "DRAM": 203.32031,
+    "Total": 250.95898
+   },
+   "energy_uJ": 16.44684771328
+  },
+  "fc2_40": {
+   "cycles": 16,
+   "macs": 640,
+   "units": 40,
+   "pj": {
+    "mac": 1.0,
+    "RF": 5.90625,
+    "SUB": 0.0,
+    "GLB": 44.3125,
+    "DRAM": 223.125,
+    "Total": 274.34375
+   },
+   "energy_uJ": 0.17558
+  }
+ },
+ "network": {
+  "cycles": 3008,
+  "energy_uJ": 47.59927492992
+ },
+ "checks": [
+  [
+   "repro_fc1_64 equals the saved fc1_64",
+   "1024 vs 1024 cycles, 250.212 vs 250.212 pJ/MAC",
+   true
+  ],
+  [
+   "repro_fc2_10 equals the saved fc2_10",
+   "64 vs 64 cycles, 274.414 vs 274.414 pJ/MAC",
+   true
+  ],
+  [
+   "fc1_256: DRAM energy at the compulsory minimum",
+   "203.32 vs 203.32 pJ/MAC",
+   true
+  ],
+  [
+   "fc2_40: DRAM energy at the compulsory minimum",
+   "223.12 vs 223.12 pJ/MAC",
+   true
+  ],
+  [
+   "fc1_256 uses 256 units",
+   "256",
+   true
+  ],
+  [
+   "fc2_40 uses 40 units",
+   "40",
+   true
+  ]
+ ]
+}

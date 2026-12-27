@@ -1,0 +1,41 @@
+mapping:
+  - target: RF
+    type: datatype
+    keep:
+      - Outputs
+    bypass:
+      - Weights
+      - Inputs
+  - target: GLB
+    type: datatype
+    keep:
+      - Weights
+      - Inputs
+      - Outputs
+    bypass:
+      []
+  - target: DRAM
+    type: datatype
+    keep:
+      - Weights
+      - Inputs
+      - Outputs
+    bypass:
+      []
+  - target: RF
+    type: temporal
+    factors: C3 M1 R1 S3 N1 P2 Q1
+    permutation: CSPMRNQ
+  - target: GLB
+    type: spatial
+    factors: C1 M8 R1 S1 N1 P1 Q16
+    permutation: QMCRSNP
+    split: 1
+  - target: GLB
+    type: temporal
+    factors: C1 M2 R3 S1 N1 P16 Q2
+    permutation: RQPMCSN
+  - target: DRAM
+    type: temporal
+    factors: C1 M1 R1 S1 N1 P1 Q1
+    permutation: CMRSNPQ

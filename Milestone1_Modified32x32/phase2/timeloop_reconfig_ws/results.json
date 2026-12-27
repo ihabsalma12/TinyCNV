@@ -1,0 +1,222 @@
+{
+ "repro_conv2_OS": {
+  "cycles": 1152,
+  "pes_busy": 1024.0,
+  "energy_uJ": 10.95296090112,
+  "pJ_per_mac": {
+   "mac": 1.0,
+   "RF": 4.6184899999999995,
+   "SUB": 0.0,
+   "GLB": 0.6174,
+   "DRAM": 3.0490500000000003,
+   "Total": 9.28494
+  },
+  "glb_psum_accesses": 8192,
+  "glb": {
+   "Weights": {
+    "accesses": 9216,
+    "energy_pJ": 184320.0,
+    "utilized_capacity": 768,
+    "instances": 1
+   },
+   "Inputs": {
+    "accesses": 19008,
+    "energy_pJ": 380160.0,
+    "utilized_capacity": 2304,
+    "instances": 1
+   },
+   "Outputs": {
+    "accesses": 8192,
+    "energy_pJ": 163840.0,
+    "utilized_capacity": 8192,
+    "instances": 1
+   }
+  },
+  "rf": {
+   "Inputs": {
+    "accesses": 1281024,
+    "energy_pJ": 1921536.0,
+    "utilized_capacity": 24,
+    "instances": 1024
+   },
+   "Outputs": {
+    "accesses": 2351104,
+    "energy_pJ": 3526656.0,
+    "utilized_capacity": 8,
+    "instances": 1024
+   }
+  }
+ },
+ "conv2_WS_1x32x32": {
+  "cycles": 2304,
+  "pes_busy": 512.0,
+  "energy_uJ": 10.36339642368,
+  "pJ_per_mac": {
+   "mac": 1.0,
+   "RF": 1.50586,
+   "GLB": 3.23025,
+   "DRAM": 3.0490500000000003,
+   "Total": 8.78516
+  },
+  "glb_psum_accesses": 139264,
+  "glb": {
+   "Weights": {
+    "accesses": 9216,
+    "energy_pJ": 184320.0,
+    "utilized_capacity": 4608,
+    "instances": 1
+   },
+   "Inputs": {
+    "accesses": 42048,
+    "energy_pJ": 840960.0,
+    "utilized_capacity": 5184,
+    "instances": 1
+   },
+   "Outputs": {
+    "accesses": 139264,
+    "energy_pJ": 2785280.0,
+    "utilized_capacity": 8192,
+    "instances": 1
+   }
+  },
+  "rf": {
+   "Weights": {
+    "accesses": 1184256,
+    "energy_pJ": 1776384.0,
+    "utilized_capacity": 9,
+    "instances": 512
+   }
+  }
+ },
+ "conv2_WS_2x": {
+  "cycles": 1152,
+  "pes_busy": 1024.0,
+  "energy_uJ": 10.37030916096,
+  "pJ_per_mac": {
+   "mac": 1.0,
+   "RF": 1.51172,
+   "SUB": 0.0,
+   "GLB": 3.23025,
+   "DRAM": 3.0490500000000003,
+   "Total": 8.79102
+  },
+  "glb_psum_accesses": 139264,
+  "glb": {
+   "Weights": {
+    "accesses": 9216,
+    "energy_pJ": 184320.0,
+    "utilized_capacity": 4608,
+    "instances": 1
+   },
+   "Inputs": {
+    "accesses": 42048,
+    "energy_pJ": 840960.0,
+    "utilized_capacity": 5184,
+    "instances": 1
+   },
+   "Outputs": {
+    "accesses": 139264,
+    "energy_pJ": 2785280.0,
+    "utilized_capacity": 8192,
+    "instances": 1
+   }
+  },
+  "rf": {
+   "Weights": {
+    "accesses": 1188864,
+    "energy_pJ": 1783296.0,
+    "utilized_capacity": 9,
+    "instances": 1024
+   }
+  }
+ },
+ "repro_conv3_OS": {
+  "cycles": 1152,
+  "pes_busy": 1024.0,
+  "energy_uJ": 12.88089501696,
+  "pJ_per_mac": {
+   "mac": 1.0,
+   "RF": 4.67839,
+   "SUB": 0.0,
+   "GLB": 0.87891,
+   "DRAM": 4.36198,
+   "Total": 10.919270000000001
+  },
+  "glb_psum_accesses": 4096,
+  "glb": {
+   "Weights": {
+    "accesses": 36864,
+    "energy_pJ": 737280.0,
+    "utilized_capacity": 4608,
+    "instances": 1
+   },
+   "Inputs": {
+    "accesses": 10880,
+    "energy_pJ": 217600.0,
+    "utilized_capacity": 800,
+    "instances": 1
+   },
+   "Outputs": {
+    "accesses": 4096,
+    "energy_pJ": 81920.0,
+    "utilized_capacity": 4096,
+    "instances": 1
+   }
+  },
+  "rf": {
+   "Inputs": {
+    "accesses": 1324032,
+    "energy_pJ": 1986048.0,
+    "utilized_capacity": 2,
+    "instances": 1024
+   },
+   "Outputs": {
+    "accesses": 2355200,
+    "energy_pJ": 3532800.0,
+    "utilized_capacity": 4,
+    "instances": 1024
+   }
+  }
+ },
+ "conv3_WS_1x32x32": {
+  "cycles": 1152,
+  "pes_busy": 1024.0,
+  "energy_uJ": 11.053573079039998,
+  "pJ_per_mac": {
+   "mac": 1.0,
+   "RF": 1.5234400000000001,
+   "GLB": 2.48481,
+   "DRAM": 4.36198,
+   "Total": 9.37023
+  },
+  "glb_psum_accesses": 69632,
+  "glb": {
+   "Weights": {
+    "accesses": 36864,
+    "energy_pJ": 737280.0,
+    "utilized_capacity": 18432,
+    "instances": 1
+   },
+   "Inputs": {
+    "accesses": 40064,
+    "energy_pJ": 801280.0,
+    "utilized_capacity": 3200,
+    "instances": 1
+   },
+   "Outputs": {
+    "accesses": 69632,
+    "energy_pJ": 1392640.0,
+    "utilized_capacity": 4096,
+    "instances": 1
+   }
+  },
+  "rf": {
+   "Weights": {
+    "accesses": 1198080,
+    "energy_pJ": 1797120.0,
+    "utilized_capacity": 18,
+    "instances": 1024
+   }
+  }
+ }
+}

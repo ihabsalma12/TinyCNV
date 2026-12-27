@@ -1,0 +1,6 @@
+conv1: 432 weights, 0 differ
+conv2: 4608 weights, 0 differ
+conv3: 18432 weights, 0 differ
+fc1: 65536 weights, 0 differ
+fc2: 640 weights, 0 differ
+TOTAL 89648 weights, 0 differ -> PASS

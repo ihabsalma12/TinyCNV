@@ -1,0 +1,652 @@
+{
+ "conv2_OS_4x4": {
+  "cycles": 73728,
+  "energy_uJ": 20.46,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2989.58,
+   "GLB": 10304.9,
+   "DRAM": 3049.05,
+   "Total": 17343.53
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2351104,
+     "energy_pJ": 3526656.0,
+     "utilized_capacity": 4,
+     "instances": 16
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 299520,
+     "energy_pJ": 5990400.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 300096,
+     "energy_pJ": 6001920.0,
+     "utilized_capacity": 2880,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 8192,
+     "energy_pJ": 163840.0,
+     "utilized_capacity": 4096,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 77895.936,
+  "mapping": "DRAM [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n| for Q in [0:2)\nGLB [ Weights:4608 (4608) Inputs:2880 (2880) Outputs:4096 (4096) ]\n|   for P in [0:16)\n|     for M in [0:4)\n|       for S in [0:3)\n|         for R in [0:3)\n|           for M in [0:4) (Spatial-Y)\n|             for Q in [0:4) (Spatial-X)\nRF [ Outputs:4 (4) ]\n|               for Q in [0:2)\n|                 for M in [0:2)\n|                   for C in [0:16)"
+ },
+ "conv2_OS_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 14.56,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2989.58,
+   "GLB": 5304.9,
+   "DRAM": 3049.05,
+   "Total": 12343.53
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2351104,
+     "energy_pJ": 3526656.0,
+     "utilized_capacity": 16,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 152064,
+     "energy_pJ": 3041280.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 152640,
+     "energy_pJ": 3052800.0,
+     "utilized_capacity": 2880,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 8192,
+     "energy_pJ": 163840.0,
+     "utilized_capacity": 4096,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 76716.288,
+  "mapping": "DRAM [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n| for Q in [0:2)\nGLB [ Weights:4608 (4608) Inputs:2880 (2880) Outputs:4096 (4096) ]\n|   for P in [0:4)\n|     for M in [0:8) (Spatial-Y)\n|       for Q in [0:8) (Spatial-X)\nRF [ Outputs:16 (16) ]\n|         for P in [0:4)\n|           for S in [0:3)\n|             for R in [0:3)\n|               for M in [0:4)\n|                 for C in [0:16)"
+ },
+ "conv2_OSrtl_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 14.56,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2989.58,
+   "GLB": 5304.9,
+   "DRAM": 3049.05,
+   "Total": 12343.53
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2351104,
+     "energy_pJ": 3526656.0,
+     "utilized_capacity": 1,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 152064,
+     "energy_pJ": 3041280.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 152640,
+     "energy_pJ": 3052800.0,
+     "utilized_capacity": 5184,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 8192,
+     "energy_pJ": 163840.0,
+     "utilized_capacity": 8192,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 76716.288,
+  "mapping": "DRAM [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n| for Q in [0:1)\nGLB [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n|   for Q in [0:2)\n|     for M in [0:4)\n|       for P in [0:16)\n|         for M in [0:8) (Spatial-Y)\n|           for Q in [0:8) (Spatial-X)\nRF [ Outputs:1 (1) ]\n|             for S in [0:3)\n|               for R in [0:3)\n|                 for C in [0:16)"
+ },
+ "conv2_WS_4x4": {
+  "cycles": 73728,
+  "energy_uJ": 24.37,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 1505.86,
+   "GLB": 15105.25,
+   "DRAM": 3049.05,
+   "Total": 20660.16
+  },
+  "levels": {
+   "RF": {
+    "Weights": {
+     "accesses": 1184256,
+     "energy_pJ": 1776384.0,
+     "utilized_capacity": 9,
+     "instances": 16
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 9216,
+     "energy_pJ": 184320.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 300096,
+     "energy_pJ": 6001920.0,
+     "utilized_capacity": 5184,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 581632,
+     "energy_pJ": 11632640.0,
+     "utilized_capacity": 8192,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 24586.496,
+  "mapping": "DRAM [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n| for Q in [0:1)\nGLB [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n|   for M in [0:8)\n|     for C in [0:4)\n|       for C in [0:4) (Spatial-Y)\n|         for M in [0:4) (Spatial-X)\nRF [ Weights:9 (9) ]\n|           for Q in [0:16)\n|             for P in [0:16)\n|               for S in [0:3)\n|                 for R in [0:3)"
+ },
+ "conv2_WS_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 15.52,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 1505.86,
+   "GLB": 7605.25,
+   "DRAM": 3049.05,
+   "Total": 13160.16
+  },
+  "levels": {
+   "RF": {
+    "Weights": {
+     "accesses": 1184256,
+     "energy_pJ": 1776384.0,
+     "utilized_capacity": 9,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 9216,
+     "energy_pJ": 184320.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 152640,
+     "energy_pJ": 3052800.0,
+     "utilized_capacity": 5184,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 286720,
+     "energy_pJ": 5734400.0,
+     "utilized_capacity": 8192,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 14559.488,
+  "mapping": "DRAM [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n| for Q in [0:1)\nGLB [ Weights:4608 (4608) Inputs:5184 (5184) Outputs:8192 (8192) ]\n|   for M in [0:4)\n|     for C in [0:2)\n|       for C in [0:8) (Spatial-Y)\n|         for M in [0:8) (Spatial-X)\nRF [ Weights:9 (9) ]\n|           for Q in [0:16)\n|             for P in [0:16)\n|               for S in [0:3)\n|                 for R in [0:3)"
+ },
+ "conv3_OS_4x4": {
+  "cycles": 73728,
+  "energy_uJ": 22.17,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2994.79,
+   "GLB": 10436.2,
+   "DRAM": 4361.98,
+   "Total": 18792.97
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2355200,
+     "energy_pJ": 3532800.0,
+     "utilized_capacity": 16,
+     "instances": 16
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 313344,
+     "energy_pJ": 6266880.0,
+     "utilized_capacity": 9216,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 298112,
+     "energy_pJ": 5962240.0,
+     "utilized_capacity": 3200,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 4096,
+     "energy_pJ": 81920.0,
+     "utilized_capacity": 2048,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 77943.296,
+  "mapping": "DRAM [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n| for M in [0:2)\nGLB [ Weights:9216 (9216) Inputs:3200 (3200) Outputs:2048 (2048) ]\n|   for P in [0:8)\n|     for M in [0:4) (Spatial-Y)\n|       for Q in [0:4) (Spatial-X)\nRF [ Outputs:16 (16) ]\n|         for Q in [0:2)\n|           for S in [0:3)\n|             for R in [0:3)\n|               for M in [0:8)\n|                 for C in [0:32)"
+ },
+ "conv3_OS_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 16.27,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2994.79,
+   "GLB": 5436.2,
+   "DRAM": 4361.98,
+   "Total": 13792.97
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2355200,
+     "energy_pJ": 3532800.0,
+     "utilized_capacity": 8,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 165888,
+     "energy_pJ": 3317760.0,
+     "utilized_capacity": 4608,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 150656,
+     "energy_pJ": 3013120.0,
+     "utilized_capacity": 3200,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 4096,
+     "energy_pJ": 81920.0,
+     "utilized_capacity": 1024,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 76763.648,
+  "mapping": "DRAM [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n| for M in [0:4)\nGLB [ Weights:4608 (4608) Inputs:3200 (3200) Outputs:1024 (1024) ]\n|   for P in [0:2)\n|     for R in [0:3)\n|       for C in [0:32)\n|         for M in [0:8) (Spatial-Y)\n|           for Q in [0:8) (Spatial-X)\nRF [ Outputs:8 (8) ]\n|             for P in [0:4)\n|               for S in [0:3)\n|                 for M in [0:2)"
+ },
+ "conv3_OSrtl_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 16.27,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 2994.79,
+   "GLB": 5436.2,
+   "DRAM": 4361.98,
+   "Total": 13792.97
+  },
+  "levels": {
+   "RF": {
+    "Outputs": {
+     "accesses": 2355200,
+     "energy_pJ": 3532800.0,
+     "utilized_capacity": 1,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 165888,
+     "energy_pJ": 3317760.0,
+     "utilized_capacity": 18432,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 150656,
+     "energy_pJ": 3013120.0,
+     "utilized_capacity": 3200,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 4096,
+     "energy_pJ": 81920.0,
+     "utilized_capacity": 4096,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 76763.648,
+  "mapping": "DRAM [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n| for Q in [0:1)\nGLB [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n|   for P in [0:8)\n|     for M in [0:8)\n|       for M in [0:8) (Spatial-Y)\n|         for Q in [0:8) (Spatial-X)\nRF [ Outputs:1 (1) ]\n|           for S in [0:3)\n|             for R in [0:3)\n|               for C in [0:32)"
+ },
+ "conv3_WS_4x4": {
+  "cycles": 73728,
+  "energy_uJ": 26.54,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 1523.44,
+   "GLB": 15609.81,
+   "DRAM": 4361.98,
+   "Total": 22495.23
+  },
+  "levels": {
+   "RF": {
+    "Weights": {
+     "accesses": 1198080,
+     "energy_pJ": 1797120.0,
+     "utilized_capacity": 9,
+     "instances": 16
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 36864,
+     "energy_pJ": 737280.0,
+     "utilized_capacity": 18432,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 298112,
+     "energy_pJ": 5962240.0,
+     "utilized_capacity": 3200,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 585728,
+     "energy_pJ": 11714560.0,
+     "utilized_capacity": 4096,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 24875.52,
+  "mapping": "DRAM [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n| for Q in [0:1)\nGLB [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n|   for M in [0:16)\n|     for C in [0:8)\n|       for C in [0:4) (Spatial-Y)\n|         for M in [0:4) (Spatial-X)\nRF [ Weights:9 (9) ]\n|           for Q in [0:8)\n|             for P in [0:8)\n|               for S in [0:3)\n|                 for R in [0:3)"
+ },
+ "conv3_WS_8x8": {
+  "cycles": 18432,
+  "energy_uJ": 17.69,
+  "utilization": 1.0,
+  "macs": 1179648,
+  "fJ_per_mac": {
+   "mac": 1000.0,
+   "RF": 1523.44,
+   "GLB": 8109.81,
+   "DRAM": 4361.98,
+   "Total": 14995.23
+  },
+  "levels": {
+   "RF": {
+    "Weights": {
+     "accesses": 1198080,
+     "energy_pJ": 1797120.0,
+     "utilized_capacity": 9,
+     "instances": 64
+    }
+   },
+   "GLB": {
+    "Weights": {
+     "accesses": 36864,
+     "energy_pJ": 737280.0,
+     "utilized_capacity": 18432,
+     "instances": 1
+    },
+    "Inputs": {
+     "accesses": 150656,
+     "energy_pJ": 3013120.0,
+     "utilized_capacity": 3200,
+     "instances": 1
+    },
+    "Outputs": {
+     "accesses": 290816,
+     "energy_pJ": 5816320.0,
+     "utilized_capacity": 4096,
+     "instances": 1
+    }
+   },
+   "DRAM": {
+    "Weights": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Inputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    },
+    "Outputs": {
+     "accesses": 0,
+     "energy_pJ": 0.0,
+     "utilized_capacity": 0,
+     "instances": 0
+    }
+   }
+  },
+  "onchip_kbit_w4a4": 14848.512,
+  "mapping": "DRAM [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n| for Q in [0:1)\nGLB [ Weights:18432 (18432) Inputs:3200 (3200) Outputs:4096 (4096) ]\n|   for M in [0:8)\n|     for C in [0:4)\n|       for C in [0:8) (Spatial-Y)\n|         for M in [0:8) (Spatial-X)\nRF [ Weights:9 (9) ]\n|           for Q in [0:8)\n|             for P in [0:8)\n|               for S in [0:3)\n|                 for R in [0:3)"
+ }
+}

@@ -1,0 +1,15 @@
+t2
+C 1 M 1 R 1 S 1 N 1 P 8 Q 1 
+P
+#error Tenssella does not support bypass.
+#error Tenssella does not support bypass.
+t1
+C 1 M 1 R 1 S 3 N 1 P 2 Q 1 
+SP
+s1
+C 1 M 8 R 1 S 1 N 1 P 1 Q 16 
+QM
+6
+t0
+C 16 M 4 R 3 S 1 N 1 P 1 Q 1 
+CMR

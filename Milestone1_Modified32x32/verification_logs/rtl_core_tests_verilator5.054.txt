@@ -1,0 +1,26 @@
+Verilator 5.054
+RESULT img000 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img001 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img002 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img003 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img004 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img005 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img006 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img007 PASS checks=35978 mismatches=0 pred=6 golden_pred=6 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img008 PASS checks=35978 mismatches=0 pred=3 golden_pred=3 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img009 PASS checks=35978 mismatches=0 pred=1 golden_pred=1 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img010 PASS checks=35978 mismatches=0 pred=0 golden_pred=0 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img011 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img012 PASS checks=35978 mismatches=0 pred=5 golden_pred=5 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img013 PASS checks=35978 mismatches=0 pred=7 golden_pred=7 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img014 PASS checks=35978 mismatches=0 pred=9 golden_pred=9 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+RESULT img015 PASS checks=35978 mismatches=0 pred=8 golden_pred=8 cycles=3313 | conv1 595 conv2 1235 conv3 1195 fc1 259 fc2 29
+STAGE3 16 of 16 images passed (PASS)
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=0% : 32 images, bad=0 frame_err=0 | first-image latency 3508, interval 3315.0 cycles, busy/img 3314, starve/img 0 -> PASS
+AXIS DW=128 FCK=4 MULT=2 pingpong=1 stall=50% : 32 images, bad=0 frame_err=0 | first-image latency 3713, interval 3316.2 cycles, busy/img 3314, starve/img 0 -> PASS
+MUT_BANK STAGE3 0 of 16 images passed (FAIL)
+MUT_LANE STAGE3 0 of 16 images passed (FAIL)
+MUT_FMAP STAGE3 0 of 16 images passed (FAIL)
+MUT_BORROW STAGE3 0 of 16 images passed (FAIL)
+MUT_NOCUT STAGE3 0 of 16 images passed (FAIL)
+MUT_NOPAD STAGE3 0 of 16 images passed (FAIL)

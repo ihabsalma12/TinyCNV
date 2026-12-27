@@ -2,11 +2,11 @@
 *
 
 # Except this folder
-!Milestone1_TinyCNV/
+!Milestone1_Modified32x32/
 !paper
 
 # Include everything inside it
-!Milestone1_TinyCNV/**
+!Milestone1_Modified32x32/**
 !paper/**
 
 # Other files to include

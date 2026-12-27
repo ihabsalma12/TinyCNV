@@ -1,0 +1,40 @@
+input file: ../../configs/repro_conv3_OS.yaml
+  _______                __                
+ /_  __(_)___ ___  ___  / /___  ____  ____ 
+  / / / / __ `__ \/ _ \/ / __ \/ __ \/ __ \
+ / / / / / / / / /  __/ / /_/ / /_/ / /_/ /
+/_/ /_/_/ /_/ /_/\___/_/\____/\____/ .___/ 
+                                  /_/      
+
+Problem configuration complete.
+Found Accelergy ERT (energy reference table), replacing internal energy model.
+Architecture configuration complete.
+Sparse optimization configuration complete.
+Using threads = 2
+Mapper configuration complete.
+Initializing Index Factorization subspace.
+  Factorization options along problem dimension C = 21
+  Factorization options along problem dimension M = 6
+  Factorization options along problem dimension R = 3
+  Factorization options along problem dimension S = 3
+  Factorization options along problem dimension N = 1
+  Factorization options along problem dimension P = 1
+  Factorization options along problem dimension Q = 1
+Mapspace Dimension [IndexFactorization] Size: 1134
+Mapspace Dimension [LoopPermutation] Size: 128024064000
+Mapspace Dimension [Spatial] Size: 1
+Mapspace Dimension [DatatypeBypass] Size: 1
+Mapspace split! Per-split Mapping Dimension [IndexFactorization] Size: 567 Residue: 0
+Mapspace construction complete.
+Search configuration complete.
+[  0] Utilization = 1.00 | pJ/Compute =   11.980 | L3[WIO] Q1 - L2[WIO] M2 R3 C32 M16X - L1[] Q1 P8Y Q8X - L0[IO] S3 M2 
+[  1] Utilization = 1.00 | pJ/Compute =   11.293 | L3[WIO] Q1 - L2[WIO] C32 M16X - L1[] Q1 P8Y Q8X - L0[IO] S3 R3 M4 
+[  0] Utilization = 1.00 | pJ/Compute =   11.233 | L3[WIO] Q1 - L2[WIO] M2 C32 R3 M16X - L1[] Q1 P8Y Q8X - L0[IO] S3 M2 
+[  0] Utilization = 1.00 | pJ/Compute =   10.919 | L3[WIO] C4 - L2[WIO] S3 C4 R3 M16X - L1[] Q1 P8Y Q8X - L0[IO] M4 C2 
+[  1] Utilization = 1.00 | pJ/Compute =   10.919 | L3[WIO] C4 - L2[WIO] S3 C8 R3 M16X - L1[] Q1 P8Y Q8X - L0[IO] M4 
+[  0] STATEMENT: 1500 suboptimal mappings found since the last upgrade, terminating search.
+[  1] STATEMENT: 1500 suboptimal mappings found since the last upgrade, terminating search.
+
+
+Summary stats for best mapping found by mapper:
+  Utilization = 1.00 | pJ/Compute =   10.919

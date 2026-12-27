@@ -1,0 +1,593 @@
+{
+ "runs": {
+  "conv1": {
+   "cycles": 432,
+   "energy_uJ": 7.14299129856,
+   "utilization": 1.0,
+   "macs": 442368,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 4597.22,
+    "SUB": 0.0,
+    "GLB": 1379.3,
+    "DRAM": 9170.65,
+    "Total": 16147.17
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 487424,
+      "energy_pJ": 731136.0,
+      "utilized_capacity": 3,
+      "instances": 1024
+     },
+     "Outputs": {
+      "accesses": 868352,
+      "energy_pJ": 1302528.0,
+      "utilized_capacity": 16,
+      "instances": 1024
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 864,
+      "energy_pJ": 17280.0,
+      "utilized_capacity": 48,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 13260,
+      "energy_pJ": 265200.0,
+      "utilized_capacity": 1088,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 16384,
+      "energy_pJ": 327680.0,
+      "utilized_capacity": 16384,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 30317.744,
+   "pes_used": 1024,
+   "rf_words_per_pe": 19
+  },
+  "conv2": {
+   "cycles": 1152,
+   "energy_uJ": 10.95296090112,
+   "utilization": 1.0,
+   "macs": 1179648,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 4618.49,
+    "SUB": 0.0,
+    "GLB": 617.4,
+    "DRAM": 3049.05,
+    "Total": 9284.94
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 1281024,
+      "energy_pJ": 1921536.0,
+      "utilized_capacity": 24,
+      "instances": 1024
+     },
+     "Outputs": {
+      "accesses": 2351104,
+      "energy_pJ": 3526656.0,
+      "utilized_capacity": 8,
+      "instances": 1024
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 9216,
+      "energy_pJ": 184320.0,
+      "utilized_capacity": 768,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 19008,
+      "energy_pJ": 380160.0,
+      "utilized_capacity": 2304,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 8192,
+      "energy_pJ": 163840.0,
+      "utilized_capacity": 8192,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 80734.464,
+   "pes_used": 1024,
+   "rf_words_per_pe": 32
+  },
+  "conv3": {
+   "cycles": 1152,
+   "energy_uJ": 12.88089501696,
+   "utilization": 1.0,
+   "macs": 1179648,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 4678.39,
+    "SUB": 0.0,
+    "GLB": 878.91,
+    "DRAM": 4361.98,
+    "Total": 10919.27
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 1324032,
+      "energy_pJ": 1986048.0,
+      "utilized_capacity": 2,
+      "instances": 1024
+     },
+     "Outputs": {
+      "accesses": 2355200,
+      "energy_pJ": 3532800.0,
+      "utilized_capacity": 4,
+      "instances": 1024
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 36864,
+      "energy_pJ": 737280.0,
+      "utilized_capacity": 4608,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 10880,
+      "energy_pJ": 217600.0,
+      "utilized_capacity": 800,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 4096,
+      "energy_pJ": 81920.0,
+      "utilized_capacity": 4096,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 80984.576,
+   "pes_used": 1024,
+   "rf_words_per_pe": 6
+  },
+  "fc1_1024": {
+   "cycles": 64,
+   "energy_uJ": 16.39500808192,
+   "utilization": 1.0,
+   "macs": 65536,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 5203.12,
+    "SUB": 0.0,
+    "GLB": 40644.53,
+    "DRAM": 203320.31,
+    "Total": 250167.97
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 98304,
+      "energy_pJ": 147456.0,
+      "utilized_capacity": 1,
+      "instances": 1024
+     },
+     "Outputs": {
+      "accesses": 129024,
+      "energy_pJ": 193536.0,
+      "utilized_capacity": 2,
+      "instances": 1024
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 131072,
+      "energy_pJ": 2621440.0,
+      "utilized_capacity": 16384,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 2048,
+      "energy_pJ": 40960.0,
+      "utilized_capacity": 256,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 64,
+      "energy_pJ": 1280.0,
+      "utilized_capacity": 64,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 5056.512,
+   "pes_used": 1024,
+   "rf_words_per_pe": 3
+  },
+  "fc1_64": {
+   "cycles": 1024,
+   "energy_uJ": 16.39788773376,
+   "utilization": 0.06,
+   "macs": 65536,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 5247.07,
+    "SUB": 0.0,
+    "GLB": 40644.53,
+    "DRAM": 203320.31,
+    "Total": 250211.91
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 98304,
+      "energy_pJ": 147456.0,
+      "utilized_capacity": 2,
+      "instances": 64
+     },
+     "Outputs": {
+      "accesses": 130944,
+      "energy_pJ": 196416.0,
+      "utilized_capacity": 2,
+      "instances": 64
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 131072,
+      "energy_pJ": 2621440.0,
+      "utilized_capacity": 8192,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 2048,
+      "energy_pJ": 40960.0,
+      "utilized_capacity": 128,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 64,
+      "energy_pJ": 1280.0,
+      "utilized_capacity": 64,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 5117.952,
+   "pes_used": 64,
+   "rf_words_per_pe": 4
+  },
+  "fc2_10": {
+   "cycles": 64,
+   "energy_uJ": 0.1756249984,
+   "utilization": 0.01,
+   "macs": 640,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 5976.56,
+    "SUB": 0.0,
+    "GLB": 44312.5,
+    "DRAM": 223125.0,
+    "Total": 274414.06
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 1280,
+      "energy_pJ": 1920.0,
+      "utilized_capacity": 2,
+      "instances": 10
+     },
+     "Outputs": {
+      "accesses": 1270,
+      "energy_pJ": 1905.0,
+      "utilized_capacity": 1,
+      "instances": 10
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 1280,
+      "energy_pJ": 25600.0,
+      "utilized_capacity": 160,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 128,
+      "energy_pJ": 2560.0,
+      "utilized_capacity": 16,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 10,
+      "energy_pJ": 200.0,
+      "utilized_capacity": 10,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 51.712,
+   "pes_used": 10,
+   "rf_words_per_pe": 3
+  },
+  "fc2_320": {
+   "cycles": 2,
+   "energy_uJ": 0.17516,
+   "utilization": 0.31,
+   "macs": 640,
+   "fJ_per_mac": {
+    "mac": 1000.0,
+    "RF": 5250.0,
+    "SUB": 0.0,
+    "GLB": 44312.5,
+    "DRAM": 223125.0,
+    "Total": 273687.5
+   },
+   "levels": {
+    "RF": {
+     "Inputs": {
+      "accesses": 1280,
+      "energy_pJ": 1920.0,
+      "utilized_capacity": 2,
+      "instances": 320
+     },
+     "Outputs": {
+      "accesses": 960,
+      "energy_pJ": 1440.0,
+      "utilized_capacity": 1,
+      "instances": 320
+     }
+    },
+    "GLB": {
+     "Weights": {
+      "accesses": 1280,
+      "energy_pJ": 25600.0,
+      "utilized_capacity": 640,
+      "instances": 1
+     },
+     "Inputs": {
+      "accesses": 128,
+      "energy_pJ": 2560.0,
+      "utilized_capacity": 64,
+      "instances": 1
+     },
+     "Outputs": {
+      "accesses": 10,
+      "energy_pJ": 200.0,
+      "utilized_capacity": 10,
+      "instances": 1
+     }
+    },
+    "DRAM": {
+     "Weights": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Inputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     },
+     "Outputs": {
+      "accesses": 0,
+      "energy_pJ": 0.0,
+      "utilized_capacity": 0,
+      "instances": 0
+     }
+    }
+   },
+   "onchip_kbit_w4a4": 41.792,
+   "pes_used": 320,
+   "rf_words_per_pe": 3
+  }
+ },
+ "plans": {
+  "practical (FC1 on 64, FC2 on 10 PEs)": {
+   "cycles": 3824,
+   "energy_uJ": 47.55035994879999
+  },
+  "full (FC1 on 1,024, FC2 on 320 PEs)": {
+   "cycles": 2802,
+   "energy_uJ": 47.54701529856
+  }
+ },
+ "checks": [
+  {
+   "run": "conv1",
+   "check": "DRAM at compulsory minimum",
+   "values": "9.17 vs 9.17",
+   "ok": true
+  },
+  {
+   "run": "conv2",
+   "check": "DRAM at compulsory minimum",
+   "values": "3.05 vs 3.05",
+   "ok": true
+  },
+  {
+   "run": "conv3",
+   "check": "DRAM at compulsory minimum",
+   "values": "4.36 vs 4.36",
+   "ok": true
+  },
+  {
+   "run": "fc1_1024",
+   "check": "DRAM at compulsory minimum",
+   "values": "203.32 vs 203.32",
+   "ok": true
+  },
+  {
+   "run": "fc1_64",
+   "check": "DRAM at compulsory minimum",
+   "values": "203.32 vs 203.32",
+   "ok": true
+  },
+  {
+   "run": "fc2_10",
+   "check": "DRAM at compulsory minimum",
+   "values": "223.12 vs 223.12",
+   "ok": true
+  },
+  {
+   "run": "fc2_320",
+   "check": "DRAM at compulsory minimum",
+   "values": "223.12 vs 223.12",
+   "ok": true
+  },
+  {
+   "run": "conv1",
+   "check": "all 1,024 PEs busy",
+   "values": "1024",
+   "ok": true
+  },
+  {
+   "run": "conv2",
+   "check": "all 1,024 PEs busy",
+   "values": "1024",
+   "ok": true
+  },
+  {
+   "run": "conv3",
+   "check": "all 1,024 PEs busy",
+   "values": "1024",
+   "ok": true
+  },
+  {
+   "run": "fc1_1024",
+   "check": "all 1,024 PEs busy",
+   "values": "1024",
+   "ok": true
+  }
+ ]
+}
