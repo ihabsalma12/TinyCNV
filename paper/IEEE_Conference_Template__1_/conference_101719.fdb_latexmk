@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798345119.8491 "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" "conference_101719.pdf" "conference_101719" 1798345126.54356 0
+["pdflatex"] 1798346568.23987 "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" "conference_101719.pdf" "conference_101719" 1798346574.11706 0
   "C:/Users/Salma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798342729 83609 ebbc432e6cbbb238d39535255db2c8bd ""
   "C:/Users/Salma/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1797887844 13320020 c8a89b1b69d9f75d6d64031ba7c0b38b ""
   "D:/MyApps/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -44,6 +44,7 @@
   "D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1247596667 32762 7fee39e011c23b3589931effd97b9702 ""
   "D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1247596667 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1247596666 32716 08e384dc442464e7285e891af9f45947 ""
+  "D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1247596667 32626 5abc8bb2f28aa647d4c70f8ea38cc0d3 ""
   "D:/MyApps/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb" 1136846148 45758 19968a0990191524e34e1994d4a31cb6 ""
   "D:/MyApps/MiKTeX/fonts/type1/urw/times/utmb8a.pfb" 1136846148 44729 fea0975e20ec51c992338362f05f1146 ""
   "D:/MyApps/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb" 1136846148 44656 0cbca70e0534538582128f6b54593cca ""
@@ -116,10 +117,10 @@
   "IEEEtran.cls" 1798307788 288304 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
   "assets/amdahl_T4.png" 1797101408 167377 a2a604cda38f442d1a43f7b13a01457c ""
   "assets/roofline_T4.png" 1797101408 216684 dcfe2c776a7a84a9fcdaea62e309749c ""
-  "conference_101719.aux" 1798345125 5529 55d984b55a205f525fbf6c74b590d059 "pdflatex"
-  "conference_101719.out" 1798345125 3401 528d6916ab5dc578d1eda01a593e2507 "pdflatex"
-  "conference_101719.tex" 1798345108 36792 5b6db46e083d6217ffda66a642f8c2ee ""
-  "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" 1798345108 36792 5b6db46e083d6217ffda66a642f8c2ee ""
+  "conference_101719.aux" 1798346573 5529 76d9c858b1dd9d0ed7c4dfa3cb51f766 "pdflatex"
+  "conference_101719.out" 1798346573 3401 528d6916ab5dc578d1eda01a593e2507 "pdflatex"
+  "conference_101719.tex" 1798346558 36205 22395cc07a1b057f9f89e16a10bbd83f ""
+  "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" 1798346558 36205 22395cc07a1b057f9f89e16a10bbd83f ""
   (generated)
   "conference_101719.aux"
   "conference_101719.fls"
