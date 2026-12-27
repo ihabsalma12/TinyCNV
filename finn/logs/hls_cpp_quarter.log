@@ -1,0 +1,5 @@
+ap_int headers: 200a9aecaadf471592558540dc5a88256cbf880f
+quarter  Pool_hls_0             OK words_out=32768 expected=32768 wrong_values=0 
+quarter  Pool_hls_1             OK words_out=32768 expected=32768 wrong_values=0 
+quarter  Pool_hls_2             OK words_out=16384 expected=16384 wrong_values=0 
+quarter  ElementwiseAdd_hls_0   OK words_out=160 expected=160 wrong_values=0 

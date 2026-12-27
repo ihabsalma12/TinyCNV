@@ -1,0 +1,19 @@
+image 1 of 16 done
+image 2 of 16 done
+image 3 of 16 done
+image 4 of 16 done
+image 5 of 16 done
+image 6 of 16 done
+image 7 of 16 done
+image 8 of 16 done
+image 9 of 16 done
+image 10 of 16 done
+image 11 of 16 done
+image 12 of 16 done
+image 13 of 16 done
+image 14 of 16 done
+STOP_POINT
+image 15 of 16 done
+image 16 of 16 done
+SIM_RESULT OK images=16 logits_wrong=0 classes_wrong=0 first_image_latency_cycles=6708 cycles_per_image=3087
+STOP_POINT

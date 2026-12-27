@@ -1,0 +1,4 @@
+sim folder ready: half
+build_seconds 69
+SIM_RESULT OK mode=0 images=16 logits_wrong=0 classes_wrong=0 first_image_latency=12750 interval=6144.0
+SIM_RESULT OK mode=1 images=16 logits_wrong=0 classes_wrong=0 first_image_latency=12766 interval=6144.6

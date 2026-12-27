@@ -1,0 +1,5 @@
+ap_int headers: 200a9aecaadf471592558540dc5a88256cbf880f
+match    Pool_hls_0             OK words_out=8192 expected=8192 wrong_values=0 
+match    Pool_hls_1             OK words_out=8192 expected=8192 wrong_values=0 
+match    Pool_hls_2             OK words_out=8192 expected=8192 wrong_values=0 
+match    ElementwiseAdd_hls_0   OK words_out=160 expected=160 wrong_values=0 
