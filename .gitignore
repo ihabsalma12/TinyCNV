@@ -1,0 +1,15 @@
+# Ignore everything
+*
+
+# Except this folder
+!Milestone1_TinyCNV/
+!paper
+
+# Include everything inside it
+!Milestone1_TinyCNV/**
+!paper/**
+
+# Other files to include
+!brevitascifar10.ipynb
+!CMP627_DNN_Hardware_Acceleration_Project.pdf
+!.gitignore

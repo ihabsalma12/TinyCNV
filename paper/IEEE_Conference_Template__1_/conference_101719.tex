@@ -1,21 +1,30 @@
 \documentclass[conference]{IEEEtran}
-% \IEEEoverridecommandlockouts
-% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{calc}
+\usepackage{url}
+\usepackage{hyperref}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{Conference Paper Title*\\
-{\footnotesize \textsuperscript{*}Note: Sub-titles are not captured in Xplore and
-should not be used}
-\thanks{Identify applicable funding agency here. If none, delete this.}
-}
+
+
+
+
+\title{End-to-End Hardware Acceleration of a Quantized Deep Neural Network}
+
+
+
+
+
 
 \author{\IEEEauthorblockN{1\textsuperscript{st} Given Name Surname}
 \IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
@@ -56,28 +65,733 @@ email address or ORCID}
 
 \maketitle
 
+
+
+
+
+
+
+
+
 \begin{abstract}
 This document is a model and instructions for \LaTeX.
 This and the IEEEtran.cls file define the components of your paper [title, text, heads, etc.]. *CRITICAL: Do Not Use Symbols, Special Characters, Footnotes, 
 or Math in Paper Title or Abstract.
 \end{abstract}
 
+
+
+
+
 \begin{IEEEkeywords}
 component, formatting, style, styling, insert
 \end{IEEEkeywords}
+
+
+
+
+
 
 \section{Introduction}
 This document is a model and instructions for \LaTeX.
 Please observe the conference page limits. 
 
+
+
+
+
+
 \section{Workload I\& Roofline Characterization}
-\section{Architectural Design I\& Timeloop Exploration}
+
 
 
 % 1. Abstract & Introduction: Motivate edge DNN acceleration, summarize your architectural contributions, and
 % highlight headline speedup/efficiency gains.
-% • 2. Workload & Roofline Characterization: Present TinyCNV's arithmetic intensity, Amdahl's Law breakdown, and
-% GPU profiling results.
+
+
+% 2. Workload & Roofline Characterization: 
+
+
+
+
+
+
+
+\subsection{TinyCNV's arithmetic intensity}
+What is arithmetic intensity
+let's calculate everything step by step
+
+
+\section{CMP627 TinyCNV: Phase 1 Workload Analysis, Roofline Modeling, and GPU Baseline}
+
+\subsection{Project Files}
+
+Table~\ref{tab:project-files} summarizes the main project files and their purposes.
+
+\begin{table*}[t]
+\centering
+\caption{Phase 1 project files}
+\label{tab:project-files}
+\small
+\begin{tabular}{p{0.20\textwidth} p{0.73\textwidth}}
+\toprule
+\textbf{File} & \textbf{Description} \\
+\midrule
+\texttt{tinycnv.py} &
+TinyCNV topology (specification Section 2.1): FP32 model and Brevitas W4A4 QAT model, using 8-bit unsigned input, 4-bit weights and activations, and 32-bit bias on logits. The model is FINN-friendly. \\
+
+\texttt{workload.py} &
+Analytical profiling of parameters, MACs/FLOPs, compulsory memory traffic, operational intensity (OI) for FP32/INT8/W4A4 at batch sizes 1 and 64, Roofline ceilings and time models for T4/L4/A100, and Amdahl fractions. Results are saved to \texttt{results/workload.json}. \\
+
+\texttt{train.py} &
+FP32 training and W4A4 quantization-aware training (QAT), warm-started from the FP32 model, on CIFAR-10. \\
+
+\texttt{gpu\_benchmark.py} &
+Full test-set evaluation at batch sizes 1 and 64. Measures Top-1 accuracy, CUDA-event latency (end-to-end and forward-only), FPS, NVML power, energy per inference, GOPS/W, clocks, VRAM, per-layer times, and Amdahl fractions. Results are saved to \texttt{results/gpu\_results.json}. \\
+
+\texttt{plots.py} &
+Generates IEEE-column-width paper figures: \texttt{results/roofline\_<gpu>.png} and \texttt{results/amdahl\_<gpu>.png}, including measured overlays when provided. \\
+
+\texttt{page/index.html} &
+Interactive Phase 1 explainer, also published as an artifact. It can load \texttt{gpu\_results.json}. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Execution Procedure}
+
+The following commands install the required dependencies and execute the Phase 1 workflow:
+
+\begin{verbatim}
+pip install brevitas nvidia-ml-py torchvision matplotlib
+
+python workload.py
+
+python train.py --quant fp32 --epochs 60
+
+python train.py --quant w4a4 --epochs 60 --init ckpt/fp32.pt
+
+python gpu_benchmark.py --fp32 ckpt/fp32.pt --w4a4 ckpt/w4a4.pt
+
+python plots.py --gpu T4 --measured results/gpu_results.json
+\end{verbatim}
+
+A dry run can be performed without downloading CIFAR-10 by executing:
+
+\begin{verbatim}
+python gpu_benchmark.py --synthetic --limit 640
+\end{verbatim}
+
+This runs on the CPU if no GPU is available.
+
+\subsection{Key Analytical Results}
+
+Table~\ref{tab:analytical-results} summarizes the analytical workload characteristics obtained from \texttt{workload.py}.
+
+\begin{table*}[t]
+\centering
+\caption{TinyCNV workload characteristics}
+\label{tab:analytical-results}
+\scriptsize
+\begin{tabular}{l l r r r r r r}
+\toprule
+Layer & Input $\rightarrow$ Output & Weights & MACs & MAC (\%) & FP32 OI & INT8 OI & W4A4 OI \\
+\midrule
+Conv1 & $3{\times}32{\times}32 \rightarrow 16{\times}16{\times}16$ & 432 & 442,368 & 15.4 & 28.98 & 114.48 & 161.92 \\
+Conv2 & $16{\times}16{\times}16 \rightarrow 32{\times}8{\times}8$ & 4,608 & 1,179,648 & 41.1 & 54.53 & 214.33 & 418.91 \\
+Conv3 & $32{\times}8{\times}8 \rightarrow 64{\times}4{\times}4$ & 18,432 & 1,179,648 & 41.1 & 27.27 & 107.16 & 209.45 \\
+FC1 & $1024 \rightarrow 64$ & 65,536 & 65,536 & 2.3 & 0.49 & 1.95 & 3.88 \\
+FC2 & $64 \rightarrow 10$ & 640 & 640 & 0.0 & 0.44 & 1.63 & 2.96 \\
+\midrule
+Total & -- & 89,648 & 2,867,840 & 100 & 13.33 & 52.78 & 101.31 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The total computational workload is 5,735,680 operations per image, corresponding to twice the MAC count. The model contains 90,010 parameters, including weights, BatchNorm scale and shift values, and FC2 biases. Auxiliary operations (BatchNorm, ReLU, and pooling) account for 107,712 operations, or approximately 1.9\%.
+
+The compulsory memory traffic per image at batch size 1 is 430,224 bytes for FP32, 108,672 bytes for INT8, and 56,616 bytes for W4A4. Thus, INT8 and W4A4 reduce traffic by factors of 3.96 and 7.60, respectively, relative to FP32. The corresponding model sizes are 360,040, 91,096, and 46,272 bytes.
+
+For the NVIDIA T4, the ridge points are 25.3 ops/byte for FP32, 406.25 ops/byte for INT8, and 812.5 ops/byte for INT4. At batch size 1, the FP32 convolutional layers are compute-bound, while FC1 and FC2 are memory-bound. All layers become memory-bound under INT8 and W4A4.
+
+The network rates, calculated as total operations divided by the sum of per-layer execution times, are 3,736 GFLOPS for FP32, 16,890 GOPS for INT8, and 32,419 GOPS for W4A4.
+
+\subsubsection{Amdahl Analysis}
+
+For the T4 FP32 configuration at batch size 1, the Roofline time model, including PCIe input transfer, predicts that accelerating Conv2D operations representing 36.0\% of execution time yields a maximum speedup of 1.56$\times$. Accelerating Conv2D and FC operations, representing 79.9\% of execution time, yields a maximum speedup of 4.98$\times$.
+
+Measured results show that Conv2D accounts for 52.6\% of execution time, corresponding to a speedup potential of 2.11$\times$. Conv2D and FC together account for 76.3\%, corresponding to 4.22$\times$. The MAC share alone (97.7\%, suggesting 43$\times$) substantially overestimates the achievable gain.
+
+\subsection{Measured GPU Baseline}
+
+Table~\ref{tab:gpu-baseline} presents the measured GPU baseline on an NVIDIA Tesla T4, using \texttt{results/gpu\_results.json}. The results were rerun on 12 December 2026.
+
+\begin{table*}[t]
+\centering
+\caption{Measured NVIDIA Tesla T4 baseline}
+\label{tab:gpu-baseline}
+\scriptsize
+\begin{tabular}{p{0.25\textwidth} r r r r}
+\toprule
+\textbf{Metric} & \textbf{FP32 B=1} & \textbf{FP32 B=64} & \textbf{W4A4-sim B=1} & \textbf{W4A4-sim B=64} \\
+\midrule
+Top-1 accuracy (\%) & 84.35 & 84.35 & 84.47 & 84.47 \\
+Latency mean (ms/image) & 0.661 & 0.0139 & 11.99 & 0.197 \\
+Latency p50 / p99 (ms/image) & 0.633 / 1.075 & 0.0120 / 0.0228 & 11.09 / 18.97 & 0.171 / 0.296 \\
+Throughput (FPS) & 1,471 & 70,637 & 83.3 & 5,127 \\
+Board power avg. / idle (W) & 28.4 / 27.7 & 55.6 / 33.9 & 32.2 / 32.0 & 33.3 / 31.2 \\
+Energy $P \times t$ (mJ/image) & 19.3 & 0.79 & 387.0 & 6.50 \\
+Efficiency (GOPS/W) & 0.30 & 7.28 & 0.015 & 0.88 \\
+SM clock avg. (MHz) & 585 & 1,543 & 586 & 585 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All four configurations were measured in one session with a full-pass warm-up of three seconds using \texttt{--warmup-seconds 3}. The FP32 batch-64 mean latency is below its p99, indicating that the start-up transient observed in the earlier run is no longer present.
+
+Batching increases FP32 throughput by 48.0$\times$ and reduces energy per image by 24.5$\times$.
+
+\subsection{Definitions and Modeling Assumptions}
+
+The following definitions and assumptions are used throughout the analysis:
+
+\begin{itemize}
+    \item \textbf{Compulsory traffic:} For a fused convolutional layer (convolution, BatchNorm, ReLU, and pooling), the traffic at batch size $B$ is
+    \[
+    \text{Bytes}(B) = W + BN + B(\text{Input}+\text{Output}),
+    \]
+    where $W$ is weight storage and $BN$ is BatchNorm storage. Every intermediate activation is assumed to pass through DRAM.
+
+    \item \textbf{BatchNorm:} At inference, BatchNorm is folded into one scale and one shift per channel, each stored using 32 bits. FC2 retains its 10 biases.
+
+    \item \textbf{Numerical formats:}
+    \begin{itemize}
+        \item FP32: 4 bytes for all values.
+        \item INT8: 1 byte for weights and activations.
+        \item W4A4: 0.5 bytes for weights and hidden activations, 1 byte for input pixels, and 4 bytes for logits, BatchNorm values, and FC2 biases.
+    \end{itemize}
+
+    \item \textbf{Roofline model:} Attainable performance is
+    \[
+    P_{\text{attainable}} =
+    \min(P_{\text{peak}}, OI \times BW_{\text{DRAM}}).
+    \]
+    The execution-time model is
+    \[
+    t = \max\left(\frac{\text{Operations}}{P_{\text{peak}}},
+    \frac{\text{Bytes}}{BW_{\text{DRAM}}}\right)
+    \]
+    per layer, plus PCIe transfer time for the input and logits.
+\end{itemize}
+
+\subsection{GPU Peak Performance Sources}
+
+The peak performance assumptions are based on dense hardware specifications.
+
+\begin{itemize}
+    \item \textbf{NVIDIA T4:} 8.1 TFLOPS FP32, 130 INT8 TOPS, 260 INT4 TOPS, 320 GB/s memory bandwidth, and 70 W board power. Source: \url{https://www.nvidia.com/en-us/data-center/tesla-t4/}
+
+    \item \textbf{NVIDIA L4:} 30.3 TFLOPS FP32, 242.5 INT8 TOPS dense (485 TOPS with sparsity), 300 GB/s memory bandwidth, and 72 W board power. Sources: \url{https://www.nvidia.com/en-us/data-center/l4/} and \url{https://lenovopress.lenovo.com/lp1717-nvidia-l4-24gb-pcie-gen4-passive-gpu}
+
+    \item \textbf{NVIDIA A100 40GB:} 19.5 TFLOPS FP32, 624 INT8 TOPS dense, 1,248 INT4 TOPS, and 1,555 GB/s memory bandwidth. Source: \url{https://www.nvidia.com/en-us/data-center/a100/}
+\end{itemize}
+
+\subsection{Caveats}
+
+Several caveats must be considered when interpreting the results:
+
+\begin{itemize}
+    \item NVML reports board power, whereas Vivado reports chip power. These measurements are not directly comparable.
+    \item Brevitas W4A4 execution on a GPU uses FP32 fake quantization. It provides an accuracy reference, not a measurement of native INT4 execution speed.
+    \item At batch size 1, the working set fits in the L2 cache. Measured execution time is therefore dominated by kernel-launch overhead, and achieved performance lies substantially below the DRAM Roofline ceiling.
+\end{itemize}
+
+
+
+
+TinyCNN is small: about 90 thousand parameters and 2.87 million
+multiply-accumulates (MACs) per image. Before building hardware for it,
+we want to know where that work sits and how much data each layer has to
+move.
+
+\section{Setup}\label{setup}
+
+We treat each block (Conv + BatchNorm + ReLU + MaxPool) as one fused
+layer. It reads its input once and writes only the pooled output. A few
+rules keep the counting consistent:
+
+\begin{itemize}
+%  
+\item
+  \textbf{No conv or FC1 bias.} BatchNorm follows these layers and makes
+  a bias redundant. FC2 keeps its 10 biases.
+\item
+  \textbf{BatchNorm costs 2 numbers per channel.} At inference it folds
+  into one scale and one shift, which we store as 32-bit (4 B) values.
+  This is the convention for every byte count below. Folding the scale
+  into the weights instead (one 32-bit bias per channel) would remove
+  704 B per image in every format and changes no compute- or
+  memory-bound result. The RTL and FINN designs store the folded
+  BatchNorm as 15 integer thresholds per channel; that is an on-chip
+  storage choice and does not affect this GPU analysis.
+\item
+  \textbf{1 MAC = 2 FLOPs} (one multiply, one add). ReLU, pooling and BN
+  are not counted as MACs.
+\item
+  \textbf{Compulsory traffic only.} Every tensor crosses memory exactly
+  once: inputs read, weights read, outputs written. This assumes every
+  intermediate activation goes through DRAM. Unfused kernels move more
+  (PyTorch eager reads and writes each pre-pool map several times),
+  while caches can keep small intermediates on chip and move less.
+\item
+  \textbf{Integer formats keep two exceptions:} the input image is 8-bit
+  (1 B per value) and the logits are 32-bit (4 B).
+\end{itemize}
+
+\section{Parameters and MACs}\label{parameters-and-macs}
+
+A conv weight tensor has one $3\times 3$ filter for every input/output channel pair. Each output pixel needs one full pass over those weights, so MACs
+are weights times the number of output pixels. We use the grid
+\emph{before} pooling, because the conv runs at full resolution and
+pooling only shrinks the result afterwards.
+
+\[W_{conv} = C_{out} \times C_{in} \times K^2\]
+
+\[\text{MACs}_{conv} = W_{conv} \times H_{out} \times W_{out}\]
+
+\[\text{MACs}_{fc} = N_{in} \times N_{out}\]
+
+
+
+\[\text{Conv1:}\quad W = 16 \times 3 \times 9 = 432,\quad\text{MACs} = 432 \times (32 \times 32) = \text{442,368}\]
+
+\[\text{Conv2:}\quad W = 32 \times 16 \times 9 = \text{4,608},\quad\text{MACs} = \text{4,608} \times (16 \times 16) = \text{1,179,648}\]
+
+\[\text{Conv3:}\quad W = 64 \times 32 \times 9 = \text{18,432},\quad\text{MACs} = \text{18,432} \times (8 \times 8) = \text{1,179,648}\]
+
+\[\text{FC1:}\quad W = \text{1,024} \times 64 = \text{65,536},\quad\text{MACs} = \text{65,536}\]
+
+\[\text{FC2:}\quad W = 64 \times 10 = 640,\quad\text{MACs} = 640\]
+
+BatchNorm adds 2 per channel: Conv1 2×16 = 32, Conv2 2×32 = 64, Conv3
+2×64 = 128, FC1 2×64 = 128. FC2 adds its 10 biases.
+
+\[\text{Params} = \text{89,648} + 362 = \text{90,010}\]
+
+\[\text{MACs}_{total} = \text{442,368} + \text{1,179,648} + \text{1,179,648} + \text{65,536} + 640 = \text{2,867,840}\]
+
+\[\text{FLOPs}_{total} = 2 \times \text{2,867,840} = \text{5,735,680}\]
+
+\begin{table*}[t]
+\centering
+\caption{Parameters and MACs per layer}
+\label{tab:params-macs}
+\begin{tabular}{lrrrrrr}
+\toprule
+Layer & Weights & BN/Bias & Params & MACs & FLOPs & Share of MACs \\
+\midrule
+Conv1 & 432 & 32 & 464 & 442,368 & 884,736 & 15.43\% \\
+Conv2 & 4,608 & 64 & 4,672 & 1,179,648 & 2,359,296 & 41.13\% \\
+Conv3 & 18,432 & 128 & 18,560 & 1,179,648 & 2,359,296 & 41.13\% \\
+FC1 & 65,536 & 128 & 65,664 & 65,536 & 131,072 & 2.29\% \\
+FC2 & 640 & 10 & 650 & 640 & 1,280 & 0.02\% \\
+\midrule
+Total & 89,648 & 362 & 90,010 & 2,867,840 & 5,735,680 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+
+The split is lopsided. Conv1 has only 432 weights but reuses each one
+1,024 times, while FC1 holds 73\% of all parameters and uses each weight
+once.
+
+\section{Memory traffic}\label{memory-traffic}
+
+Each layer has to read its input, read its weights and BN values, and
+write its pooled output. Multiply each element count by its size in
+bytes and add them up.
+
+\[\text{Bytes} = \text{In} \times b_{a} + W \times b_{w} + BN \times 4 + \text{Out} \times b_{a}\]
+
+\begin{table}[t]
+\centering
+\caption{Memory formats}
+\label{tab:memory-formats}
+\begin{tabular}{lrrrr}
+\toprule
+Format & Bits & Bytes per value & Storage & Description \\
+\midrule
+FP32 & 32 & 4 & -- & Full precision \\
+FP16 & 16 & 2 & -- & Half precision \\
+INT8 & 8 & 1 & -- & 8-bit integer \\
+INT4 & 4 & 0.5 & -- & 4-bit integer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Element counts: Conv1 reads 3×32×32 = 3,072 and writes 16×16×16 = 4,096.
+Conv2 writes 32×8×8 = 2,048, Conv3 writes 64×4×4 = 1,024, FC1 writes 64
+and FC2 writes 10. Each layer reads what the one before it wrote.
+
+\textbf{FP32}
+
+\[\text{Conv1:}\quad\text{3,072} \times 4 + 432 \times 4 + 32 \times 4 + \text{4,096} \times 4 = \text{12,288} + \text{1,728} + 128 + \text{16,384} = \text{30,528}\ \text{B}\]
+
+\[\text{Conv2:}\quad\text{4,096} \times 4 + \text{4,608} \times 4 + 64 \times 4 + \text{2,048} \times 4 = \text{16,384} + \text{18,432} + 256 + \text{8,192} = \text{43,264}\ \text{B}\]
+
+\[\text{Conv3:}\quad\text{2,048} \times 4 + \text{18,432} \times 4 + 128 \times 4 + \text{1,024} \times 4 = \text{8,192} + \text{73,728} + 512 + \text{4,096} = \text{86,528}\ \text{B}\]
+
+\[\text{FC1:}\quad\text{1,024} \times 4 + \text{65,536} \times 4 + 128 \times 4 + 64 \times 4 = \text{4,096} + \text{262,144} + 512 + 256 = \text{267,008}\ \text{B}\]
+
+\[\text{FC2:}\quad 64 \times 4 + 640 \times 4 + 10 \times 4 + 10 \times 4 = 256 + \text{2,560} + 40 + 40 = \text{2,896}\ \text{B}\]
+
+\[\text{Total:}\quad\text{430,224}\ \text{B}\]
+
+\textbf{INT8}
+
+\[\text{Conv1:}\quad\text{3,072} \times 1 + 432 \times 1 + 32 \times 4 + \text{4,096} \times 1 = \text{3,072} + 432 + 128 + \text{4,096} = \text{7,728}\ \text{B}\]
+
+\[\text{Conv2:}\quad\text{4,096} \times 1 + \text{4,608} \times 1 + 64 \times 4 + \text{2,048} \times 1 = \text{4,096} + \text{4,608} + 256 + \text{2,048} = \text{11,008}\ \text{B}\]
+
+\[\text{Conv3:}\quad\text{2,048} \times 1 + \text{18,432} \times 1 + 128 \times 4 + \text{1,024} \times 1 = \text{2,048} + \text{18,432} + 512 + \text{1,024} = \text{22,016}\ \text{B}\]
+
+\[\text{FC1:}\quad\text{1,024} \times 1 + \text{65,536} \times 1 + 128 \times 4 + 64 \times 1 = \text{1,024} + \text{65,536} + 512 + 64 = \text{67,136}\ \text{B}\]
+
+\[\text{FC2:}\quad 64 \times 1 + 640 \times 1 + 10 \times 4 + 10 \times 4 = 64 + 640 + 40 + 40 = 784\ \text{B}\]
+
+\[\text{Total:}\quad\text{108,672}\ \text{B}\]
+
+\textbf{W4A4}
+
+\[\text{Conv1:}\quad\text{3,072} \times 1 + 432 \times 0.5 + 32 \times 4 + \text{4,096} \times 0.5 = \text{3,072} + 216 + 128 + \text{2,048} = \text{5,464}\ \text{B}\]
+
+\[\text{Conv2:}\quad\text{4,096} \times 0.5 + \text{4,608} \times 0.5 + 64 \times 4 + \text{2,048} \times 0.5 = \text{2,048} + \text{2,304} + 256 + \text{1,024} = \text{5,632}\ \text{B}\]
+
+\[\text{Conv3:}\quad\text{2,048} \times 0.5 + \text{18,432} \times 0.5 + 128 \times 4 + \text{1,024} \times 0.5 = \text{1,024} + \text{9,216} + 512 + 512 = \text{11,264}\ \text{B}\]
+
+\[\text{FC1:}\quad\text{1,024} \times 0.5 + \text{65,536} \times 0.5 + 128 \times 4 + 64 \times 0.5 = 512 + \text{32,768} + 512 + 32 = \text{33,824}\ \text{B}\]
+
+\[\text{FC2:}\quad 64 \times 0.5 + 640 \times 0.5 + 10 \times 4 + 10 \times 4 = 32 + 320 + 40 + 40 = 432\ \text{B}\]
+
+\[\text{Total:}\quad\text{56,616}\ \text{B}\]
+
+\begin{table}[t]
+\centering
+\caption{Memory traffic summary}
+\label{tab:memory-traffic}
+\begin{tabular}{lrrr}
+\toprule
+Layer & Read (bytes) & Write (bytes) & Total (bytes) \\
+\midrule
+Conv1 & -- & -- & -- \\
+Conv2 & -- & -- & -- \\
+Conv3 & -- & -- & -- \\
+FC1   & -- & -- & -- \\
+FC2   & -- & -- & -- \\
+\midrule
+Total & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ \[\frac{\text{430,224}}{\text{108,672}} = 3.96 \times,\quad\quad\frac{\text{430,224}}{\text{56,616}} = 7.60 \times\]
+
+Quantization saves a little less than the ideal 4× and 8× because BN
+values and logits stay 32-bit, and the 8-bit image does not shrink in
+W4A4. FC1 alone is 62\% of the FP32 traffic.
+
+\section{Operational intensity}\label{operational-intensity}
+
+Operational intensity (OI) tells us how much useful math a layer does
+for every byte it moves. High OI means the layer can keep the arithmetic
+units busy; low OI means it spends its time waiting on memory.
+
+\[\text{OI} = \frac{FLOPs}{Bytes}\]
+
+With a batch of 64 images, the weights are fetched once and shared,
+while activations scale with the batch:
+
+\[\text{OI}_{64} = \frac{64 \times FLOPs}{64 \times \left( \text{In} + \text{Out} \right) + (W + BN)}\]
+
+Each line below shows batch 1 on the left and batch 64 on the right.
+
+\textbf{FP32}
+
+\[\text{Conv1:}\quad\frac{\text{884,736}}{\text{30,528}} = 28.98\quad\quad\frac{64 \times \text{884,736}}{64 \times \text{28,672} + \text{1,856}} = \frac{\text{56,623,104}}{\text{1,836,864}} = 30.83\]
+
+\[\text{Conv2:}\quad\frac{\text{2,359,296}}{\text{43,264}} = 54.53\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{24,576} + \text{18,688}} = \frac{\text{150,994,944}}{\text{1,591,552}} = 94.87\]
+
+\[\text{Conv3:}\quad\frac{\text{2,359,296}}{\text{86,528}} = 27.27\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{12,288} + \text{74,240}} = \frac{\text{150,994,944}}{\text{860,672}} = 175.44\]
+
+\[\text{FC1:}\quad\frac{\text{131,072}}{\text{267,008}} = 0.49\quad\quad\frac{64 \times \text{131,072}}{64 \times \text{4,352} + \text{262,656}} = \frac{\text{8,388,608}}{\text{541,184}} = 15.50\]
+
+\[\text{FC2:}\quad\frac{\text{1,280}}{\text{2,896}} = 0.44\quad\quad\frac{64 \times \text{1,280}}{64 \times 296 + \text{2,600}} = \frac{\text{81,920}}{\text{21,544}} = 3.80\]
+
+\[\text{Network:}\quad\frac{\text{5,735,680}}{\text{430,224}} = 13.33\quad\quad\frac{\text{367,083,520}}{\text{4,851,816}} = 75.66\]
+
+\textbf{INT8}
+
+\[\text{Conv1:}\quad\frac{\text{884,736}}{\text{7,728}} = 114.48\quad\quad\frac{64 \times \text{884,736}}{64 \times \text{7,168} + 560} = \frac{\text{56,623,104}}{\text{459,312}} = 123.28\]
+
+\[\text{Conv2:}\quad\frac{\text{2,359,296}}{\text{11,008}} = 214.33\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{6,144} + \text{4,864}} = \frac{\text{150,994,944}}{\text{398,080}} = 379.31\]
+
+\[\text{Conv3:}\quad\frac{\text{2,359,296}}{\text{22,016}} = 107.16\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{3,072} + \text{18,944}} = \frac{\text{150,994,944}}{\text{215,552}} = 700.50\]
+
+\[\text{FC1:}\quad\frac{\text{131,072}}{\text{67,136}} = 1.95\quad\quad\frac{64 \times \text{131,072}}{64 \times \text{1,088} + \text{66,048}} = \frac{\text{8,388,608}}{\text{135,680}} = 61.83\]
+
+\[\text{FC2:}\quad\frac{\text{1,280}}{784} = 1.63\quad\quad\frac{64 \times \text{1,280}}{64 \times 104 + 680} = \frac{\text{81,920}}{\text{7,336}} = 11.17\]
+
+\[\text{Network:}\quad\frac{\text{5,735,680}}{\text{108,672}} = 52.78\quad\quad\frac{\text{367,083,520}}{\text{1,215,960}} = 301.89\]
+
+\textbf{W4A4}
+
+\[\text{Conv1:}\quad\frac{\text{884,736}}{\text{5,464}} = 161.92\quad\quad\frac{64 \times \text{884,736}}{64 \times \text{5,120} + 344} = \frac{\text{56,623,104}}{\text{328,024}} = 172.62\]
+
+\[\text{Conv2:}\quad\frac{\text{2,359,296}}{\text{5,632}} = 418.91\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{3,072} + \text{2,560}} = \frac{\text{150,994,944}}{\text{199,168}} = 758.13\]
+
+\[\text{Conv3:}\quad\frac{\text{2,359,296}}{\text{11,264}} = 209.45\quad\quad\frac{64 \times \text{2,359,296}}{64 \times \text{1,536} + \text{9,728}} = \frac{\text{150,994,944}}{\text{108,032}} = \text{1,397.69}\]
+
+\[\text{FC1:}\quad\frac{\text{131,072}}{\text{33,824}} = 3.88\quad\quad\frac{64 \times \text{131,072}}{64 \times 544 + \text{33,280}} = \frac{\text{8,388,608}}{\text{68,096}} = 123.19\]
+
+\[\text{FC2:}\quad\frac{\text{1,280}}{432} = 2.96\quad\quad\frac{64 \times \text{1,280}}{64 \times 72 + 360} = \frac{\text{81,920}}{\text{4,968}} = 16.49\]
+
+\[\text{Network:}\quad\frac{\text{5,735,680}}{\text{56,616}} = 101.31\quad\quad\frac{\text{367,083,520}}{\text{708,288}} = 518.27\]
+
+\begin{table*}[t]
+\centering
+\caption{Operational intensity}
+\label{tab:operational-intensity}
+\begin{tabular}{lrrrrrr}
+\toprule
+Layer & MACs & FLOPs & Bytes Read & Bytes Written & Total Bytes & OI (FLOPs/Byte) \\
+\midrule
+Conv1 & -- & -- & -- & -- & -- & -- \\
+Conv2 & -- & -- & -- & -- & -- & -- \\
+Conv3 & -- & -- & -- & -- & -- & -- \\
+FC1   & -- & -- & -- & -- & -- & -- \\
+FC2   & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The FC layers barely do any work per byte at batch 1: each weight is
+loaded once and used for a single MAC. Batching is what rescues them,
+lifting FC1 from 0.49 to 15.50 in FP32.
+
+\section{Roofline ceilings}\label{roofline-ceilings}
+
+The Roofline model caps a layer's speed at whichever runs out first: the
+chip's arithmetic or its memory bandwidth. The ridge point is the OI
+where the two limits meet. Below the ridge a layer is memory-bound,
+above it compute-bound.
+
+\[\text{OI}_{ridge} = \frac{P_{peak}}{BW},\quad\quad P_{attainable} = \min\left( P_{peak},\ BW \times \text{OI} \right)\]
+
+\textbf{Assumed target GPU: NVIDIA T4.} The project specification does
+not fix a GPU, so we assume a T4 using its datasheet values:
+
+\begin{table*}[t]
+\centering
+\caption{Roofline analysis results}
+\label{tab:roofline}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Layer & Precision & MACs & FLOPs & Bytes & OI & Compute Bound & Performance \\
+\midrule
+Conv1 & -- & -- & -- & -- & -- & -- & -- \\
+Conv2 & -- & -- & -- & -- & -- & -- & -- \\
+Conv3 & -- & -- & -- & -- & -- & -- & -- \\
+FC1   & -- & -- & -- & -- & -- & -- & -- \\
+FC2   & -- & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Results are in GFLOPS (GOPS for the integer formats), batch 1.
+
+\textbf{FP32}
+
+\[\text{Ridge:}\quad\frac{\text{8,100}}{320} = 25.31\ \text{FLOPs/B}\]
+
+\[\text{Conv1:}\quad\min\left( \text{8,100},\ 320 \times 28.98 \right) = \min\left( \text{8,100},\ \text{9,274} \right) = \text{8,100}\quad\text{compute-bound}\]
+
+\[\text{Conv2:}\quad\min\left( \text{8,100},\ 320 \times 54.53 \right) = \min\left( \text{8,100},\ \text{17,450} \right) = \text{8,100}\quad\text{compute-bound}\]
+
+\[\text{Conv3:}\quad\min\left( \text{8,100},\ 320 \times 27.266 \right) = \min\left( \text{8,100},\ \text{8,725} \right) = \text{8,100}\quad\text{compute-bound}\]
+
+\[\text{FC1:}\quad\min\left( \text{8,100},\ 320 \times 0.49 \right) = \min\left( \text{8,100},\ 157 \right) = 157\quad\text{memory-bound}\]
+
+\[\text{FC2:}\quad\min\left( \text{8,100},\ 320 \times 0.44 \right) = \min\left( \text{8,100},\ 141 \right) = 141\quad\text{memory-bound}\]
+
+\[\text{Network:}\ \frac{\text{5,735,680}}{\text{109.23 + 291.27 + 291.27 + 834.40 + 9.05 ns}}\  = \ \frac{\text{5,735,680}}{\text{1,535.22 ns}}\  = \ \text{3,736}\ \text{mixed}\]
+
+\textbf{INT8}
+
+\[\text{Ridge:}\quad\frac{\text{130,000}}{320} = 406.25\ \text{ops/B}\]
+
+\[\text{Conv1:}\quad\min\left( \text{130,000},\ 320 \times 114.484 \right) = \min\left( \text{130,000},\ \text{36,635} \right) = \text{36,635}\quad\text{memory-bound}\]
+
+\[\text{Conv2:}\quad\min\left( \text{130,000},\ 320 \times 214.326 \right) = \min\left( \text{130,000},\ \text{68,584} \right) = \text{68,584}\quad\text{memory-bound}\]
+
+\[\text{Conv3:}\quad\min\left( \text{130,000},\ 320 \times 107.163 \right) = \min\left( \text{130,000},\ \text{34,292} \right) = \text{34,292}\quad\text{memory-bound}\]
+
+\[\text{FC1:}\quad\min\left( \text{130,000},\ 320 \times 1.952 \right) = \min\left( \text{130,000},\ 625 \right) = 625\quad\text{memory-bound}\]
+
+\[\text{FC2:}\quad\min\left( \text{130,000},\ 320 \times 1.63 \right) = \min\left( \text{130,000},\ 522 \right) = 522\quad\text{memory-bound}\]
+
+\[\text{Network:}\quad\min\left( \text{130,000},\ 320 \times 52.78 \right) = \min\left( \text{130,000},\ \text{16,890} \right) = \text{16,890}\quad\text{memory-bound}\]
+
+\textbf{W4A4}
+
+\[\text{Ridge:}\quad\frac{\text{260,000}}{320} = 812.50\ \text{ops/B}\]
+
+\[\text{Conv1:}\quad\min\left( \text{260,000},\ 320 \times 161.921 \right) = \min\left( \text{260,000},\ \text{51,815} \right) = \text{51,815}\quad\text{memory-bound}\]
+
+\[\text{Conv2:}\quad\min\left( \text{260,000},\ 320 \times 418.91 \right) = \min\left( \text{260,000},\ \text{134,051} \right) = \text{134,051}\quad\text{memory-bound}\]
+
+\[\text{Conv3:}\quad\min\left( \text{260,000},\ 320 \times 209.455 \right) = \min\left( \text{260,000},\ \text{67,026} \right) = \text{67,026}\quad\text{memory-bound}\]
+
+\[\text{FC1:}\quad\min\left( \text{260,000},\ 320 \times 3.875 \right) = \min\left( \text{260,000},\ \text{1,240} \right) = \text{1,240}\quad\text{memory-bound}\]
+
+\[\text{FC2:}\quad\min\left( \text{260,000},\ 320 \times 2.963 \right) = \min\left( \text{260,000},\ 948 \right) = 948\quad\text{memory-bound}\]
+
+\[\text{Network:}\quad\min\left( \text{260,000},\ 320 \times 101.31 \right) = \min\left( \text{260,000},\ \text{32,419} \right) = \text{32,419}\quad\text{memory-bound}\]
+
+The network value is total FLOPs divided by the sum of per-layer times,
+t = max(FLOPs / P\textsubscript{peak}, Bytes / BW), because the layers
+run one after another. Applying min(P\textsubscript{peak}, BW × OI) to
+the whole-network OI would give 4,266 GFLOPS in FP32, which wrongly lets
+the convs\textquotesingle{} spare compute hide FC1\textquotesingle s
+memory time. In INT8 and W4A4 every layer is memory-bound, so both
+methods give the same 16,890 and 32,419 GOPS. Where two-decimal OI would
+shift a product, OI is carried to three decimals so each value is exact.
+
+\begin{table*}[t]
+\centering
+\caption{Roofline analysis summary}
+\label{tab:roofline-summary}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Format & Ridge & Conv1 & Conv2 & Conv3 & FC1 & FC2 & Network \\
+\midrule
+FP32 & 25.31 & 8,100 C & 8,100 C & 8,100 C & 157 M & 141 M & 3,736 mixed \\
+INT8 & 406.25 & 36,635 M & 68,584 M & 34,292 M & 625 M & 522 M & 16,890 M \\
+W4A4 & 812.50 & 51,815 M & 134,051 M & 67,026 M & 1,240 M & 948 M & 32,419 M \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent C = compute-bound, M = memory-bound, mixed = some layers of each.
+
+C = compute-bound, M = memory-bound, mixed = some layers of each.
+
+\section{Results}\label{results}
+
+\begin{itemize}
+ 
+\item
+  \textbf{The convs do the work.} They account for 97.69\% of all MACs,
+  with Conv2 and Conv3 at 41.13\% each.
+\item
+  \textbf{FC1 holds the data.} It has 72.95\% of the parameters and
+  62.06\% of the FP32 traffic, but only 2.29\% of the MACs.
+\item
+  \textbf{Quantization cuts traffic.} INT8 moves 3.96× fewer bytes than
+  FP32 and W4A4 moves 7.60× fewer, which raises every layer's OI by the
+  same order.
+\item
+  \textbf{On the assumed T4, quantization makes every layer
+  memory-bound.} In FP32 the three convs sit above the 25.31 ridge, but
+  INT8 and W4A4 raise peak compute 16× and 32× while cutting traffic
+  only 3.96× and 7.60×.
+\item
+  \textbf{FC layers have the lowest OI.} At batch 1 they sit below 4
+  ops/B in every format, while the convs reach 27 to 419 ops/B.
+\end{itemize}
+
+
+
+
+
+
+
+\begin{figure}[H]
+
+\centering
+\includegraphics[width=\columnwidth]{assets/roofline_T4.png}
+\caption{GPU Roofline}
+
+\end{figure}
+
+
+
+\begin{figure}[H]
+
+\centering
+\includegraphics[width=\columnwidth]{assets/amdahl_T4.png}
+\caption{GPU Roofline}
+
+\end{figure}
+
+
+% # TODO GPU Baseline Benchmark
+% # Default unquantized model 
+% # VS
+% # using uniform 4-bit signed weights and 4-bit unsigned activations (W4A4) for all hidden layers.
+% # Keep the first-layer input at 8-bit RGB and final classification logits at 16-bit/32-bit integer precision.
+% # Fold Batch Normalization parameters
+
+
+
+
+% # Phase 1
+
+% # FP32
+% # layer 1 params:
+% # layer 2 params:
+% # MACS:
+% # FLOPS:
+% # Compulsory Mem traffic (Bytes):
+% # Ops/Byte
+% # Roofline ceiling:
+% # W4A4
+% # layer 1 params:
+% # layer 2 params:
+% # MACS:
+% # FLOPS:
+% # Compulsory Mem traffic (Bytes):
+% # Ops/Byte
+% # Roofline ceiling:
+
+% # Inference on Nvidia GPU
+% # batch_size_1
+% # Top-1 acc:
+% # avg latency per image:
+% # throughput (FPS):
+% # avg GPU power draw (Watts): 
+% # VRAM:
+% # SM%:
+% # batch_size_64
+% # Top-1 acc:
+% # avg latency per image:
+% # throughput (FPS):
+% # avg GPU power draw (Watts): 
+% # VRAM:
+% # SM%:
+
+% # Target GPU roofline chart
+
+% Amdahl's Law breakdown
+
+% GPU profiling results
+
+
+
+
 % • 3. Architectural Design & Timeloop Exploration: Detail your PE microarchitecture, memory hierarchy, loop
 % schedule, Timeloop trade-off results, and your chosen lecture specialization track.
 % CMP627: Advanced Topics in Computer Architecture — Course Project Specification
@@ -87,7 +801,7 @@ Please observe the conference page limits.
 % • 5. Experimental Evaluation & Discussion: Present the 3-way comparison table (GPU vs. Custom RTL vs. FINN),
 % critical-path/resource bottlenecks, and fair-comparison caveats.
 
-
+\section{Architectural Design I\& Timeloop Exploration}
 
 \section*{Acknowledgment}
 
