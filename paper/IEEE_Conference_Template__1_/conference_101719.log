@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.21)  27 DEC 2026 16:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.21)  27 DEC 2026 17:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -433,315 +433,299 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
  (D:\MyApps\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 219.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 220.
  (D:\MyApps\MiKTeX\tex/latex/psnfss\ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 235.
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 303.
  (D:\MyApps\MiKTeX\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-Underfull \hbox (badness 3803) in paragraph at lines 296--297
+Underfull \hbox (badness 3803) in paragraph at lines 303--304
 []\OT1/ptm/m/n/10 All four con-fig-u-ra-tions were mea-sured in one ses-
  []
 
 
-Underfull \hbox (badness 2080) in paragraph at lines 296--297
+Underfull \hbox (badness 2080) in paragraph at lines 303--304
 \OT1/ptm/m/n/10 sion with a full-pass warm-up of three sec-onds us-ing
  []
 
 
-Underfull \vbox (badness 7451) has occurred while \output is active []
+Underfull \vbox (badness 1062) has occurred while \output is active []
 
  [1{C:/Users/Salma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{D:/MyApps/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 6708) in paragraph at lines 356--357
+Underfull \hbox (badness 6708) in paragraph at lines 359--360
 []\OT1/ptm/b/n/10 NVIDIA L4: \OT1/ptm/m/n/10 30.3 TFLOPS FP32, 242.5 INT8
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
+Underfull \hbox (badness 10000) in paragraph at lines 359--360
 \OT1/ptm/m/n/10 TOPS dense (485 TOPS with spar-sity), 300
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
+Underfull \hbox (badness 10000) in paragraph at lines 359--360
 \OT1/ptm/m/n/10 GB/s mem-ory band-width, and 72 W board
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
+Underfull \hbox (badness 10000) in paragraph at lines 359--360
 \OT1/ptm/m/n/10 power. Sources: []$https : / / www . nvidia . com / en-[]us /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
+Underfull \hbox (badness 10000) in paragraph at lines 359--360
 \OT1/ptm/m/n/10 data-[]center / l4/$[] and []$https : / / lenovopress . lenovo . com /
  []
 
 [2]
-Overfull \hbox (33.31952pt too wide) detected at line 428
-[] \OML/cmm/m/it/10 W \OT1/cmr/m/n/10 = 16 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 3 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 9 = 432\OML/cmm/m/it/10 ;  [] \OT1/cmr/m/n/10 = 432 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 (32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 32) = []
- []
-
-
-Overfull \hbox (60.81944pt too wide) detected at line 430
-[] \OML/cmm/m/it/10 W \OT1/cmr/m/n/10 = 32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 16 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 9 = []\OML/cmm/m/it/10 ;  [] \OT1/cmr/m/n/10 = [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 (16 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 16) = []
- []
-
-
-Overfull \hbox (60.81941pt too wide) detected at line 432
-[] \OML/cmm/m/it/10 W \OT1/cmr/m/n/10 = 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 9 = []\OML/cmm/m/it/10 ;  [] \OT1/cmr/m/n/10 = [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 (8 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 8) = []
- []
-
-
-Overfull \hbox (44.44347pt too wide) detected at line 443
-[][] \OT1/cmr/m/n/10 = [] + [] + [] + [] + 640 = []
- []
-
-
-Overfull \hbox (110.46442pt too wide) detected at line 503
+Overfull \hbox (110.46442pt too wide) detected at line 526
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 432 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = [] + [] + 128 + [] = [] []
  []
 
 
-Overfull \hbox (117.96437pt too wide) detected at line 505
+Overfull \hbox (117.96437pt too wide) detected at line 528
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = [] + [] + 256 + [] = [] []
  []
 
 
-Overfull \hbox (122.96439pt too wide) detected at line 507
+Overfull \hbox (122.96439pt too wide) detected at line 530
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = [] + [] + 512 + [] = [] []
  []
 
 
-Overfull \hbox (103.92432pt too wide) detected at line 509
+Overfull \hbox (103.92432pt too wide) detected at line 532
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = [] + [] + 512 + 256 = [] []
  []
 
 
-Overfull \hbox (36.4244pt too wide) detected at line 511
+Overfull \hbox (36.4244pt too wide) detected at line 534
 [] \OT1/cmr/m/n/10 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 640 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = 256 + [] + 40 + 40 = [] []
  []
 
 
-Overfull \hbox (87.96446pt too wide) detected at line 517
+Overfull \hbox (87.96446pt too wide) detected at line 540
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 432 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 = [] + 432 + 128 + [] = [] []
  []
 
 
-Overfull \hbox (107.96437pt too wide) detected at line 519
+Overfull \hbox (107.96437pt too wide) detected at line 542
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 = [] + [] + 256 + [] = [] []
  []
 
 
-Overfull \hbox (122.96439pt too wide) detected at line 521
+Overfull \hbox (122.96439pt too wide) detected at line 544
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 = [] + [] + 512 + [] = [] []
  []
 
 
-Overfull \hbox (88.9243pt too wide) detected at line 523
+Overfull \hbox (88.9243pt too wide) detected at line 546
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 = [] + [] + 512 + 64 = [] []
  []
 
 
-Overfull \hbox (16.42447pt too wide) detected at line 525
+Overfull \hbox (16.42447pt too wide) detected at line 548
 [] \OT1/cmr/m/n/10 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 640 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = 64 + 640 + 40 + 40 = 784 []
  []
 
-[3]
-Overfull \hbox (103.52007pt too wide) detected at line 531
+
+Overfull \hbox (103.52007pt too wide) detected at line 554
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 1 + 432 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 32 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 = [] + 216 + 128 + [] = [] []
  []
 
 
-Overfull \hbox (126.29778pt too wide) detected at line 533
+Overfull \hbox (126.29778pt too wide) detected at line 556
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 = [] + [] + 256 + [] = [] []
  []
 
 
-Overfull \hbox (133.79784pt too wide) detected at line 535
+Overfull \hbox (133.79784pt too wide) detected at line 558
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 = [] + [] + 512 + 512 = [] []
  []
 
 
-Overfull \hbox (104.75775pt too wide) detected at line 537
+Overfull \hbox (104.75775pt too wide) detected at line 560
 [] [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + [] \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 128 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 = 512 + [] + 512 + 32 = [] []
  []
 
 
-Overfull \hbox (31.98007pt too wide) detected at line 539
+Overfull \hbox (31.98007pt too wide) detected at line 562
 [] \OT1/cmr/m/n/10 64 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 640 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 5 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 + 10 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 4 = 32 + 320 + 40 + 40 = 432 []
  []
 
-
-Overfull \hbox (61.74954pt too wide) detected at line 585
+[3]
+Overfull \hbox (61.74954pt too wide) detected at line 609
 [] [] \OT1/cmr/m/n/10 = 28\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 98  [] = [] = 30\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 83
  []
 
 
-Overfull \hbox (79.24954pt too wide) detected at line 587
+Overfull \hbox (79.24954pt too wide) detected at line 611
 [] [] \OT1/cmr/m/n/10 = 54\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 53  [] = [] = 94\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 87
  []
 
 
-Overfull \hbox (84.24956pt too wide) detected at line 589
+Overfull \hbox (84.24956pt too wide) detected at line 613
 [] [] \OT1/cmr/m/n/10 = 27\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 27  [] = [] = 175\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 44
  []
 
 
-Overfull \hbox (47.70938pt too wide) detected at line 591
+Overfull \hbox (47.70938pt too wide) detected at line 615
 [] [] \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 49  [] = [] = 15\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 50
  []
 
 
-Overfull \hbox (2.70941pt too wide) detected at line 593
+Overfull \hbox (2.70941pt too wide) detected at line 617
 [] [] \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 44  [] = [] = 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 80
  []
 
 
-Overfull \hbox (59.24962pt too wide) detected at line 599
+Overfull \hbox (59.24962pt too wide) detected at line 623
 [] [] \OT1/cmr/m/n/10 = 114\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 48  [] = [] = 123\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 28
  []
 
-[4]
-Overfull \hbox (79.24957pt too wide) detected at line 601
+
+Overfull \hbox (79.24957pt too wide) detected at line 625
 [] [] \OT1/cmr/m/n/10 = 214\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 33  [] = [] = 379\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 31
  []
 
 
-Overfull \hbox (84.24957pt too wide) detected at line 603
+Overfull \hbox (84.24957pt too wide) detected at line 627
 [] [] \OT1/cmr/m/n/10 = 107\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 16  [] = [] = 700\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 50
  []
 
 
-Overfull \hbox (42.70938pt too wide) detected at line 605
+Overfull \hbox (42.70938pt too wide) detected at line 629
 [] [] \OT1/cmr/m/n/10 = 1\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 95  [] = [] = 61\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 83
  []
 
 
-Overfull \hbox (59.24962pt too wide) detected at line 613
+Overfull \hbox (59.24962pt too wide) detected at line 637
 [] [] \OT1/cmr/m/n/10 = 161\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 92  [] = [] = 172\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 62
  []
 
 
-Overfull \hbox (79.24957pt too wide) detected at line 615
+Overfull \hbox (79.24957pt too wide) detected at line 639
 [] [] \OT1/cmr/m/n/10 = 418\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 91  [] = [] = 758\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 13
  []
 
 
-Overfull \hbox (86.47171pt too wide) detected at line 617
+Overfull \hbox (86.47171pt too wide) detected at line 641
 [] [] \OT1/cmr/m/n/10 = 209\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 45  [] = [] = []
  []
 
 
-Overfull \hbox (40.20944pt too wide) detected at line 619
+Overfull \hbox (40.20944pt too wide) detected at line 643
 [] [] \OT1/cmr/m/n/10 = 3\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 88  [] = [] = 123\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 19
  []
 
-
-Overfull \hbox (96.26385pt too wide) detected at line 681
+[4]
+Overfull \hbox (96.26385pt too wide) detected at line 709
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (101.26385pt too wide) detected at line 683
+Overfull \hbox (101.26385pt too wide) detected at line 711
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (101.26387pt too wide) detected at line 685
+Overfull \hbox (101.26387pt too wide) detected at line 713
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (66.1138pt too wide) detected at line 687
+Overfull \hbox (66.1138pt too wide) detected at line 715
 []  [] [] \OT1/cmr/m/n/10 = [] [] = 157 []
  []
 
 
-Overfull \hbox (66.1138pt too wide) detected at line 689
+Overfull \hbox (66.1138pt too wide) detected at line 717
 []  [] [] \OT1/cmr/m/n/10 = [] [] = 141 []
  []
 
 
-Overfull \hbox (116.1256pt too wide) detected at line 691
+Overfull \hbox (116.1256pt too wide) detected at line 719
 [] []  \OT1/cmr/m/n/10 =  []  =  [] []
  []
 
 
-Overfull \hbox (135.1539pt too wide) detected at line 697
+Overfull \hbox (135.1539pt too wide) detected at line 725
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (135.1539pt too wide) detected at line 699
+Overfull \hbox (135.1539pt too wide) detected at line 727
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (135.1539pt too wide) detected at line 701
+Overfull \hbox (135.1539pt too wide) detected at line 729
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (91.11382pt too wide) detected at line 703
+Overfull \hbox (91.11382pt too wide) detected at line 731
 []  [] [] \OT1/cmr/m/n/10 = [] [] = 625 []
  []
 
 
-Overfull \hbox (86.1138pt too wide) detected at line 705
+Overfull \hbox (86.1138pt too wide) detected at line 733
 []  [] [] \OT1/cmr/m/n/10 = [] [] = 522 []
  []
 
 
-Overfull \hbox (133.7736pt too wide) detected at line 707
-[]  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
- []
-
-[5]
-Overfull \hbox (135.1539pt too wide) detected at line 713
+Overfull \hbox (133.7736pt too wide) detected at line 735
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (140.15388pt too wide) detected at line 715
+Overfull \hbox (135.1539pt too wide) detected at line 741
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (135.1539pt too wide) detected at line 717
+Overfull \hbox (140.15388pt too wide) detected at line 743
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (106.11372pt too wide) detected at line 719
+Overfull \hbox (135.1539pt too wide) detected at line 745
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
 
-Overfull \hbox (91.11382pt too wide) detected at line 721
+Overfull \hbox (106.11372pt too wide) detected at line 747
+[]  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
+ []
+
+
+Overfull \hbox (91.11382pt too wide) detected at line 749
 []  [] [] \OT1/cmr/m/n/10 = [] [] = 948 []
  []
 
 
-Overfull \hbox (138.77362pt too wide) detected at line 723
+Overfull \hbox (138.77362pt too wide) detected at line 751
 []  [] [] \OT1/cmr/m/n/10 = [] [] = [] []
  []
 
-<assets/roofline_T4.png, id=132, 404.712pt x 290.7663pt>
+<assets/roofline_T4.png, id=89, 404.712pt x 290.7663pt>
 File: assets/roofline_T4.png Graphic file (type png)
 <use assets/roofline_T4.png>
-Package pdftex.def Info: assets/roofline_T4.png  used on input line 767.
+Package pdftex.def Info: assets/roofline_T4.png  used on input line 795.
 (pdftex.def)             Requested size: 252.0pt x 181.04965pt.
-<assets/amdahl_T4.png, id=134, 404.712pt x 252.945pt>
+[5]
+<assets/amdahl_T4.png, id=95, 404.712pt x 252.945pt>
 File: assets/amdahl_T4.png Graphic file (type png)
 <use assets/amdahl_T4.png>
-Package pdftex.def Info: assets/amdahl_T4.png  used on input line 777.
+Package pdftex.def Info: assets/amdahl_T4.png  used on input line 805.
 (pdftex.def)             Requested size: 252.0pt x 157.49971pt.
-[6 <./assets/roofline_T4.png> <./assets/amdahl_T4.png>]
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [6 <./assets/roofline_T4.png> <./assets/amdahl_T4.png>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -753,26 +737,28 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[7] (conference_101719.aux)
+[7
+
+] (conference_101719.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `conference_101719.out' has not changed.
-(rerunfilecheck)             Checksum: 9C8D702AA304304879F31F7C48B3D8D8;3017.
+(rerunfilecheck)             Checksum: B8C478B86824498373F041CD653CAB65;1560.
  ) 
 Here is how much of TeX's memory you used:
- 11729 strings out of 467871
- 179330 string characters out of 5431843
- 625714 words of memory out of 5000000
- 40398 multiletter control sequences out of 15000+600000
- 673697 words of font info for 136 fonts, out of 8000000 for 9000
+ 11706 strings out of 467871
+ 178943 string characters out of 5431843
+ 624520 words of memory out of 5000000
+ 40383 multiletter control sequences out of 15000+600000
+ 674804 words of font info for 137 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,14n,79p,505b,529s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,79p,505b,543s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><D:/MyApps/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/MyApps/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on conference_101719.pdf (7 pages, 502288 bytes).
+Output written on conference_101719.pdf (7 pages, 493053 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 47 named destinations out of 1000 (max. 500000)
- 171 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 197 PDF objects out of 1000 (max. 8388607)
+ 38 named destinations out of 1000 (max. 500000)
+ 91 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -3,46 +3,40 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {II}Workload Characterization}{1}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Analysis Summary}{1}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {II-A}1}Amdahl Analysis}{1}{subsubsection.2.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Workload Characterization and GPU Profiling}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Roofline Analysis}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}GPU Baseline Benchmark}{1}{subsection.2.2}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces TinyCNV workload characteristics}}{2}{table.1}\protected@file@percent }
 \newlabel{tab:analytical-results}{{I}{2}{TinyCNV workload characteristics}{table.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Measured NVIDIA Tesla T4 baseline}}{2}{table.2}\protected@file@percent }
 \newlabel{tab:gpu-baseline}{{II}{2}{Measured NVIDIA Tesla T4 baseline}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Workload Analysis}{2}{subsection.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}GPU Baseline Characterization}{2}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Definitions and Modeling Assumptions}{2}{subsection.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}GPU Peak Performance Sources}{2}{subsection.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Caveats}{2}{subsection.2.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-G}}Setup}{3}{subsection.2.7}\protected@file@percent }
-\newlabel{setup}{{\mbox  {II-G}}{3}{Setup}{subsection.2.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-H}}Parameters and MACs}{3}{subsection.2.8}\protected@file@percent }
-\newlabel{parameters-and-macs}{{\mbox  {II-H}}{3}{Parameters and MACs}{subsection.2.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-I}}Memory traffic}{3}{subsection.2.9}\protected@file@percent }
-\newlabel{memory-traffic}{{\mbox  {II-I}}{3}{Memory traffic}{subsection.2.9}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Parameters and MACs per layer}}{4}{table.3}\protected@file@percent }
-\newlabel{tab:params-macs}{{III}{4}{Parameters and MACs per layer}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Memory formats}}{4}{table.4}\protected@file@percent }
-\newlabel{tab:memory-formats}{{IV}{4}{Memory formats}{table.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Memory traffic summary}}{4}{table.5}\protected@file@percent }
-\newlabel{tab:memory-traffic}{{V}{4}{Memory traffic summary}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-J}}Operational intensity}{4}{subsection.2.10}\protected@file@percent }
-\newlabel{operational-intensity}{{\mbox  {II-J}}{4}{Operational intensity}{subsection.2.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-K}}Roofline ceilings}{5}{subsection.2.11}\protected@file@percent }
-\newlabel{roofline-ceilings}{{\mbox  {II-K}}{5}{Roofline ceilings}{subsection.2.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Number of weights and MACs per layer.}}{3}{table.3}\protected@file@percent }
+\newlabel{tab:weights_macs}{{III}{3}{Number of weights and MACs per layer}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Parameters and MACs per layer}}{4}{table.4}\protected@file@percent }
+\newlabel{tab:params-macs}{{IV}{4}{Parameters and MACs per layer}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Memory formats}}{4}{table.5}\protected@file@percent }
+\newlabel{tab:memory-formats}{{V}{4}{Memory formats}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Memory traffic summary}}{4}{table.6}\protected@file@percent }
+\newlabel{tab:memory-traffic}{{VI}{4}{Memory traffic summary}{table.6}{}}
 \citation{b1}
 \citation{b2}
 \citation{b3}
 \citation{b3}
 \citation{b3}
 \citation{b3}
-\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Operational intensity}}{6}{table.6}\protected@file@percent }
-\newlabel{tab:operational-intensity}{{VI}{6}{Operational intensity}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Roofline analysis results}}{6}{table.7}\protected@file@percent }
-\newlabel{tab:roofline}{{VII}{6}{Roofline analysis results}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Operational intensity}}{6}{table.7}\protected@file@percent }
+\newlabel{tab:operational-intensity}{{VII}{6}{Operational intensity}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Roofline analysis results}}{6}{table.8}\protected@file@percent }
+\newlabel{tab:roofline}{{VIII}{6}{Roofline analysis results}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Roofline analysis summary}}{6}{table.9}\protected@file@percent }
+\newlabel{tab:roofline-summary}{{IX}{6}{Roofline analysis summary}{table.9}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces GPU Roofline}}{6}{figure.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces GPU Roofline}}{6}{figure.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Architectural Design}{6}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}FINN Compilation and Folding}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion and Future Work}{6}{section.7}\protected@file@percent }
 \citation{b4}
 \citation{b5}
 \citation{b6}
@@ -53,12 +47,5 @@
 \bibcite{b5}{5}
 \bibcite{b6}{6}
 \bibcite{b7}{7}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Roofline analysis summary}}{7}{table.8}\protected@file@percent }
-\newlabel{tab:roofline-summary}{{VIII}{7}{Roofline analysis summary}{table.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}Architectural Design}{7}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}FINN Compilation and Folding}{7}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{7}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion and Future Work}{7}{section.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{7}{section*.3}\protected@file@percent }
 \gdef \@abspage@last{7}

@@ -159,8 +159,11 @@ LEts talk about sections of how this paper is divided.
 
 
 
-\section{Workload Characterization}
+\section{Workload Characterization and GPU Profiling}
 
+
+\subsection{Roofline Analysis}
+\subsection{GPU Baseline Benchmark}
 % # TODO GPU Baseline Benchmark
 % # Default unquantized model 
 % # VS
@@ -203,10 +206,8 @@ LEts talk about sections of how this paper is divided.
 % # VRAM:
 % # SM%:
 
-\subsection{Analysis Summary}
-Overview paragraph. Fill in the blanks.
-What is arithmetic intensity
-let's calculate everything step by step
+
+
 \begin{itemize}
  
 \item
@@ -230,9 +231,11 @@ let's calculate everything step by step
 \end{itemize}
 
 
-\textbf{Key Analytical Results}
 
-Table~\ref{tab:analytical-results} summarizes the analytical workload characteristics obtained from \texttt{workload.py}.
+
+
+
+Table~\ref{tab:analytical-results} summarizes the analytical workload characteristics.
 
 \begin{table*}[t]
 \centering
@@ -262,15 +265,19 @@ For the NVIDIA T4, the ridge points are 25.3 ops/byte for FP32, 406.25 ops/byte 
 
 The network rates, calculated as total operations divided by the sum of per-layer execution times, are 3,736 GFLOPS for FP32, 16,890 GOPS for INT8, and 32,419 GOPS for W4A4.
 
-\subsubsection{Amdahl Analysis}
+
+
 
 For the T4 FP32 configuration at batch size 1, the Roofline time model, including PCIe input transfer, predicts that accelerating Conv2D operations representing 36.0\% of execution time yields a maximum speedup of 1.56$\times$. Accelerating Conv2D and FC operations, representing 79.9\% of execution time, yields a maximum speedup of 4.98$\times$.
 
 Measured results show that Conv2D accounts for 52.6\% of execution time, corresponding to a speedup potential of 2.11$\times$. Conv2D and FC together account for 76.3\%, corresponding to 4.22$\times$. The MAC share alone (97.7\%, suggesting 43$\times$) substantially overestimates the achievable gain.
 
-\textbf{Measured GPU Baseline}
 
-Table~\ref{tab:gpu-baseline} presents the measured GPU baseline on an NVIDIA Tesla T4, using \texttt{results/gpu\_results.json}. The results were rerun on 12 December 2026.
+
+
+
+
+Table~\ref{tab:gpu-baseline} presents the measured GPU baseline on a NVIDIA Tesla T4 device.
 
 \begin{table*}[t]
 \centering
@@ -305,15 +312,9 @@ Batching increases FP32 throughput by 48.0$\times$ and reduces energy per image 
 % \subsection{Operational Intensity Analysis}
 % \subsection{Roofline Modeling}
 % \subsection{GPU Baseline Characterization}
-\subsection{Workload Analysis}
-
-
-\subsection{GPU Baseline Characterization}
 
 
 
-
-\subsection{Definitions and Modeling Assumptions}
 
 The following definitions and assumptions are used throughout the analysis:
 
@@ -346,7 +347,9 @@ The following definitions and assumptions are used throughout the analysis:
     per layer, plus PCIe transfer time for the input and logits.
 \end{itemize}
 
-\subsection{GPU Peak Performance Sources}
+
+
+
 
 The peak performance assumptions are based on dense hardware specifications.
 
@@ -358,7 +361,9 @@ The peak performance assumptions are based on dense hardware specifications.
     \item \textbf{NVIDIA A100 40GB:} 19.5 TFLOPS FP32, 624 INT8 TOPS dense, 1,248 INT4 TOPS, and 1,555 GB/s memory bandwidth. Source: \url{https://www.nvidia.com/en-us/data-center/a100/}
 \end{itemize}
 
-\subsection{Caveats}
+
+
+
 
 Several caveats must be considered when interpreting the results:
 
@@ -371,16 +376,9 @@ Several caveats must be considered when interpreting the results:
 
 
 
-TinyCNN is small: about 90 thousand parameters and 2.87 million
-multiply-accumulates (MACs) per image. Before building hardware for it,
-we want to know where that work sits and how much data each layer has to
-move.
+TinyCNV is small: about 90 thousand parameters and 2.87 million multiply-accumulates (MACs) per image. Before building a hardware accelerator, it is necessary to know where that work sits and how much data each layer has to move.
 
-\subsection{Setup}\label{setup}
-
-We treat each block (Conv + BatchNorm + ReLU + MaxPool) as one fused
-layer. It reads its input once and writes only the pooled output. A few
-rules keep the counting consistent:
+We treat each block (Conv + BatchNorm + ReLU + MaxPool) as one fused layer. It reads its input once and writes only the pooled output. A few rules keep the counting consistent:
 
 \begin{itemize}
 %  
@@ -410,39 +408,63 @@ rules keep the counting consistent:
   (1 B per value) and the logits are 32-bit (4 B).
 \end{itemize}
 
-\subsection{Parameters and MACs}\label{parameters-and-macs}
-
-A conv weight tensor has one $3\times 3$ filter for every input/output channel pair. Each output pixel needs one full pass over those weights, so MACs
-are weights times the number of output pixels. We use the grid
-\emph{before} pooling, because the conv runs at full resolution and
-pooling only shrinks the result afterwards.
-
-\[W_{conv} = C_{out} \times C_{in} \times K^2\]
-
-\[\text{MACs}_{conv} = W_{conv} \times H_{out} \times W_{out}\]
-
-\[\text{MACs}_{fc} = N_{in} \times N_{out}\]
 
 
 
-\[\text{Conv1:}\quad W = 16 \times 3 \times 9 = 432,\quad\text{MACs} = 432 \times (32 \times 32) = \text{442,368}\]
 
-\[\text{Conv2:}\quad W = 32 \times 16 \times 9 = \text{4,608},\quad\text{MACs} = \text{4,608} \times (16 \times 16) = \text{1,179,648}\]
 
-\[\text{Conv3:}\quad W = 64 \times 32 \times 9 = \text{18,432},\quad\text{MACs} = \text{18,432} \times (8 \times 8) = \text{1,179,648}\]
 
-\[\text{FC1:}\quad W = \text{1,024} \times 64 = \text{65,536},\quad\text{MACs} = \text{65,536}\]
+A convolutional layer has one $3\times 3$ filter for each input/output
+channel pair. Thus, its weights are multiplied by the number of output
+pixels to calculate MACs. For example, Conv1 has
+$W = 16 \times 3 \times 3 \times 3 = 432$ weights and
+$432 \times 32 \times 32 = 442,368$ MACs.
 
-\[\text{FC2:}\quad W = 64 \times 10 = 640,\quad\text{MACs} = 640\]
+\[
+W_{conv} = C_{out} \times C_{in} \times K^2
+\]
 
-BatchNorm adds 2 per channel: Conv1 2×16 = 32, Conv2 2×32 = 64, Conv3
-2×64 = 128, FC1 2×64 = 128. FC2 adds its 10 biases.
+\[
+\text{MACs}_{conv} = W_{conv} \times H_{out} \times W_{out}
+\]
 
-\[\text{Params} = \text{89,648} + 362 = \text{90,010}\]
+\[
+\text{MACs}_{fc} = N_{in} \times N_{out}
+\]
 
-\[\text{MACs}_{total} = \text{442,368} + \text{1,179,648} + \text{1,179,648} + \text{65,536} + 640 = \text{2,867,840}\]
+The output dimensions are measured before pooling, since pooling
+is applied after convolution.
 
-\[\text{FLOPs}_{total} = 2 \times \text{2,867,840} = \text{5,735,680}\]
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\hline
+\textbf{Layer} & \textbf{Weights} & \textbf{MACs} \\
+\hline
+Conv1 & 432 & 442,368 \\
+Conv2 & 4,608 & 1,179,648 \\
+Conv3 & 18,432 & 1,179,648 \\
+FC1   & 65,536 & 65,536 \\
+FC2   & 640 & 640 \\
+\hline
+\textbf{Total} & \textbf{89,648} & \textbf{2,867,840} \\
+\hline
+\end{tabular}
+\caption{Number of weights and MACs per layer.}
+\label{tab:weights_macs}
+\end{table}
+
+BatchNorm adds two parameters per channel, while FC2 adds 10 biases.
+Therefore, the total parameter count is:
+
+\[
+\text{Params} = 89,648 + 362 = 90,010
+\]
+
+\[
+\text{FLOPs}_{total} = 2 \times \text{MACs}_{total}
+= 5,735,680
+\]
 
 \begin{table*}[t]
 \centering
@@ -463,20 +485,21 @@ Total & 89,648 & 362 & 90,010 & 2,867,840 & 5,735,680 & 100\% \\
 \end{tabular}
 \end{table*}
 
+The parameter distribution is uneven: FC1 accounts for approximately
+73\% of all parameters, whereas Conv1 has only 432 weights, each reused
+across 1,024 output positions.
 
+For memory estimation, each layer reads its input and weights, reads
+its BatchNorm parameters, and writes its output. The total memory
+transfer is calculated as:
 
-
-The split is lopsided. Conv1 has only 432 weights but reuses each one
-1,024 times, while FC1 holds 73\% of all parameters and uses each weight
-once.
-
-\subsection{Memory traffic}\label{memory-traffic}
-
-Each layer has to read its input, read its weights and BN values, and
-write its pooled output. Multiply each element count by its size in
-bytes and add them up.
-
-\[\text{Bytes} = \text{In} \times b_{a} + W \times b_{w} + BN \times 4 + \text{Out} \times b_{a}\]
+\[
+\text{Bytes} =
+\text{In} \times b_a +
+W \times b_w +
+BN \times 4 +
+\text{Out} \times b_a
+\]
 
 \begin{table}[t]
 \centering
@@ -565,7 +588,8 @@ Quantization saves a little less than the ideal 4× and 8× because BN
 values and logits stay 32-bit, and the 8-bit image does not shrink in
 W4A4. FC1 alone is 62\% of the FP32 traffic.
 
-\subsection{Operational intensity}\label{operational-intensity}
+
+
 
 Operational intensity (OI) tells us how much useful math a layer does
 for every byte it moves. High OI means the layer can keep the arithmetic
@@ -643,7 +667,11 @@ The FC layers barely do any work per byte at batch 1: each weight is
 loaded once and used for a single MAC. Batching is what rescues them,
 lifting FC1 from 0.49 to 15.50 in FP32.
 
-\subsection{Roofline ceilings}\label{roofline-ceilings}
+
+
+
+
+
 
 The Roofline model caps a layer's speed at whichever runs out first: the
 chip's arithmetic or its memory bandwidth. The ridge point is the OI

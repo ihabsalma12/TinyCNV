@@ -216,11 +216,11 @@ INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmr8c.tfm
+INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmrc7t.tfm
 INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ot1pcr.fd
 INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ot1pcr.fd
 INPUT D:\MyApps\MiKTeX\tex\latex\psnfss\ot1pcr.fd
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\courier\pcrr7t.tfm
-INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmrc7t.tfm
 INPUT D:\MyApps\MiKTeX\fonts\vf\adobe\times\ptmr7t.vf
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
 INPUT C:\Users\Salma\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
@@ -247,6 +247,8 @@ INPUT D:\MyApps\MiKTeX\fonts\vf\adobe\times\ptmrc7t.vf
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
 INPUT D:\MyApps\MiKTeX\fonts\vf\adobe\times\ptmr7t.vf
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT D:\MyApps\MiKTeX\fonts\vf\adobe\times\ptmb7t.vf
+INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT D:\MyApps\MiKTeX\fonts\vf\adobe\times\ptmb7t.vf
 INPUT D:\MyApps\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT D:\MyApps\MiKTeX\fonts\tfm\public\cm\cmr9.tfm
