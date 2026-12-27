@@ -49,6 +49,83 @@ ihabsalma12@gmail.com, abdelrhmanahmed478@gmail.com
 
 
 
+% TABLE OF CONTENTS (PROPOSED)
+% Abstract
+
+% Index Terms
+
+% I. Introduction
+% - A. Motivation and Background
+% - B. Problem Statement and Objectives
+% - C. Contributions
+% - D. Paper Organization
+% II. Workload Characterization and Roofline Analysis
+% - A. TinyCNV Network Architecture
+% - B. Computational Complexity: Parameters and MACs
+% - C. Memory Traffic Analysis
+% - D. Operational Intensity Analysis
+% - E. Roofline Modeling
+% - F. GPU Baseline Characterization
+% III. Hardware Architectural Design
+% - A. Accelerator Architecture Overview
+% - B. Processing Element (PE) Microarchitecture
+% - C. Memory Hierarchy and Dataflow
+% - D. Loop Mapping and Scheduling
+% - E. Timeloop Exploration and Design-Space Evaluation
+% - F. Selected Architecture and Design Trade-offs
+% IV. FINN Compilation and Hardware Mapping
+% - A. Quantized Model Preparation and QONNX Streamlining
+% - B. FINN Dataflow Architecture
+% - C. PE/SIMD Folding Configuration
+% - D. Hardware Generation and Implementation
+% - E. FINN vs. Custom RTL Architectural Differences
+% V. Experimental Setup and Evaluation
+% - A. Experimental Environment and Tools
+% - B. Model Accuracy and Quantization Evaluation
+% - C. GPU Benchmarking Results
+% - D. Custom RTL Implementation Results
+% - E. FINN Implementation Results
+% - F. Three-Way Performance Comparison
+% - G. Resource Utilization and Critical-Path Analysis
+% - H. Energy Efficiency and Performance Analysis
+% VI. Discussion
+% - A. Performance Bottlenecks
+% - B. GPU vs. Custom RTL vs. FINN
+% - C. Impact of Quantization and Architectural Choices
+% - D. Limitations and Fair-Comparison Considerations
+% VII. Conclusion and Future Work
+
+% Acknowledgment
+
+% References
+
+
+
+
+
+
+% 1. Abstract & Introduction: Motivate edge DNN acceleration, summarize your architectural contributions, and
+% highlight headline speedup/efficiency gains.
+% • 2. Workload & Roofline Characterization: Present TinyCNV's arithmetic intensity, Amdahl's Law breakdown, and
+% GPU profiling results.
+% • 3. Architectural Design & Timeloop Exploration: Detail your PE microarchitecture, memory hierarchy, loop
+% schedule, Timeloop trade-off results, and your chosen lecture specialization track.
+% 4. FINN Compilation & Folding Methodology: Explain QONNX streamlining, PE/SIMD folding selection, and
+% structural differences between FINN's streaming pipeline and your layer-reused RTL.
+% • 5. Experimental Evaluation & Discussion: Present the 3-way comparison table (GPU vs. Custom RTL vs. FINN),
+% critical-path/resource bottlenecks, and fair-comparison caveats.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -82,90 +159,78 @@ LEts talk about sections of how this paper is divided.
 
 
 
-\section{Workload I\& Roofline Characterization}
+\section{Workload Characterization}
 
+% # TODO GPU Baseline Benchmark
+% # Default unquantized model 
+% # VS
+% # using uniform 4-bit signed weights and 4-bit unsigned activations (W4A4) for all hidden layers.
+% # Keep the first-layer input at 8-bit RGB and final classification logits at 16-bit/32-bit integer precision.
+% # Fold Batch Normalization parameters
 
+% # Phase 1
 
-% 1. Abstract & Introduction: Motivate edge DNN acceleration, summarize your architectural contributions, and
-% highlight headline speedup/efficiency gains.
+% # FP32
+% # layer 1 params:
+% # layer 2 params:
+% # MACS:
+% # FLOPS:
+% # Compulsory Mem traffic (Bytes):
+% # Ops/Byte
+% # Roofline ceiling:
+% # W4A4
+% # layer 1 params:
+% # layer 2 params:
+% # MACS:
+% # FLOPS:
+% # Compulsory Mem traffic (Bytes):
+% # Ops/Byte
+% # Roofline ceiling:
 
+% # Inference on Nvidia GPU
+% # batch_size_1
+% # Top-1 acc:
+% # avg latency per image:
+% # throughput (FPS):
+% # avg GPU power draw (Watts): 
+% # VRAM:
+% # SM%:
+% # batch_size_64
+% # Top-1 acc:
+% # avg latency per image:
+% # throughput (FPS):
+% # avg GPU power draw (Watts): 
+% # VRAM:
+% # SM%:
 
-% 2. Workload & Roofline Characterization: 
-
-
-
-
-
-
-
-\subsection{TinyCNV's arithmetic intensity}
+\subsection{Analysis Summary}
+Overview paragraph. Fill in the blanks.
 What is arithmetic intensity
 let's calculate everything step by step
+\begin{itemize}
+ 
+\item
+  \textbf{The convs do the work.} They account for 97.69\% of all MACs,
+  with Conv2 and Conv3 at 41.13\% each.
+\item
+  \textbf{FC1 holds the data.} It has 72.95\% of the parameters and
+  62.06\% of the FP32 traffic, but only 2.29\% of the MACs.
+\item
+  \textbf{Quantization cuts traffic.} INT8 moves 3.96× fewer bytes than
+  FP32 and W4A4 moves 7.60× fewer, which raises every layer's OI by the
+  same order.
+\item
+  \textbf{On the assumed T4, quantization makes every layer
+  memory-bound.} In FP32 the three convs sit above the 25.31 ridge, but
+  INT8 and W4A4 raise peak compute 16× and 32× while cutting traffic
+  only 3.96× and 7.60×.
+\item
+  \textbf{FC layers have the lowest OI.} At batch 1 they sit below 4
+  ops/B in every format, while the convs reach 27 to 419 ops/B.
+\end{itemize}
 
 
-\section{CMP627 TinyCNV: Phase 1 Workload Analysis, Roofline Modeling, and GPU Baseline}
-
-\subsection{Project Files}
-
-Table~\ref{tab:project-files} summarizes the main project files and their purposes.
-
-\begin{table*}[t]
-\centering
-\caption{Phase 1 project files}
-\label{tab:project-files}
-\small
-\begin{tabular}{p{0.20\textwidth} p{0.73\textwidth}}
-\toprule
-\textbf{File} & \textbf{Description} \\
-\midrule
-\texttt{tinycnv.py} &
-TinyCNV topology (specification Section 2.1): FP32 model and Brevitas W4A4 QAT model, using 8-bit unsigned input, 4-bit weights and activations, and 32-bit bias on logits. The model is FINN-friendly. \\
-
-\texttt{workload.py} &
-Analytical profiling of parameters, MACs/FLOPs, compulsory memory traffic, operational intensity (OI) for FP32/INT8/W4A4 at batch sizes 1 and 64, Roofline ceilings and time models for T4/L4/A100, and Amdahl fractions. Results are saved to \texttt{results/workload.json}. \\
-
-\texttt{train.py} &
-FP32 training and W4A4 quantization-aware training (QAT), warm-started from the FP32 model, on CIFAR-10. \\
-
-\texttt{gpu\_benchmark.py} &
-Full test-set evaluation at batch sizes 1 and 64. Measures Top-1 accuracy, CUDA-event latency (end-to-end and forward-only), FPS, NVML power, energy per inference, GOPS/W, clocks, VRAM, per-layer times, and Amdahl fractions. Results are saved to \texttt{results/gpu\_results.json}. \\
-
-\texttt{plots.py} &
-Generates IEEE-column-width paper figures: \texttt{results/roofline\_<gpu>.png} and \texttt{results/amdahl\_<gpu>.png}, including measured overlays when provided. \\
-
-\texttt{page/index.html} &
-Interactive Phase 1 explainer, also published as an artifact. It can load \texttt{gpu\_results.json}. \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\subsection{Execution Procedure}
-
-The following commands install the required dependencies and execute the Phase 1 workflow:
-
-\begin{verbatim}
-pip install brevitas nvidia-ml-py torchvision matplotlib
-
-python workload.py
-
-python train.py --quant fp32 --epochs 60
-
-python train.py --quant w4a4 --epochs 60 --init ckpt/fp32.pt
-
-python gpu_benchmark.py --fp32 ckpt/fp32.pt --w4a4 ckpt/w4a4.pt
-
-python plots.py --gpu T4 --measured results/gpu_results.json
-\end{verbatim}
-
-A dry run can be performed without downloading CIFAR-10 by executing:
-
-\begin{verbatim}
-python gpu_benchmark.py --synthetic --limit 640
-\end{verbatim}
-
-This runs on the CPU if no GPU is available.
-
-\subsection{Key Analytical Results}
+\textbf{Key Analytical Results}
 
 Table~\ref{tab:analytical-results} summarizes the analytical workload characteristics obtained from \texttt{workload.py}.
 
@@ -203,7 +268,7 @@ For the T4 FP32 configuration at batch size 1, the Roofline time model, includin
 
 Measured results show that Conv2D accounts for 52.6\% of execution time, corresponding to a speedup potential of 2.11$\times$. Conv2D and FC together account for 76.3\%, corresponding to 4.22$\times$. The MAC share alone (97.7\%, suggesting 43$\times$) substantially overestimates the achievable gain.
 
-\subsection{Measured GPU Baseline}
+\textbf{Measured GPU Baseline}
 
 Table~\ref{tab:gpu-baseline} presents the measured GPU baseline on an NVIDIA Tesla T4, using \texttt{results/gpu\_results.json}. The results were rerun on 12 December 2026.
 
@@ -231,6 +296,22 @@ SM clock avg. (MHz) & 585 & 1,543 & 586 & 585 \\
 All four configurations were measured in one session with a full-pass warm-up of three seconds using \texttt{--warmup-seconds 3}. The FP32 batch-64 mean latency is below its p99, indicating that the start-up transient observed in the earlier run is no longer present.
 
 Batching increases FP32 throughput by 48.0$\times$ and reduces energy per image by 24.5$\times$.
+
+
+
+% \subsection{TinyCNV Network Architecture}
+% \subsection{Computational Complexity: Parameters and MACs}
+% \subsection{Memory Traffic Analysis}
+% \subsection{Operational Intensity Analysis}
+% \subsection{Roofline Modeling}
+% \subsection{GPU Baseline Characterization}
+\subsection{Workload Analysis}
+
+
+\subsection{GPU Baseline Characterization}
+
+
+
 
 \subsection{Definitions and Modeling Assumptions}
 
@@ -295,7 +376,7 @@ multiply-accumulates (MACs) per image. Before building hardware for it,
 we want to know where that work sits and how much data each layer has to
 move.
 
-\section{Setup}\label{setup}
+\subsection{Setup}\label{setup}
 
 We treat each block (Conv + BatchNorm + ReLU + MaxPool) as one fused
 layer. It reads its input once and writes only the pooled output. A few
@@ -329,7 +410,7 @@ rules keep the counting consistent:
   (1 B per value) and the logits are 32-bit (4 B).
 \end{itemize}
 
-\section{Parameters and MACs}\label{parameters-and-macs}
+\subsection{Parameters and MACs}\label{parameters-and-macs}
 
 A conv weight tensor has one $3\times 3$ filter for every input/output channel pair. Each output pixel needs one full pass over those weights, so MACs
 are weights times the number of output pixels. We use the grid
@@ -389,7 +470,7 @@ The split is lopsided. Conv1 has only 432 weights but reuses each one
 1,024 times, while FC1 holds 73\% of all parameters and uses each weight
 once.
 
-\section{Memory traffic}\label{memory-traffic}
+\subsection{Memory traffic}\label{memory-traffic}
 
 Each layer has to read its input, read its weights and BN values, and
 write its pooled output. Multiply each element count by its size in
@@ -484,7 +565,7 @@ Quantization saves a little less than the ideal 4× and 8× because BN
 values and logits stay 32-bit, and the 8-bit image does not shrink in
 W4A4. FC1 alone is 62\% of the FP32 traffic.
 
-\section{Operational intensity}\label{operational-intensity}
+\subsection{Operational intensity}\label{operational-intensity}
 
 Operational intensity (OI) tells us how much useful math a layer does
 for every byte it moves. High OI means the layer can keep the arithmetic
@@ -562,7 +643,7 @@ The FC layers barely do any work per byte at batch 1: each weight is
 loaded once and used for a single MAC. Batching is what rescues them,
 lifting FC1 from 0.49 to 15.50 in FP32.
 
-\section{Roofline ceilings}\label{roofline-ceilings}
+\subsection{Roofline ceilings}\label{roofline-ceilings}
 
 The Roofline model caps a layer's speed at whichever runs out first: the
 chip's arithmetic or its memory bandwidth. The ridge point is the OI
@@ -670,29 +751,9 @@ W4A4 & 812.50 & 51,815 M & 134,051 M & 67,026 M & 1,240 M & 948 M & 32,419 M \\
 
 C = compute-bound, M = memory-bound, mixed = some layers of each.
 
-\section{Results}\label{results}
 
-\begin{itemize}
- 
-\item
-  \textbf{The convs do the work.} They account for 97.69\% of all MACs,
-  with Conv2 and Conv3 at 41.13\% each.
-\item
-  \textbf{FC1 holds the data.} It has 72.95\% of the parameters and
-  62.06\% of the FP32 traffic, but only 2.29\% of the MACs.
-\item
-  \textbf{Quantization cuts traffic.} INT8 moves 3.96× fewer bytes than
-  FP32 and W4A4 moves 7.60× fewer, which raises every layer's OI by the
-  same order.
-\item
-  \textbf{On the assumed T4, quantization makes every layer
-  memory-bound.} In FP32 the three convs sit above the 25.31 ridge, but
-  INT8 and W4A4 raise peak compute 16× and 32× while cutting traffic
-  only 3.96× and 7.60×.
-\item
-  \textbf{FC layers have the lowest OI.} At batch 1 they sit below 4
-  ops/B in every format, while the convs reach 27 to 419 ops/B.
-\end{itemize}
+
+
 
 
 
@@ -719,71 +780,21 @@ C = compute-bound, M = memory-bound, mixed = some layers of each.
 \end{figure}
 
 
-% # TODO GPU Baseline Benchmark
-% # Default unquantized model 
-% # VS
-% # using uniform 4-bit signed weights and 4-bit unsigned activations (W4A4) for all hidden layers.
-% # Keep the first-layer input at 8-bit RGB and final classification logits at 16-bit/32-bit integer precision.
-% # Fold Batch Normalization parameters
 
 
 
 
-% # Phase 1
-
-% # FP32
-% # layer 1 params:
-% # layer 2 params:
-% # MACS:
-% # FLOPS:
-% # Compulsory Mem traffic (Bytes):
-% # Ops/Byte
-% # Roofline ceiling:
-% # W4A4
-% # layer 1 params:
-% # layer 2 params:
-% # MACS:
-% # FLOPS:
-% # Compulsory Mem traffic (Bytes):
-% # Ops/Byte
-% # Roofline ceiling:
-
-% # Inference on Nvidia GPU
-% # batch_size_1
-% # Top-1 acc:
-% # avg latency per image:
-% # throughput (FPS):
-% # avg GPU power draw (Watts): 
-% # VRAM:
-% # SM%:
-% # batch_size_64
-% # Top-1 acc:
-% # avg latency per image:
-% # throughput (FPS):
-% # avg GPU power draw (Watts): 
-% # VRAM:
-% # SM%:
-
-% # Target GPU roofline chart
-
-% Amdahl's Law breakdown
-
-% GPU profiling results
 
 
 
 
-% • 3. Architectural Design & Timeloop Exploration: Detail your PE microarchitecture, memory hierarchy, loop
-% schedule, Timeloop trade-off results, and your chosen lecture specialization track.
-% CMP627: Advanced Topics in Computer Architecture — Course Project Specification
-% Hardware Accelerators for Deep Neural Networks | GPU vs. Custom RTL vs. AMD FINN
-% • 4. FINN Compilation & Folding Methodology: Explain QONNX streamlining, PE/SIMD folding selection, and
-% structural differences between FINN's streaming pipeline and your layer-reused RTL.
-% • 5. Experimental Evaluation & Discussion: Present the 3-way comparison table (GPU vs. Custom RTL vs. FINN),
-% critical-path/resource bottlenecks, and fair-comparison caveats.
 
-\section{Architectural Design I\& Timeloop Exploration}
 
+\section{Architectural Design}
+\section{FINN Compilation and Folding}
+\section{Experimental Evaluation}
+\section{Discussion}
+\section{Conclusion and Future Work}
 \section*{Acknowledgment}
 
 
@@ -824,5 +835,10 @@ citation first, followed by the original foreign-language citation \cite{b6}.
 \vspace{12pt}
 \color{red}
 IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
+
+
+
+
+
 
 \end{document}

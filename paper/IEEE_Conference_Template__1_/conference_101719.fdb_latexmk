@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798346568.23987 "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" "conference_101719.pdf" "conference_101719" 1798346574.11706 0
+["pdflatex"] 1798382560.4192 "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" "conference_101719.pdf" "conference_101719" 1798382568.53219 0
   "C:/Users/Salma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798342729 83609 ebbc432e6cbbb238d39535255db2c8bd ""
   "C:/Users/Salma/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1797887844 13320020 c8a89b1b69d9f75d6d64031ba7c0b38b ""
   "D:/MyApps/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -117,10 +117,10 @@
   "IEEEtran.cls" 1798307788 288304 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
   "assets/amdahl_T4.png" 1797101408 167377 a2a604cda38f442d1a43f7b13a01457c ""
   "assets/roofline_T4.png" 1797101408 216684 dcfe2c776a7a84a9fcdaea62e309749c ""
-  "conference_101719.aux" 1798346573 5529 76d9c858b1dd9d0ed7c4dfa3cb51f766 "pdflatex"
-  "conference_101719.out" 1798346573 3401 528d6916ab5dc578d1eda01a593e2507 "pdflatex"
-  "conference_101719.tex" 1798346558 36205 22395cc07a1b057f9f89e16a10bbd83f ""
-  "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" 1798346558 36205 22395cc07a1b057f9f89e16a10bbd83f ""
+  "conference_101719.aux" 1798382567 5326 3425560aee686e70944ed32a9fdfe14f "pdflatex"
+  "conference_101719.out" 1798382567 3017 9c8d702aa304304879f31f7c48b3d8d8 "pdflatex"
+  "conference_101719.tex" 1798382547 35812 fbabc2698b2d7db0304e7475d120fe6f ""
+  "d:/MyData/Salma/work/MSc/CU/fall2026/advArchi/project/paper/IEEE_Conference_Template__1_/conference_101719.tex" 1798382547 35812 fbabc2698b2d7db0304e7475d120fe6f ""
   (generated)
   "conference_101719.aux"
   "conference_101719.fls"
