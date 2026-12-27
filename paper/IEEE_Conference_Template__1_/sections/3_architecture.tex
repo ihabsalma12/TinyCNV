@@ -1,0 +1,285 @@
+% Section 3: Architectural Design and Timeloop Exploration
+\section{Architectural Design and Timeloop Exploration}
+\label{sec:arch}
+
+\subsection{A Reconfigurable 32$\times$32 Array}
+We started with an output-stationary $8\times8$ array. Its outputs matched the integer model, but it took 63,390 cycles
+per image, so we wanted a larger one. The difficulty is keeping a larger array busy. In TinyCNV the feature maps shrink
+from $32\times32$ to $16\times16$ and then to $8\times8$, so more
+and more of the processing elements (PEs) could end up idle.
+
+In the new array, each PE computes one output pixel. Conv1 fills a $32\times32$ array exactly, but Conv2 would use only
+25\% of it and Conv3 only 6.25\%. We therefore let the array split into smaller blocks that match the layer
+(Fig.~\ref{fig:arch}), with each block working on different output channels. This way all 1,024 PEs are used in every
+convolution. The multiply steps take $432+1{,}152+1{,}152=2{,}736$ cycles in total. Without the split they would take
+23,472 cycles, 8.6 times as many.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{assets/architecture.pdf}
+\caption{Top: the array works as 1, 4 or 16 independent blocks. Bottom: the path of an image through the accelerator.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Processing Element and Loop Schedule}
+A PE has two 8-bit pixel registers, one for the current input channel and one for the next, and keeps up to sixteen
+17-bit partial sums in LUT RAM. Every cycle, one 4-bit weight is broadcast to all the PEs of a block. Depending on the
+position in the $3\times3$ filter, a PE multiplies this weight by its own pixel or by the pixel of one of its eight
+neighbors. If the neighbor lies outside the block, the PE reads a zero. This gives us the zero padding of the layer, and
+it also keeps the blocks separate from each other.
+
+Each convolution starts by loading the first input channel, one row per cycle. The array then loops over the input
+channels, the output channels and the nine filter positions, and every PE does one MAC per cycle.
+While this runs, the next input channel is already being loaded. At the end, the sums are read out through $2\times2$
+max pooling and the threshold units, which takes eight cycles per output channel of a block.
+
+We use 17 bits for the partial sums because the largest possible value is $27\times7\times255=48{,}195$, in Conv1. Batch
+normalization and activation are replaced by 15 integer thresholds per output channel. FINN does the same, so the two
+designs compute the same function. The FC layers have their own unit with $64\times4$ multipliers built
+from LUTs.
+
+Table~\ref{tab:cycles} lists the cycles of each layer. The PEs are multiplying for 72.6\% of the time in Conv1, 93.3\%
+in Conv2 and 96.4\% in Conv3. Conv1 does worse because it has 16 channels to read out after only 432 multiply cycles.
+
+\begin{table}[t]
+\caption{Simulated Cycles per Layer}
+\label{tab:cycles}
+\centering
+\begin{tabular}{lrrrrr}
+\hline
+Layer & Load & Multiply & Drain & Other$^{\mathrm{a}}$ & Total \\
+\hline
+Conv1 & 32 & 432 & 128 & 3 & 595 \\
+Conv2 & 16 & 1,152 & 64 & 3 & 1,235 \\
+Conv3 & 8 & 1,152 & 32 & 3 & 1,195 \\
+FC1 & -- & 256 & -- & 3 & 259 \\
+FC2 & -- & 16 & -- & 13 & 29 \\
+\hline
+Total & 56 & 3,008 & 224 & 25 & 3,313 \\
+\hline
+\multicolumn{6}{l}{$^{\mathrm{a}}$Pipeline delay. For FC2, also 10 cycles to find} \\
+\multicolumn{6}{l}{the largest output.}
+\end{tabular}
+\end{table}
+
+\subsection{Memory Hierarchy and Data Movement}
+All 89,648 weights and all feature maps stay on the chip. The only external traffic is the image itself, 3,072 bytes, and
+a 4-byte result.
+
+Inside the chip, each convolution weight is used from block RAM once per image and shared by 1,024, 256 or 64 PEs, so one
+weight read serves 119 MACs on average. Partial sums stay in their PE until they are complete. Since the next input
+channel loads during the multiply step, only the first channel of each layer costs extra cycles.
+
+Images arrive over a 128-bit AXI4-Stream interface. We use two image buffers (ping-pong): one is filled while the array
+reads the other. This hides the 192 loading cycles, and a new image starts every 3,315 cycles instead of every 3,508, a
+saving of 5.5\%. At this rate the input needs 185~MB/s, while the interface can carry 3.2~GB/s, so there is no
+bottleneck at the input.
+
+\subsection{Reaching 200 MHz}
+\label{sec:timing}
+Our first $32\times32$ version missed the 5~ns target by 5.11~ns and could only run at 98.9~MHz. According to the timing
+report, the slowest path (10.1~ns) was the comparison of the ten class scores, which went through 44 logic levels in a
+single cycle. A second group of paths (8.3~ns) went from the weight memories to the partial sums. Wiring made up 77\% of
+that delay, since one weight bit had to drive about 650 loads.
+
+To fix this, we compare one class score per cycle, put registers before and after the multiplier, and send the weights
+out in two steps with local copies. We also changed the FC unit to take four inputs per cycle instead of one, because FC1
+took 25\% of the cycles for only 2.3\% of the MACs. Table~\ref{tab:versions} shows three versions of the design. The LUT
+version only improves the timing and still builds its multipliers from LUTs. The final version also uses DSP packing.
+
+\begin{table}[t]
+\caption{Versions of the 32$\times$32 Design After Place and Route}
+\label{tab:versions}
+\centering
+\begin{tabular}{lrrr}
+\hline
+ & First & LUT version & Final \\
+\hline
+Vivado version & 2024.2 & 2024.2 & 2026.2 \\
+Clock (MHz) & 98.9 & 200 & 200 \\
+Cycles per image & 4,111$^{\mathrm{a}}$ & 4,127$^{\mathrm{a}}$ & 3,315 \\
+Images/s & 24,057 & 48,461 & 60,332 \\
+CLB LUTs & 159,018 & 124,380 & 91,683 \\
+CLB registers & 21,435 & 52,856 & 39,541 \\
+BRAM tiles & 17 & 17 & 28 \\
+DSPs & 0 & 0 & 512 \\
+Estimated power (W)$^{\mathrm{b}}$ & 6.704 & 5.495 & 4.090 \\
+\hline
+\multicolumn{4}{l}{$^{\mathrm{a}}$Without the time to load the image.} \\
+\multicolumn{4}{l}{$^{\mathrm{b}}$Vivado estimate without real switching activity.}
+\end{tabular}
+\end{table}
+
+\subsection{Chosen Specialization: DSP Packing (Track C)}
+\label{sec:packing}
+Two neighboring PEs always receive the same weight $w$ but have different pixels, $a_0$ and $a_1$. This lets us compute
+both products with a single multiplication in one DSP48E2 slice, as has been done for 8-bit networks \cite{wp486}:
+\begin{equation}
+(a_0 + 2^{16} a_1)\,w = a_0 w + 2^{16} (a_1 w).
+\label{eq:pack}
+\end{equation}
+The packed operand is below $2^{24}$ and fits the 27-bit input of the slice \cite{ug579}. The lower product is at most
+$255\times8=2{,}040$ in size, well below $2^{15}$, so it cannot run into the upper one. When the lower product is
+negative it borrows one from the upper product, and we add this back as a carry. We keep the sums outside the DSP, which
+means that the packing works for any number of accumulated products.
+
+The first build with packing used 1,024 DSPs, twice what we expected. The packing itself was correct, but Vivado had also
+put an adder of each PE pair into a DSP. After we moved the adders into a separate module that is not allowed to use
+DSPs, the design used 512 DSPs and about 10\% more LUTs.
+
+We also tried zero-gating (Track A), where a PE stops when its activation is zero. In our network 37\% of the activations
+entering Conv2 and 48\% of those entering Conv3 are zero, so it seemed worth testing. We built both ideas on the smaller
+$8\times8$ array (Table~\ref{tab:ablation}). Packing halved the number of DSPs and met timing, whereas our zero-gating
+doubled it and missed the 5~ns target. We dropped zero-gating for this reason, without measuring how much power it could
+have saved.
+
+\begin{table}[t]
+\caption{Ablation on the 8$\times$8 Array With a 5 ns Target}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lrrr}
+\hline
+Version & DSPs & WNS (ns) & Fmax (MHz) \\
+\hline
+Baseline & 64 & 0.322 & 213.8 \\
+Zero-gating & 128 & $-0.387$ & 185.6 \\
+Packing & 32 & 0.160 & 206.6 \\
+Packing and zero-gating & 64 & $-0.436$ & 184.0 \\
+\hline
+\multicolumn{4}{l}{WNS: worst negative slack. Below zero, timing is missed.}
+\end{tabular}
+\end{table}
+
+\subsection{Timeloop Exploration}
+\label{sec:timeloop}
+We used Timeloop \cite{timeloop} to compare weight-stationary (WS), output-stationary (OS) and row-stationary (RS) dataflows on
+Conv2 and Conv3. We started with the energy values from Assignment~1: 200~pJ per DRAM access, 20~pJ for the global buffer, 1.5~pJ for
+the register file, and 1~pJ per MAC. Table~\ref{tab:timeloop} gives the results for the $8\times8$ array.
+
+\begin{table}[t]
+\caption{Timeloop Results for the 8$\times$8 Array}
+\label{tab:timeloop}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\hline
+ & Data- & & pJ/MAC & Buffer & Reg. file & pJ/MAC \\
+Layer & flow & Cycles & (Assign. 1) & accesses & accesses & (FPGA) \\
+\hline
+Conv2 & WS & 18,432 & 13.16 & 448,576 & 1,184,256 & 6.29 \\
+Conv2 & OS & 18,432 & 12.34 & 312,896 & 2,351,104 & 9.07 \\
+Conv2 & RS & 24,576 & 13.62 & 151,680 & 5,431,296 & 10.48 \\
+Conv3 & WS & 18,432 & 15.00 & 478,336 & 1,198,080 & 6.39 \\
+Conv3 & OS & 18,432 & 13.79 & 320,640 & 2,355,200 & 9.06 \\
+Conv3 & RS & 24,576 & 15.06 & 161,920 & 5,468,160 & 10.58 \\
+\hline
+\end{tabular}
+\end{table}
+
+WS and OS take the same number of cycles because both keep all PEs busy. With the Assignment~1 values, OS needs 6\% to 8\%
+less energy than WS. It accesses the global buffer about a third less often, and although it accesses the register file
+twice as often, those accesses are much cheaper. RS uses the buffer least, but its PEs store weights, pixels and partial
+sums, so it has the most register file accesses. It also uses only 48 of the 64 PEs and needs 33\% more cycles. We gave each
+PE 16 words of storage, and RS could do better with more. Based on these results we chose OS.
+
+These values do not describe an FPGA. They charge the same energy for every access, however wide the data is, and they
+include DRAM, which our design does not use for weights or feature maps. After the design was finished, we estimated new
+values for our FPGA (Table~\ref{tab:energy}). Most come from the Vivado power report with real images: we divided the
+energy of each resource by its number of accesses. Our design has no partial sums in block RAM, so we measured that case
+and the 4-bit LUT RAM with a small test circuit on the same device, using random data. The same circuit gave 2.7~pJ for a partial sum
+in LUT RAM, close to the 2.4~pJ of the real design.
+
+\begin{table}[t]
+\caption{Energy per Access (pJ)}
+\label{tab:energy}
+\centering
+\begin{tabular}{lrr}
+\hline
+Operation & Assign. 1 & Our FPGA \\
+\hline
+MAC in a DSP & 1 & 2.95 \\
+Partial sum in LUT RAM (17 bits) & 1.5 & 2.4 \\
+Weight or pixel in LUT RAM (4 bits) & 1.5 & 0.7$^{\mathrm{a}}$ \\
+Pixel in a register & 1.5 & 0.05 \\
+Weight or pixel in block RAM (4 bits) & 20 & 5.2 \\
+Partial sum in block RAM (17 bits) & 20 & 8.1$^{\mathrm{a}}$ \\
+DRAM & 200 & Not used \\
+\hline
+\multicolumn{3}{l}{$^{\mathrm{a}}$From the test circuit.}
+\end{tabular}
+\end{table}
+
+We applied these values to the mappings that Timeloop had found with the Assignment~1 values, without a new search.
+With the FPGA values the order changes, and WS needs about 30\% less energy than OS (last column of
+Table~\ref{tab:timeloop}). On the FPGA, block RAM costs only about three times as much as LUT RAM for a partial sum, not
+13 times. WS also adds the products of eight PEs before it updates a partial sum, while OS updates one for every MAC. RS
+still needs the most energy. We only had
+these values after the design was built. The order would change back only if a partial sum in block RAM cost more than about
+19~pJ. The values do not include wiring, so a WS design would have to be built to confirm the
+result.
+
+Table~\ref{tab:timeloop32} shows the results for the final $32\times32$ array with OS. Timeloop needs 3,008 cycles, the
+same as the multiply cycles in Table~\ref{tab:cycles}. The RTL takes 305 cycles more, because Timeloop does not include
+loading, reading out the results or pipeline delays.
+
+\begin{table}[t]
+\caption{Timeloop Results for the Final 32$\times$32 Array}
+\label{tab:timeloop32}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+ & MAC & & \multicolumn{4}{c}{Energy (pJ/MAC)} & Energy \\
+Layer & units & Cycles & DRAM & Buffer & Reg. file & Total$^{\mathrm{a}}$ & ($\mu$J) \\
+\hline
+Conv1 & 1,024 & 432 & 9.17 & 1.38 & 4.60 & 16.15 & 7.14 \\
+Conv2 & 1,024 & 1,152 & 3.05 & 0.62 & 4.62 & 9.28 & 10.95 \\
+Conv3 & 1,024 & 1,152 & 4.36 & 0.88 & 4.68 & 10.92 & 12.88 \\
+FC1 & 256 & 256 & 203.32 & 40.64 & 5.99 & 250.96 & 16.45 \\
+FC2 & 40 & 16 & 223.12 & 44.31 & 5.91 & 274.34 & 0.18 \\
+\hline
+Total & & 3,008 & & & & & 47.60 \\
+\hline
+\multicolumn{8}{l}{$^{\mathrm{a}}$Includes 1~pJ for the MAC itself.}
+\end{tabular}
+\end{table}
+
+We also modeled a fixed $32\times32$ array, which places the output channels along one side and the pixels of a row along
+the other. It can use only 512, 512 and 256 PEs in the three convolutions and needs 7,776 cycles for them, 2.8 times as
+many as our 2,736. The energy of the convolutions is only 3\% higher, so splitting the array mainly gives us speed.
+
+Compared with the $8\times8$ array, the energy per MAC falls by 25\% in Conv2 and 21\% in Conv3. The PEs of the larger
+array also store their input pixels, so the register files use more energy, but the buffer uses much less: 0.62 instead of
+5.30~pJ/MAC in Conv2. FC1 has only 2.3\% of the MACs but takes 35\% of the energy, since each of its weights is used only
+once per image.
+
+About 55\% of the 47.60~$\mu$J is for DRAM. With the FPGA values the total is 23.1~$\mu$J, and about 60\% of it is for partial
+sums. This is not an independent check, because the values come from the same design. It does show what Timeloop leaves
+out: Vivado reports 61.2~$\mu$J per image (Section~\ref{sec:results}), and most of the difference is wiring, logic, clocks and static power.
+
+Finally, we modeled WS on the same 1,024 PEs (Table~\ref{tab:ws32}). At this size WS needs less energy than OS with both
+sets of values, so the Assignment~1 result for the $8\times8$ array does not hold for the larger one. WS now adds up to 32 products before it
+updates a partial sum in the buffer, while OS still updates one for every MAC.
+
+\begin{table}[t]
+\caption{OS and WS on 1,024 PEs}
+\label{tab:ws32}
+\centering
+\begin{tabular}{llrrr}
+\hline
+ & Data- & & pJ/MAC & pJ/MAC \\
+Layer & flow & Cycles & (Assign. 1) & (FPGA) \\
+\hline
+Conv2 & OS & 1,152 & 9.28 & 7.90 \\
+Conv2 & WS$^{\mathrm{a}}$ & 1,152 & 8.79 & 4.79 \\
+Conv3 & OS & 1,152 & 10.92 & 7.93 \\
+Conv3 & WS & 1,152 & 9.37 & 4.38 \\
+\hline
+\multicolumn{5}{l}{$^{\mathrm{a}}$Two copies with 512 PEs each.}
+\end{tabular}
+\end{table}
+
+We had chosen OS from the $8\times8$ results, and it made it easy to reshape the array for each layer. WS also has costs
+that the model does not show. It moves 17 times more partial sums through the buffer, about 2,055 bits per cycle in Conv2,
+and it needs adder trees, which Timeloop counts as free. In Conv1 one WS array would keep only 48 PEs busy. Even so, WS looks
+more promising for a next version.

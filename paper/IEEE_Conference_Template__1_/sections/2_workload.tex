@@ -1,0 +1,97 @@
+% Section 2: Workload and Roofline Characterization
+\section{Workload and Roofline Characterization}
+\label{sec:workload}
+
+\subsection{TinyCNV and Its Arithmetic Intensity}
+Each of the three convolutions in TinyCNV uses $3\times3$ filters and is followed by batch normalization, ReLU and $2\times2$ max
+pooling. Two fully connected (FC) layers then give the ten class scores. We trained the network in FP32 for 60 epochs and then
+for 60 more with 4-bit quantization in Brevitas \cite{brevitas}. In the W4A4 version, the input stays at 8 bits.
+
+Table~\ref{tab:workload} shows how different the layers are. The convolutions do 97.7\% of the MACs, while FC1 does only 2.3\% of
+them but holds 73\% of the weights. Conv1 uses each weight 1,024 times per image and FC1 uses it once.
+With the normalization values and the biases of FC2, the network has 90,010 parameters.
+
+\begin{table}[t]
+\caption{Workload of TinyCNV per Image}
+\label{tab:workload}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\hline
+ & & & Share of & \multicolumn{3}{c}{Operations per byte$^{\mathrm{a}}$} \\
+Layer & Weights & MACs & MACs & FP32 & INT8 & W4A4 \\
+\hline
+Conv1 & 432 & 442,368 & 15.4\% & 28.98 & 114.48 & 161.92 \\
+Conv2 & 4,608 & 1,179,648 & 41.1\% & 54.53 & 214.33 & 418.91 \\
+Conv3 & 18,432 & 1,179,648 & 41.1\% & 27.27 & 107.16 & 209.45 \\
+FC1 & 65,536 & 65,536 & 2.3\% & 0.49 & 1.95 & 3.88 \\
+FC2 & 640 & 640 & 0.02\% & 0.44 & 1.63 & 2.96 \\
+\hline
+Total & 89,648 & 2,867,840 & 100\% & 13.33 & 52.78 & 101.31 \\
+\hline
+\multicolumn{7}{l}{$^{\mathrm{a}}$Batch 1. One MAC counts as two operations.}
+\end{tabular}
+\end{table}
+
+The arithmetic intensity is the number of operations per byte of memory traffic. We count a convolution together with its
+normalization, ReLU and pooling as one layer, and assume that every layer reads its input and weights from memory once and writes
+its output once. Normalization takes two 32-bit values per channel, and the biases and class scores are also 32-bit in every format.
+An image then needs 430,224 bytes in FP32, 108,672 in INT8 and 56,616 in W4A4, so W4A4 moves 7.6 times less data than FP32. A
+larger batch helps the FC layers most, because the weights are read once for all the images. For FC1 in FP32, the intensity rises
+from 0.49 to 15.5 with 64 images.
+
+\subsection{Roofline Model of the GPU}
+The Roofline model \cite{roofline} limits the speed of a layer by the peak performance or by the memory bandwidth, whichever is lower.
+For the Tesla T4 we used the datasheet peaks of 8.1, 130 and 260~TOPS for FP32, INT8 and INT4, and a bandwidth of 320~GB/s \cite{t4}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{assets/roofline.pdf}
+\caption{Roofline of the Tesla T4. Circles and squares are the limits of each layer. Diamonds are the measured speed of the whole FP32
+network with CUDA Graphs.}
+\label{fig:roofline}
+\end{figure}
+
+In FP32, a layer needs at least 25.3 operations per byte to reach the peak. The three convolutions are above this value and are
+limited by computation, and the FC layers are limited by memory (Fig.~\ref{fig:roofline}). In INT8 and W4A4 at batch~1, all
+five layers are limited by memory. The peak grows by 16 and 32 times, but the traffic falls only by 4.0 and 7.6 times. This is a
+good reason to keep all the weights on the chip, as both of our FPGA designs do.
+
+If the layers run one after the other, the model allows 3,736~GOPS for the FP32 network at batch~1. We measured 76~GOPS, or 2\% of this. With 64 images
+we measured 971~GOPS, 12\% of the limit. So for a network this small, the GPU is not held back by its arithmetic or its memory, but mostly by
+the time to start the work and copy the images.
+The data of one image also fits in the cache of the GPU, so the real memory traffic is lower than in the model.
+
+\subsection{GPU Profiling and Amdahl's Law}
+To see where the time goes, we timed each layer in standard PyTorch at batch~1, again together with its normalization, ReLU and
+pooling. The three convolutions and FC1 each take between 0.22 and
+0.24~ms, although Conv2 has 18 times more MACs than FC1. Most of this is the fixed cost of starting
+work on the GPU. CUDA Graphs remove most of this cost by starting the whole network once, which makes single images 9 times faster and
+batches of 64 images 2.4 times faster. The layers cannot be timed separately in this mode. Section~\ref{sec:results} gives the full GPU results.
+
+Amdahl's law tells us how much the whole network can gain if only some layers become faster. If they take a fraction $f$ of the
+time, the speedup is at most $1/(1-f)$ (Table~\ref{tab:amdahl}).
+
+\begin{table}[t]
+\caption{Largest Possible Speedup by Amdahl's Law (FP32)}
+\label{tab:amdahl}
+\centering
+\begin{tabular}{lrrrr}
+\hline
+ & \multicolumn{2}{c}{Convolutions} & \multicolumn{2}{c}{Convolutions and FC} \\
+Based on & Share & Speedup & Share & Speedup \\
+\hline
+MAC count & 97.7\% & 43.3 & 100\% & -- \\
+Roofline time, batch 1$^{\mathrm{a}}$ & 36.0\% & 1.56 & 79.9\% & 4.98 \\
+Measured time, batch 1$^{\mathrm{b}}$ & 52.6\% & 2.11 & 76.3\% & 4.22 \\
+Measured time, batch 64$^{\mathrm{b}}$ & 51.8\% & 2.07 & 77.1\% & 4.37 \\
+\hline
+\multicolumn{5}{l}{$^{\mathrm{a}}$Includes copying the image over PCIe at 32~GB/s.} \\
+\multicolumn{5}{l}{$^{\mathrm{b}}$Standard PyTorch. The timers themselves add time: 1.29~ms} \\
+\multicolumn{5}{l}{\hspace{0.6em}per image at batch 1 instead of 0.66~ms.}
+\end{tabular}
+\end{table}
+
+The MAC count suggests that making the convolutions faster could give a speedup of 43. By time, the limit is only 1.6 to 2.1, because the FC
+layers, the data copies and other overhead remain. An accelerator for the convolutions alone would therefore not be enough. Both of our FPGA designs run
+the whole network on the FPGA, and our RTL has a separate unit for the FC layers.

@@ -1,0 +1,162 @@
+% Section 5: Experimental Evaluation and Discussion
+\section{Experimental Evaluation and Discussion}
+\label{sec:results}
+
+\subsection{Setup}
+Both FPGA designs target the Zynq UltraScale+ \texttt{xczu9eg-ffvb1156-2-e} with a 5~ns clock. We placed and routed them
+in Vivado 2026.2, and both met timing. The GPU is an NVIDIA Tesla T4 running the same network
+in PyTorch. We measured the FP32 network in two ways. In standard PyTorch the CPU starts every layer separately, while with
+CUDA Graphs the whole network is recorded once and then started as one job.
+
+To measure accuracy, we simulated the RTL of both designs on all 10,000 CIFAR-10 test images \cite{cifar}. For every
+image, all ten outputs were equal to those of the integer reference model, so both designs have an accuracy of 84.48\%.
+We also simulated the finished circuits after place and route. This is much slower, so we used two images for each
+design, and the results were correct.
+
+The GPU power is the measured average power of the board. For the FPGA designs, Vivado calculated the power of the finished
+circuit from its switching activity (SAIF) on two real images, with a confidence level of ``High''.
+
+\begin{table*}[t]
+\caption{Three-Way Comparison of GPU, Custom RTL and FINN}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+ & \multicolumn{2}{c}{GPU, FP32,} & \multicolumn{2}{c}{GPU, FP32,} & \multicolumn{2}{c}{GPU, simulated} & Custom & \\
+ & \multicolumn{2}{c}{standard PyTorch} & \multicolumn{2}{c}{CUDA Graphs} & \multicolumn{2}{c}{W4A4} & RTL & FINN \\
+Metric & Batch 1 & Batch 64 & Batch 1 & Batch 64 & Batch 1 & Batch 64 & W4A4 & W4A4 \\
+\hline
+Top-1 accuracy (\%) & 84.35 & 84.35 & 84.35 & 84.35 & 84.47 & 84.47 & 84.48 & 84.48 \\
+Clock (MHz)$^{\mathrm{a}}$ & 585 & 1,543 & 1,569 & 1,489 & 586 & 585 & 200 & 200 \\
+Worst setup / hold slack (ns) & -- & -- & -- & -- & -- & -- & 0.169 / 0.006 & 0.712 / 0.012 \\
+Latency of one image (ms) & 0.661 & -- & 0.0731 & -- & 11.99 & -- & \textbf{0.0175} & 0.0347 \\
+Throughput (images/s) & 1,471 & 70,637 & 13,244 & \textbf{169,285} & 83.3 & 5,127 & 60,332 & 64,788 \\
+Power (W)$^{\mathrm{b}}$ & 28.4 & 55.6 & 40.4 & 68.8 & 32.2 & 33.3 & 3.691 & \textbf{1.623} \\
+Energy, power $\times$ latency (mJ/image) & 18.7 & -- & 2.95 & -- & 386 & -- & 0.0647 & \textbf{0.0563} \\
+Energy, power / throughput (mJ/image) & 19.3 & 0.788 & 3.05 & 0.406 & 387 & 6.50 & 0.0612 & \textbf{0.0251} \\
+Efficiency (GOPS/W)$^{\mathrm{c}}$ & 0.30 & 7.28 & 1.88 & 14.12 & 0.015 & 0.88 & 93.8 & \textbf{229.0} \\
+\hline
+LUTs & -- & -- & -- & -- & -- & -- & 91,683 (33.5\%) & \textbf{21,096} (7.7\%) \\
+Registers & -- & -- & -- & -- & -- & -- & 39,541 (7.2\%) & 40,330 (7.4\%) \\
+BRAM tiles & -- & -- & -- & -- & -- & -- & 28 (3.1\%) & 31.5 (3.5\%) \\
+DSPs & -- & -- & -- & -- & -- & -- & 512 (20.3\%) & \textbf{255} (10.1\%) \\
+Peak GPU memory (MiB) & 127 & 135 & 143 & 144 & 127 & 149 & -- & -- \\
+GPU utilization (\%) & 22.6 & 42.3 & 75.6 & 94.6 & 19.6 & 27.0 & -- & -- \\
+\hline
+\multicolumn{9}{l}{$^{\mathrm{a}}$GPU: average during the test. The highest clock that meets timing is 207.0 MHz for the
+custom RTL and 233.2 MHz for FINN.} \\
+\multicolumn{9}{l}{$^{\mathrm{b}}$GPU: whole board, measured. FPGA: chip only, calculated by Vivado.
+$^{\mathrm{c}}$One MAC counts as two operations.}
+\end{tabular}
+\end{table*}
+
+\subsection{FPGA Against GPU}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{assets/comparison.pdf}
+\caption{Main results from Table~\ref{tab:main} on logarithmic axes. The GPU runs the FP32
+network with CUDA Graphs. Energy is power
+divided by throughput, using board power for the GPU and chip power for the FPGA.}
+\label{fig:comparison}
+\end{figure}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:comparison} compare the three platforms. Our network is very small for a GPU, so
+the way it is started matters a lot. With CUDA Graphs, the latency of one image falls from 0.661 to 0.0731~ms. The GPU is
+started only once per image. Its clock also rises from 585 to 1,569~MHz, probably because it is busier. We use this faster
+version as the GPU result in the rest of the paper.
+
+For a single image, our design has 4.2 times lower latency than the GPU and processes 4.6 times more images per second.
+With 64 images per batch the GPU is the fastest of the three. It reaches 169,285 images/s, 2.8 times more than our design
+and 2.6 times more than FINN. It also needs more energy per image, 6.6 times more than our design and 16 times more than
+FINN.
+
+Part of this gap comes from the way power is measured, because the GPU value includes the whole board. We therefore also
+compared only the added power, taking the GPU power above idle and the dynamic power of the FPGA. At batch 64, our design
+then needs 4.2 times less energy per image and FINN 14 times less.
+
+\subsection{Custom RTL Against FINN}
+We chose the folding of FINN to match our design, with 945 parallel multipliers against our 1,024. FINN ends up 7\%
+faster in throughput, but our design is quicker for a single image. It finishes the first one after 3,508 cycles, and
+FINN after 6,940. The reason is that we use the whole convolution array for one layer at a time, while FINN gives every
+layer its own smaller block and an image has to pass through all of them. FINN only reaches its full speed when many
+images follow each other.
+
+FINN is much smaller, with 4.3 times fewer LUTs and half the DSPs. We think the main reason is the way partial sums are
+handled. We have one PE per output pixel, so our array contains 1,024 adders, each with up to 16 stored sums. A FINN block
+first adds the products of up to 48 inputs and then updates a single sum, and its three convolutions together need only
+40 running sums at a time. In our design, the PE array takes 65\% of the LUTs, and its partial sums take 91\% of the LUT
+RAM.
+
+The width of the multipliers matters too. All our convolutions share the same PEs, so every PE has to accept the 8-bit
+pixels of Conv1, and we can fit only two products in a DSP. FINN builds each layer for its own data width and has 3.7
+multipliers per DSP. Our PEs also need multiplexers for the three array modes and for choosing between nine pixels, which
+the fixed layers of FINN do not need.
+
+\subsection{Where the Power Goes}
+\label{sec:power}
+The two designs have almost the same static power. The dynamic power is very different, 3.053~W for ours and 0.997~W for
+FINN (Table~\ref{tab:power}). In our design, 55\% of it goes to the signal wires and to LUT RAM, which mostly holds partial
+sums. The 512 DSPs do all the convolution multiplications and use only 16\%. So even though almost no data leaves the
+chip, we spend more power on storing and moving data than on computing.
+
+This is the weakness we saw in the Timeloop study (Section~\ref{sec:timeloop}): an output-stationary array saves buffer
+reads, but it has to update wide partial sums in every multiply cycle. For the final array size, the same study favors
+weight-stationary.
+
+\begin{table}[t]
+\caption{Power by Resource With Real Images (W)}
+\label{tab:power}
+\centering
+\begin{tabular}{lrr}
+\hline
+ & Custom RTL & FINN \\
+\hline
+LUT RAM and shift registers & 0.881 & 0.051 \\
+Signals (wiring) & 0.793 & 0.202 \\
+DSPs & 0.498 & 0.250 \\
+LUT logic, carry chains, registers & 0.421 & 0.136 \\
+Clocks & 0.418 & 0.277 \\
+Block RAM & 0.042 & 0.081 \\
+\hline
+Dynamic power & 3.053 & 0.997 \\
+Static power & 0.638 & 0.626 \\
+Total & 3.691 & 1.623 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Critical Paths}
+The slowest path in our design carries the index of a partial sum from the controller to a row of PEs. It takes 4.81~ns,
+and 98\% of this is wiring, with no logic between the two registers. What limits our clock is the physical size of the
+array, and adding one more register on this path would be the next thing to try. In FINN the slowest path (4.18~ns) is in
+the Conv2 block and is 95\% wiring.
+
+\subsection{Limits of the Comparison}
+We did not have an FPGA board, so the speed comes from simulated cycles and the clock after place and route. The FPGA
+results cover only the accelerators, which we implemented without I/O pins. A complete system would also need a processor, a
+DMA and external memory to supply the images. The GPU
+times, on the other hand, include copying the images to the GPU.
+
+The 10,000-image test was done on the RTL before place and route, and for FINN it used FINN's own simulation model of the
+DSP slices. The W4A4 network on the GPU is simulated with floating-point arithmetic. It confirms the accuracy, but it does
+not tell us how fast real 4-bit GPU code would be, and we did not run it with CUDA Graphs. The GPU speed we compare with
+is therefore for FP32, and optimized INT8 code could be faster.
+
+We took the switching activity from a simulation without gate delays, so the FPGA power does not include short glitches.
+In training, we kept the epoch with the best accuracy on the test images, so all the accuracies are slightly optimistic. This is
+true for both the FP32 and the 4-bit network. Finally, FINN generated its code on Linux and we ran Vitis HLS and
+Vivado on Windows, which is not the documented flow.
+
+\subsection{Conclusion}
+We compared a GPU running TinyCNV in FP32 with two FPGA accelerators that run the same 4-bit version and give identical
+outputs. Our
+reconfigurable array has the lowest latency, 17.5~$\mu$s, and needs 6.6 times less energy per image than the GPU at its
+best. FINN is 7\% faster on a continuous stream and uses less area and power. The GPU processes the most images per second, but only in
+batches and with the most energy. We would choose FINN when images arrive continuously, and our design when each image
+needs a quick answer.
+
+Most of the extra power in our design goes to wiring and to LUT RAM, which mostly holds partial sums. If we continued this work, we would
+first add the products of several input channels together before updating a partial sum, as a weight-stationary array does. We would also try to compute
+more products per DSP in Conv2 and Conv3, which have 82\% of the MACs and only 4-bit activations. We have not tested
+either change.

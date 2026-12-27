@@ -1,0 +1,48 @@
+% Final paper. Compile this file. The text is in sections/ and the figures are in assets/.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{url}
+% Starts a new, centered row in the author block
+\makeatletter
+\newcommand{\newauthorrow}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
+\begin{document}
+\title{End-to-End Hardware Acceleration of a Quantized Deep Neural Network}
+\author{\IEEEauthorblockN{Mohamed Kamal}
+\IEEEauthorblockA{ID 202510100\\ mkamal.2003.08@gmail.com}
+\and
+\IEEEauthorblockN{Moataz Mohamed}
+\IEEEauthorblockA{ID 202510107\\ megahedmoataz@gmail.com}
+\and
+\IEEEauthorblockN{Salma Hamed}
+\IEEEauthorblockA{ID 202510381\\ ihabsalma12@gmail.com}
+\and
+\IEEEauthorblockN{Abdel Rahman Mansour}
+\IEEEauthorblockA{ID 202510042\\ abdelrhmanahmed478@gmail.com}
+\newauthorrow
+\IEEEauthorblockA{CMP627, Team 2, \textit{Faculty of Engineering (Computer), Cairo University}, Giza, Egypt}}
+\maketitle
+\input{sections/0_abstract}
+\input{sections/1_introduction}
+\input{sections/2_workload}
+\input{sections/3_architecture}
+\input{sections/4_finn}
+\input{sections/5_results}
+
+\begin{thebibliography}{00}
+\bibitem{sze} V. Sze, Y.-H. Chen, T.-J. Yang, and J. S. Emer, ``Efficient processing of deep neural networks: A tutorial and survey,'' Proc. IEEE, vol. 105, no. 12, 2017.
+\bibitem{finn} Y. Umuroglu et al., ``FINN: A framework for fast, scalable binarized neural network inference,'' in Proc. ACM/SIGDA Int. Symp. Field-Programmable Gate Arrays (FPGA), 2017, pp. 65--74.
+\bibitem{brevitas} A. Pappalardo, ``Brevitas: Neural network quantization in PyTorch,'' software. [Online]. Available: \url{https://github.com/Xilinx/brevitas}
+\bibitem{roofline} S. Williams, A. Waterman, and D. Patterson, ``Roofline: An insightful visual performance model for multicore architectures,'' Commun. ACM, vol. 52, no. 4, 2009.
+\bibitem{t4} NVIDIA, ``NVIDIA T4 Tensor Core GPU,'' datasheet and product brief.
+\bibitem{wp486} Y. Fu et al., ``Deep learning with INT8 optimization on Xilinx devices,'' Xilinx, White Paper WP486, 2016.
+\bibitem{ug579} AMD, ``UltraScale architecture DSP slice user guide,'' UG579.
+\bibitem{timeloop} A. Parashar et al., ``Timeloop: A systematic approach to DNN accelerator evaluation,'' in Proc. IEEE Int. Symp. Performance Analysis of Systems and Software (ISPASS), 2019, pp. 304--315.
+\bibitem{qonnx} A. Pappalardo et al., ``QONNX: Representing arbitrary-precision quantized neural networks,'' 2022, arXiv:2206.07527.
+\bibitem{streamline} Y. Umuroglu and M. Jahre, ``Streamlined deployment for quantized neural networks,'' 2017, arXiv:1709.04060.
+\bibitem{cifar} A. Krizhevsky, ``Learning multiple layers of features from tiny images,'' Univ. of Toronto, Tech. Rep., 2009.
+\end{thebibliography}
+\end{document}

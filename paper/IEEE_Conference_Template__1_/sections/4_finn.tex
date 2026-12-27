@@ -1,0 +1,116 @@
+% Section 4: FINN Compilation and Folding Methodology
+\section{FINN Compilation and Folding Methodology}
+\label{sec:finn}
+
+\subsection{From QONNX to Integer Hardware Layers}
+FINN \cite{finn} turns a quantized network into a chain of hardware blocks, where every layer gets its own block. We gave
+it the same trained W4A4 network as our RTL, exported from Brevitas in the QONNX format \cite{qonnx}, and did not retrain it.
+
+The exported graph still has floating-point scale factors and batch normalization. Streamlining \cite{streamline} moves
+the scale factors through the graph until they can be merged into the activation thresholds. Each group of batch
+normalization, ReLU and 4-bit quantizer then becomes one step with 15 integer thresholds per output channel. Each
+convolution is split into a sliding window, which collects the $3\times3$ pixels, and a matrix multiplication. With the changes
+below, the graph goes from 28 operations to 19, and only integer operations are left.
+
+Three changes were needed on our side. The network now takes the raw 8-bit pixels, because the scaling and
+quantization at the input returned every pixel value unchanged. We rewrote the FC layers as a matrix multiplication and
+an addition, since the standard conversion failed on the FC layer without a bias. We also rounded the bias of the last
+layer to an integer, as in our RTL, and removed the constant output scale, which does not change the predicted class. After
+this, the weights and thresholds were the same as in our RTL, and all layer outputs matched the integer model on 16 test
+images.
+
+\subsection{Choosing PE and SIMD}
+\label{sec:folding}
+In FINN, folding sets how much of a layer is computed in one cycle. PE is the number of outputs computed in
+parallel, and SIMD is the number of inputs that each of them takes per cycle. A layer with $P$ output pixels, $N_o$ output
+channels and $N_i$ inputs per output (27 for Conv1) needs
+\begin{equation}
+\text{cycles} = P \cdot \frac{N_o}{\text{PE}} \cdot \frac{N_i}{\text{SIMD}}.
+\label{eq:fold}
+\end{equation}
+PE must divide $N_o$ and SIMD must divide $N_i$. All the blocks work at the same time, so the slowest one sets the speed, and extra
+multipliers in a faster block are wasted.
+
+We wanted a fair comparison, so we looked for a folding close to our design in both speed and number of multipliers
+(Table~\ref{tab:folding}). In the ``Match'' folding, each of the three convolutions takes exactly 3,072 cycles and none of them waits
+for another. The FC layers need fewer cycles even with only 33 multipliers. Most of the multipliers are therefore in Conv2
+and Conv3, which have most of the MACs.
+
+\begin{table}[t]
+\caption{Folding Options (PE$\times$SIMD) and Cost of the Chosen One}
+\label{tab:folding}
+\centering
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrrr}
+\hline
+ & & & \multicolumn{4}{c}{Match (chosen)} \\
+Layer & Quarter & Half & PE$\times$SIMD & Cycles & DSPs & LUTs$^{\mathrm{a}}$ \\
+\hline
+Conv1 & $4\times9$ & $8\times9$ & $16\times9$ & 3,072 & 54 & 2,567 \\
+Conv2 & $4\times24$ & $8\times24$ & $8\times48$ & 3,072 & 96 & 5,734 \\
+Conv3 & $4\times24$ & $8\times24$ & $16\times24$ & 3,072 & 96 & 5,842 \\
+FC1 & $1\times8$ & $2\times8$ & $4\times8$ & 2,048 & 8 & 665 \\
+FC2 & $1\times1$ & $1\times1$ & $1\times1$ & 640 & 1 & 57 \\
+\hline
+Multipliers & 237 & 473 & 945 & & & \\
+Cycles/image$^{\mathrm{b}}$ & 12,326 & 6,144 & 3,087 & & & \\
+\hline
+\multicolumn{7}{l}{$^{\mathrm{a}}$After place and route, matrix multiplication blocks only.} \\
+\multicolumn{7}{l}{$^{\mathrm{b}}$Simulated, between two images.}
+\end{tabular}
+\end{table}
+
+The multipliers are not the only limit. With the default setting, the sliding window of Conv1 needs 9,216 cycles, three
+times as many as the convolution itself. We turned on FINN's parallel window for this block, which brings it down to an estimated 1,158.
+
+The ``Half'' and ``Quarter'' foldings were our backup in case the large one missed the 5~ns clock. They showed the expected trade
+between speed and size, but we only simulated them. ``Match'' met timing, so it is the one we placed and routed and the one
+in Section~\ref{sec:results}.
+
+\subsection{Buffers and Code Generation}
+FINN puts a FIFO between the blocks so that a short pause in one does not stop the others. We used its fast analytical method to choose
+the depths, and in the ``Quarter'' folding it gave the FIFO before FC1 only two words. FC1 reads an
+image once and then reuses it for all its outputs, so in this time Conv3 had to wait, and one image took 18,213 cycles instead of
+12,288. We made this FIFO large enough for one full image (128 words in ``Match'') and the problem was gone. In ``Match'', the simulated
+3,087 cycles are only 0.5\% above the 3,072 from \eqref{eq:fold}.
+
+The final design has 19 processing blocks, 10 data width converters and 30 FIFOs. FINN generates three max pooling
+blocks and the last adder in C++ for Vitis HLS, and the rest directly in Verilog and SystemVerilog. We connected the blocks with our own top
+file and checked that it has the same connections as FINN's stitching script. We then simulated the design in Verilator
+and Vivado, not with FINN's own simulation steps.
+
+\subsection{Structural Differences From Our RTL}
+Table~\ref{tab:structure} compares the two designs. Our RTL has one large array that runs the convolutions one after the
+other and changes its shape for each. In FINN, every layer has its own hardware and all layers run at once. While Conv3 works on
+one image, Conv1 can already be working on the next.
+
+\begin{table}[t]
+\caption{Structure of the Two FPGA Designs}
+\label{tab:structure}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.26\columnwidth}p{0.33\columnwidth}p{0.33\columnwidth}}
+\hline
+ & Custom RTL & FINN \\
+\hline
+Convolutions & One shared array & One block per layer \\
+Active layers & One at a time & All at the same time \\
+Parallel over & Output pixels and output channels & Inputs and output channels of one pixel \\
+Multipliers & 1,024 for convolutions, 256 for FC & 912 for convolutions, 33 for FC \\
+Convolution multipliers busy & 82.5\% of the time & 99.5\% of the time \\
+Reads of a Conv1 weight per image & 1 & 1,024 \\
+Partial sums in convolutions & Up to 16 in each of 1,024 PEs, 17 bits & 40 in total, 13 to 16 bits \\
+Pixels stored for a convolution & Whole feature map & A little over two rows \\
+Control & Central controller & Each block starts when its data arrives \\
+\hline
+\end{tabular}
+\end{table}
+
+This explains why FINN is slightly faster with fewer multipliers. Our array cannot multiply while it loads the first channel,
+reads out results or waits for the FC layers, so it is busy for 2,736 of every 3,315 cycles. The convolution blocks of FINN
+almost never stop.
+
+The two designs also store different things. Our array reads each weight once and shares it between all the PEs of a
+block, but it has to keep a partial sum for every output pixel. FINN finishes one output pixel before it moves to the next. It
+needs few partial sums, but reads the same weights again for every pixel. It also gives each layer only the bits it needs, while our shared PEs must fit the largest case.
+Section~\ref{sec:results} shows what these choices cost in area, latency and power.
